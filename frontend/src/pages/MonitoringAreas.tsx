@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
-import MapView from "../MapView";
+import MapView, { Legend } from "../MapView";
 import { Button, EmptyState } from "../ui";
 import { IconPin, IconPulse, IconSatellite } from "../icons";
 
@@ -16,6 +16,7 @@ export default function MonitoringAreas() {
   const [selected, setSelected] = useState<any>(null);
   const [selectedGeometry, setSelectedGeometry] = useState<any>(null);
   const [jobId, setJobId] = useState<number | null>(null);
+  const [jobState, setJobState] = useState<{ status: string; message: string } | null>(null);
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
   const [catalogStart, setCatalogStart] = useState("2024-01-01");
@@ -40,7 +41,7 @@ export default function MonitoringAreas() {
     setLoading(true);
     try {
       const params: Record<string, string> = { municipality };
-      if (ward) params.ward_code = ward;
+      if (ward) params.ward_no = ward;
       if (status !== "All statuses") params.status = status;
       const response = await api.get("/api/admin/monitoring-grids", { params });
       const list = Array.isArray(response.data) ? response.data : [];
@@ -66,6 +67,8 @@ export default function MonitoringAreas() {
     setCatalogResults([]);
     setBeforeSceneId("");
     setAfterSceneId("");
+    setJobId(null);
+    setJobState(null);
   }, [selected?.grid_id]);
 
   useEffect(() => {
@@ -86,15 +89,14 @@ export default function MonitoringAreas() {
     const timer = window.setInterval(async () => {
       try {
         const response = await api.get(`/api/admin/monitoring-jobs/${jobId}`);
+        setJobState({ status: response.data.status, message: response.data.message || "Grid analysis is running." });
         if (["completed", "no_change", "insufficient_data", "failed"].includes(response.data.status)) {
           window.clearInterval(timer);
           setNotice(response.data.message || `Grid job finished with status ${response.data.status}.`);
           await loadGrids();
-        } else if (response.data.message) {
-          setNotice(response.data.message);
         }
-      } catch {
-        window.clearInterval(timer);
+      } catch (error: any) {
+        setJobState((current) => current ? { ...current, message: error.response?.data?.detail || "Could not refresh job status. Retrying…" } : current);
       }
     }, 2500);
     return () => window.clearInterval(timer);
@@ -106,6 +108,7 @@ export default function MonitoringAreas() {
     try {
       const response = await api.post(`/api/admin/monitoring-grids/${encodeURIComponent(selected.grid_id)}/run`);
       setJobId(response.data.job_id);
+      setJobState({ status: response.data.status || "queued", message: "Queued. Waiting for analysis to start." });
       setNotice(`Grid ${selected.grid_id} queued independently. Only this 1 km tile will be analysed.`);
       await loadGrids();
     } catch (error: any) {
@@ -173,6 +176,7 @@ export default function MonitoringAreas() {
         max_cloud_cover_percent: Number(catalogCloud),
       });
       setJobId(response.data.job_id);
+      setJobState({ status: response.data.status || "queued", message: "Queued. Preparing the selected scene pair." });
       setNotice("Scene pair queued. Downloads and detection continue in the background; this may take several minutes.");
       await loadGrids();
     } catch (error: any) {
@@ -232,12 +236,12 @@ export default function MonitoringAreas() {
             Ward
             <select value={ward} onChange={(event) => setWard(event.target.value)} className="mt-2 min-h-[44px] w-full rounded-lg border border-[#CCD6C8] bg-[#FBFCF9] px-3 text-sm font-normal text-[#263B2A] focus:border-[#87936F] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40">
               <option value="">All wards</option>
-              {wards.map((item) => <option key={item.ward_code} value={item.ward_code}>{item.ward_code} ({item.ward_name})</option>)}
+              {wards.map((item) => <option key={item.ward_no} value={item.ward_no}>{item.corporation} · Ward {item.ward_no} – {item.ward_name}</option>)}
             </select>
           </label>
           <label className="block text-sm font-semibold text-[#52604F]">
             Grid tile
-            <select value={selected?.grid_id || ""} onChange={(event) => { const grid = grids.find((item) => item.grid_id === event.target.value) || null; setSelected(grid); if (grid) setWard(grid.ward_code); }} className="mt-2 min-h-[44px] w-full rounded-lg border border-[#CCD6C8] bg-[#FBFCF9] px-3 text-sm font-normal text-[#263B2A] focus:border-[#87936F] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40">
+            <select value={selected?.grid_id || ""} onChange={(event) => { const grid = grids.find((item) => item.grid_id === event.target.value) || null; setSelected(grid); if (grid) setWard(grid.ward_no); }} className="mt-2 min-h-[44px] w-full rounded-lg border border-[#CCD6C8] bg-[#FBFCF9] px-3 text-sm font-normal text-[#263B2A] focus:border-[#87936F] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40">
               <option value="">Select a grid</option>
               {grids.map((grid) => <option key={grid.grid_id} value={grid.grid_id}>{grid.grid_id}</option>)}
             </select>
@@ -289,11 +293,11 @@ export default function MonitoringAreas() {
               </div>
               <div className="grid max-h-96 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
                 {wards.map((item) => {
-                  const tileCount = grids.filter((grid) => grid.ward_code === item.ward_code).length;
+                  const tileCount = grids.filter((grid) => grid.ward_no === item.ward_no).length;
                   return (
-                    <button key={item.ward_code} type="button" onClick={() => setWard(item.ward_code)} className="flex min-h-[68px] items-center justify-between gap-3 rounded-lg border border-[#D7DED2] bg-[#FBFCF9] px-4 py-3 text-left transition hover:border-[#87936F] hover:bg-[#F3F6F0] focus:outline-none focus:ring-2 focus:ring-[#87936F]">
+                    <button key={item.ward_no} type="button" onClick={() => setWard(item.ward_no)} className="flex min-h-[68px] items-center justify-between gap-3 rounded-lg border border-[#D7DED2] bg-[#FBFCF9] px-4 py-3 text-left transition hover:border-[#87936F] hover:bg-[#F3F6F0] focus:outline-none focus:ring-2 focus:ring-[#87936F]">
                       <span className="min-w-0">
-                        <span className="block text-sm font-semibold text-[#263B2A]">Ward {item.ward_code}</span>
+                        <span className="block text-sm font-semibold text-[#263B2A]">{item.corporation} · Ward {item.ward_no}</span>
                         <span className="mt-0.5 block truncate text-sm text-[#778273]">{item.ward_name}</span>
                       </span>
                       <span className="shrink-0 rounded-md border border-[#D7DED2] bg-white px-2.5 py-1 text-xs font-semibold text-[#52604F]">{tileCount} tiles</span>
@@ -330,7 +334,7 @@ export default function MonitoringAreas() {
                         </div>
                         <span className="shrink-0 rounded-md border border-[#D7DED2] bg-white px-2 py-1 text-xs font-medium text-[#64715F]">{grid.status}</span>
                       </div>
-                      <p className="mt-3 text-xs leading-5 text-[#778273]">Ward {grid.ward_code} · {Number(grid.area_sq_km || 0).toFixed(3)} km² · Fixed 1,000 m grid</p>
+                      <p className="mt-3 text-xs leading-5 text-[#778273]">{grid.corporation} · Ward {grid.ward_no} – {grid.ward_name} · {Number(grid.area_sq_km || 0).toFixed(3)} km² · Fixed 1,000 m grid</p>
                     </button>
                   ))}
                 </div>
@@ -349,6 +353,20 @@ export default function MonitoringAreas() {
                     <div className="grid h-full place-items-center text-sm text-[#778273]">{selected ? "Loading selected grid map…" : "No grid selected."}</div>
                   )}
                 </div>
+                <div className="border-b border-[#E5E9E1] bg-[#F8F9F6] px-4 py-3 sm:px-5"><Legend /></div>
+
+                {jobState && (
+                  <div role="status" aria-live="polite" className={`border-b px-4 py-3 sm:px-5 ${["failed", "insufficient_data"].includes(jobState.status) ? "border-[#E7C5BC] bg-[#FFF5F2]" : ["completed", "no_change"].includes(jobState.status) ? "border-[#C9D9C2] bg-[#F1F6EE]" : "border-[#D7DED2] bg-[#F7F8F4]"}`}>
+                    <p className="text-sm font-semibold capitalize text-[#354638]">{jobState.status.replace(/_/g, " ")}</p>
+                    <p className="mt-0.5 text-sm leading-5 text-[#687267]">{jobState.message}</p>
+                    {jobState.status === "failed" && selected && (
+                      <button type="button" onClick={startGrid} className="mt-2 text-sm font-bold text-[#8A4036] underline underline-offset-2">Retry this grid</button>
+                    )}
+                    {jobState.status === "insufficient_data" && selected && (
+                      <Link to={`/admin/satellite?grid_id=${encodeURIComponent(selected.grid_id)}`} className="mt-2 inline-block text-sm font-bold text-[#526B50] underline underline-offset-2">Choose scenes manually</Link>
+                    )}
+                  </div>
+                )}
 
                 {selected && (
                   <div className="p-4 sm:p-5">

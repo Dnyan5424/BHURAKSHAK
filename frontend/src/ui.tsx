@@ -1,4 +1,4 @@
-import { useState, ReactNode } from "react";
+import { cloneElement, isValidElement, useId, useState, ReactNode } from "react";
 import {
   IconShieldCheck,
   IconGovPillar,
@@ -111,22 +111,27 @@ export const StatusBadge = ({ status }: { status?: string }) => {
   );
 };
 
-export const FormField = ({ label, children, hint, error }: any) => (
-  <label className="mb-4 block">
-    <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#4A574E]">
-      {label}
-    </span>
-    {children}
-    {hint && (
-      <span className="mt-1 block text-xs leading-relaxed text-mute">{hint}</span>
-    )}
-    {error && (
-      <span className="mt-1 block text-xs font-semibold text-red" role="alert">
-        {error}
-      </span>
-    )}
-  </label>
-);
+export const FormField = ({ label, children, hint, error }: any) => {
+  const id = useId();
+  const hintId = `${id}-hint`;
+  const errorId = `${id}-error`;
+  const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined;
+  const control = isValidElement(children)
+    ? cloneElement(children, {
+        "aria-describedby": describedBy,
+        "aria-invalid": error ? true : undefined,
+      } as any)
+    : children;
+
+  return (
+    <label className="mb-4 block">
+      <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#4A574E]">{label}</span>
+      {control}
+      {hint && <span id={hintId} className="mt-1 block text-xs leading-relaxed text-mute">{hint}</span>}
+      {error && <span id={errorId} className="mt-1 block text-xs font-semibold text-red" role="alert">{error}</span>}
+    </label>
+  );
+};
 
 export const FileUploader = ({
   onFile,
@@ -173,12 +178,12 @@ export const Timeline = ({
   currentStep?: number;
 }) => (
   <div className="w-full py-2">
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between" role="list" aria-label="Submission steps">
       {steps.map((label, idx) => {
         const isDone = idx < currentStep;
         const isCurrent = idx === currentStep;
         return (
-          <div key={label} className="flex flex-1 flex-col items-center relative">
+          <div key={label} className="flex flex-1 flex-col items-center relative" role="listitem" aria-current={isCurrent ? "step" : undefined}>
             {idx > 0 && (
               <div
                 className={`absolute top-3.5 -left-1/2 w-full h-[2px] transition-colors ${
@@ -245,8 +250,10 @@ export function PlainLanguageAiCard({
     detection.gis?.near_protected_area ||
     (detection.gis?.distance_to_forest_m != null &&
       detection.gis.distance_to_forest_m < 300);
+  const hasForestDistance = detection.gis?.distance_to_forest_m != null || detection.gis?.near_protected_area != null;
 
   const plainTitle = detection.change_type || "Observed Land-Use Disturbance";
+  const distanceLabel = (value: number | null | undefined) => value == null ? "Unavailable" : `${Math.round(value)} m`;
 
   return (
     <div className="relative overflow-hidden rounded-[10px] border border-[#C8D3C8] bg-white p-5 sm:p-6 shadow-sm">
@@ -274,7 +281,7 @@ export function PlainLanguageAiCard({
             Changed Area
           </span>
           <p className="mt-0.5 text-xl font-bold font-mono text-ink">
-            {detection.area_hectares ?? 2.8} <span className="text-xs font-normal text-mute">ha</span>
+            {detection.area_hectares != null ? Number(detection.area_hectares).toFixed(2) : "—"} <span className="text-xs font-normal text-mute">ha</span>
           </p>
         </div>
 
@@ -283,7 +290,7 @@ export function PlainLanguageAiCard({
             System Certainty
           </span>
           <p className="mt-0.5 text-xl font-bold font-mono text-g2">
-            {detection.confidence ?? 86}%
+            {detection.confidence != null ? `${Math.round(Number(detection.confidence))}%` : "—"}
           </p>
         </div>
 
@@ -292,18 +299,16 @@ export function PlainLanguageAiCard({
             Near Forest Zone
           </span>
           <p className="mt-1 text-sm font-bold text-ink">
-            {isForest ? "Yes (< 300m boundary)" : "No (Outside buffer)"}
+            {!hasForestDistance ? "Unavailable" : isForest ? "Yes (within 300 m)" : "No (outside buffer)"}
           </p>
         </div>
 
         <div>
           <span className="text-[10px] uppercase font-bold tracking-wider text-mute block">
-            Date Verified
+            Detection Recorded
           </span>
           <p className="mt-1 text-xs font-mono font-semibold text-ink">
-            {detection.created_at
-              ? new Date(detection.created_at).toLocaleDateString()
-              : "23 October 2026"}
+            {detection.created_at ? new Date(detection.created_at).toLocaleDateString() : "Unavailable"}
           </p>
         </div>
       </div>
@@ -334,19 +339,19 @@ export function PlainLanguageAiCard({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px]">
                 <div>
                   <span className="text-mute block text-[10px]">ΔNDVI (Vegetation):</span>
-                  <b>{detection.ndvi_difference != null ? Number(detection.ndvi_difference).toFixed(3) : "-0.320"}</b>
+                  <b>{detection.ndvi_difference != null ? Number(detection.ndvi_difference).toFixed(3) : "—"}</b>
                 </div>
                 <div>
                   <span className="text-mute block text-[10px]">ΔNDWI (Water):</span>
-                  <b>{detection.ndwi_difference != null ? Number(detection.ndwi_difference).toFixed(3) : "-0.080"}</b>
+                  <b>{detection.ndwi_difference != null ? Number(detection.ndwi_difference).toFixed(3) : "—"}</b>
                 </div>
                 <div>
                   <span className="text-mute block text-[10px]">ΔNDBI (Built-Up):</span>
-                  <b>{detection.ndbi_difference != null ? Number(detection.ndbi_difference).toFixed(3) : "+0.150"}</b>
+                  <b>{detection.ndbi_difference != null ? Number(detection.ndbi_difference).toFixed(3) : "—"}</b>
                 </div>
                 <div>
                   <span className="text-mute block text-[10px]">ΔBSI (Bare Soil):</span>
-                  <b>{detection.bsi_difference != null ? Number(detection.bsi_difference).toFixed(3) : "+0.210"}</b>
+                  <b>{detection.bsi_difference != null ? Number(detection.bsi_difference).toFixed(3) : "—"}</b>
                 </div>
               </div>
               {detection.evidence_calculations && (
@@ -361,11 +366,12 @@ export function PlainLanguageAiCard({
               {detection.gis && (
                 <div className="border-t border-line/60 pt-2 text-mute text-[11px] leading-relaxed">
                   <p>
-                    <b className="text-ink">GIS Distances:</b> Water: {detection.gis.distance_to_water_m}m · Road: {detection.gis.distance_to_road_m}m · Forest: {detection.gis.distance_to_forest_m}m.
+                    <b className="text-ink">GIS distances:</b> Water: {distanceLabel(detection.gis.distance_to_water_m)} · Road: {distanceLabel(detection.gis.distance_to_road_m)} · Forest: {distanceLabel(detection.gis.distance_to_forest_m)}.
                   </p>
                   {detection.gis.explanation && <p className="mt-1">{detection.gis.explanation}</p>}
                 </div>
               )}
+              {!detection.gis && <p className="border-t border-line/60 pt-2 text-mute text-[11px]">GIS context is unavailable for this observation.</p>}
             </div>
           )}
         </div>

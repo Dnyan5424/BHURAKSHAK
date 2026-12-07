@@ -41,6 +41,13 @@ export default function SatelliteImages() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const currentRole = role();
+  const baselineReady = Boolean(beforeFile || realScenes.some((scene) => scene.selectedType === "before" && scene.download_status === "complete"));
+  const recentReady = Boolean(afterFile || realScenes.some((scene) => scene.selectedType === "after" && scene.download_status === "complete"));
+  const workflowSteps = [
+    { label: "Choose area", done: Boolean(selectedGrid?.geometry), detail: selectedGrid?.grid_id || "Select a PMC or PCMC grid" },
+    { label: "Choose scenes", done: baselineReady && recentReady, detail: baselineReady && recentReady ? "Baseline and recent scenes ready" : "Upload or download both dates" },
+    { label: "Compare", done: Boolean(result), detail: result ? "Analysis result available below" : "Run the comparison when ready" },
+  ];
 
   const selectGrid = useCallback(async (summary: any | null) => {
     const requestId = ++gridRequest.current;
@@ -322,6 +329,15 @@ return (
         </div>
       </header>
 
+      <nav aria-label="Satellite analysis steps" className="mb-6 grid gap-2 sm:grid-cols-3">
+        {workflowSteps.map((item, index) => (
+          <div key={item.label} aria-current={!item.done && index === workflowSteps.findIndex((step) => !step.done) ? "step" : undefined} className={`flex items-start gap-3 border px-4 py-3 ${item.done ? "border-[#B8CDAF] bg-[#F1F6EE]" : "border-[#D8DCCF] bg-white"}`}>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${item.done ? "bg-[#405B3D] text-white" : "border border-[#CDD4C8] bg-[#F7F8F4] text-[#526B50]"}`}>{item.done ? "✓" : `0${index + 1}`}</span>
+            <span><span className="block text-sm font-semibold text-[#354638]">{item.label}</span><span className="mt-0.5 block text-xs leading-5 text-[#737D70]">{item.detail}</span></span>
+          </div>
+        ))}
+      </nav>
+
       {error && (
         <div role="alert" className="mb-5 border border-[#D9B6AE] bg-[#FBF3F0] px-4 py-3 text-sm text-[#8A4036]">
           {error}
@@ -338,6 +354,7 @@ return (
                 <p className="mt-1 text-sm leading-5 text-[#687267]">
                   Search the public Microsoft Planetary Computer catalogue for the selected monitoring grid.
                 </p>
+                <p className="mt-2 text-xs leading-5 text-[#737D70]">Catalogue scenes are real Sentinel-2 observations. Uploaded rasters are supplied by your team; the app labels their source as uploaded.</p>
               </div>
               <span className="mt-2 w-fit border border-[#D8DCCF] bg-[#F7F8F4] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#687267] sm:mt-0">
                 Maximum 6 results
@@ -434,10 +451,10 @@ return (
                           Preview image ↗
                         </a>
                         <Button v="ghost" className="!min-h-[36px] text-xs" onClick={() => downloadSceneImage(scene)}>Download image</Button>
-                        <Button v="ghost" className="!min-h-[36px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "before" } : item))}>
+                        <Button v="ghost" aria-pressed={scene.selectedType === "before"} className="!min-h-[36px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "before" } : item))}>
                           {scene.selectedType === "before" ? "Baseline selected" : "Use as baseline"}
                         </Button>
-                        <Button v="ghost" className="!min-h-[36px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "after" } : item))}>
+                        <Button v="ghost" aria-pressed={scene.selectedType === "after"} className="!min-h-[36px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "after" } : item))}>
                           {scene.selectedType === "after" ? "Recent selected" : "Use as recent"}
                         </Button>
                         <Button v="ghost" className="!min-h-[36px] text-xs" disabled={!scene.selectedType} onClick={() => scene.selectedType && downloadRealScene(scene, scene.selectedType)}>

@@ -28,4 +28,18 @@ def migrate_schema():
             for name,definition in fields.items():
                 if name not in existing:
                     connection.execute(text(f"ALTER TABLE automaticfetchconfigs ADD COLUMN {name} {definition}"))
+    inspector=inspect(E)
+    if "monitoringgrids" in inspector.get_table_names():
+        existing={column["name"] for column in inspector.get_columns("monitoringgrids")}
+        with E.begin() as connection:
+            if "ward_id" in existing and "municipal_ward_id" not in existing:
+                connection.execute(text("ALTER TABLE monitoringgrids RENAME COLUMN ward_id TO municipal_ward_id"))
+                existing.remove("ward_id")
+                existing.add("municipal_ward_id")
+            fields={
+                "ward_id":"VARCHAR", "corporation":"VARCHAR", "ward_no":"VARCHAR", "ward_name":"VARCHAR",
+            }
+            for name,definition in fields.items():
+                if name not in existing:
+                    connection.execute(text(f"ALTER TABLE monitoringgrids ADD COLUMN {name} {definition}"))
     B.metadata.create_all(E)

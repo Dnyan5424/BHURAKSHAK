@@ -59,33 +59,6 @@ export default function Admin() {
     return <Navigate to="/login" />;
   }
 
-  const handleQuickCheck = async (areaName: string) => {
-    setRunningArea(areaName);
-    setRunNotice(null);
-    setError("");
-
-    try {
-      const res = await api.post("/api/change-detection/run", {
-        before_scene_id: 1,
-        after_scene_id: 2,
-        origin_lon: 73.85,
-        origin_lat: 18.55,
-        max_cloud_cover_percent: 30,
-      });
-
-      setRunNotice(
-        `✓ Satellite change verification completed for ${areaName}. Observation register updated.`
-      );
-      loadDashboard();
-    } catch (err: any) {
-      setError(
-        err.response?.data?.detail || "Could not complete check. You can upload new scenes directly."
-      );
-    } finally {
-      setRunningArea(null);
-    }
-  };
-
   const saveFetchSettings = async () => {
     setSavingFetch(true);
     setError("");
@@ -186,6 +159,25 @@ export default function Admin() {
         </div>
       ) : (
         <>
+          <section aria-label="Priority actions" className="mb-7 grid gap-3 sm:grid-cols-2">
+            <Link to="/admin/cases" className="group flex min-h-[108px] items-center justify-between gap-4 rounded-2xl border border-[#D7B572]/45 bg-[#FFF9EC] px-5 py-4 transition hover:border-[#B88A36] hover:shadow-sm sm:px-6">
+              <span>
+                <span className="block text-xs font-bold uppercase tracking-[.14em] text-[#8A5D17]">Cases awaiting review</span>
+                <span className="mt-1 block font-['Oswald',sans-serif] text-4xl leading-none text-[#765017] tabular-nums">{data?.cases_waiting_officer ?? data?.open_cases ?? 0}</span>
+                <span className="mt-1 block text-sm text-[#77684D]">Open the officer case queue</span>
+              </span>
+              <IconFileDoc size={24} className="shrink-0 text-[#9A722D] transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link to="/admin/cases" className="group flex min-h-[108px] items-center justify-between gap-4 rounded-2xl border border-[#D9AAA0]/55 bg-[#FFF5F2] px-5 py-4 transition hover:border-[#B94A36] hover:shadow-sm sm:px-6">
+              <span>
+                <span className="block text-xs font-bold uppercase tracking-[.14em] text-[#963F31]">Critical priority</span>
+                <span className="mt-1 block font-['Oswald',sans-serif] text-4xl leading-none text-[#8E3429] tabular-nums">{data?.critical_cases ?? 0}</span>
+                <span className="mt-1 block text-sm text-[#79534D]">Review high-risk observations</span>
+              </span>
+              <IconPulse size={24} className="shrink-0 text-[#A94B3B] transition-transform group-hover:translate-x-1" />
+            </Link>
+          </section>
+
           {/* Operational controls */}
           <section className="mb-10 rounded-[28px] border border-[#1D2A20]/10 bg-white/75 p-6 shadow-[0_12px_40px_rgba(29,42,32,0.045)] sm:p-8">
             <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#1D2A20]/15 pb-3">
@@ -200,6 +192,7 @@ export default function Admin() {
             <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
               <p className="max-w-xl text-base leading-8 text-[#687166]">
                 Newest scene pairs are checked automatically. Review frequency and activation can be adjusted here.
+                <span className="mt-2 block text-sm leading-6 text-[#7A8377]">This saves the preferred interval. Scheduled checks also require the background worker to be enabled on the server.</span>
               </p>
               <div className="flex flex-wrap items-end gap-3">
                 <label className="text-sm font-bold uppercase tracking-wider text-[#687166]">
@@ -284,12 +277,12 @@ export default function Admin() {
               </div>
               <div className="relative overflow-hidden rounded-2xl border border-[#B94A36]/25 bg-white p-5 shadow-[0_8px_28px_rgba(29,42,32,0.04)] before:absolute before:-right-5 before:-top-5 before:h-20 before:w-20 before:rounded-full before:bg-[#F3C5B9]/35">
                 <span className="block text-sm font-bold uppercase tracking-[.13em] text-[#A24B39]">Critical incidents</span>
-                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#A43E2B] tabular-nums">{data?.critical_cases ?? 1}</p>
+                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#A43E2B] tabular-nums">{data?.critical_cases ?? 0}</p>
                 <span className="mt-2 block text-sm text-[#858A80]">High-priority review</span>
               </div>
               <div className="relative overflow-hidden rounded-2xl border border-[#536B86]/25 bg-white p-5 shadow-[0_8px_28px_rgba(29,42,32,0.04)] before:absolute before:-right-5 before:-top-5 before:h-20 before:w-20 before:rounded-full before:bg-[#C9D8E6]/40">
                 <span className="block text-sm font-bold uppercase tracking-[.13em] text-[#65778B]">Study areas</span>
-                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#3D536C] tabular-nums">{data?.satellite_areas_added ?? 3}</p>
+                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#3D536C] tabular-nums">{data?.satellite_areas_added ?? 0}</p>
                 <span className="mt-2 block text-sm text-[#858A80]">Monitored boundaries</span>
               </div>
             </div>
@@ -306,12 +299,7 @@ export default function Admin() {
               <Link to="/admin/areas" className="shrink-0 text-sm font-bold uppercase tracking-wider text-[#557A38] underline underline-offset-4">Manage boundaries ↗</Link>
             </div>
             <div className="divide-y divide-[#1D2A20]/15 border-y border-[#1D2A20]/15">
-              {(data?.monitoring_areas || [
-                { name: "Pune Forest Division", last_checked: "2026-10-23", status: "Change Found", reports_count: 2, cases_count: 3 },
-                { name: "Mulshi Eco-zone & Watershed", last_checked: "2026-10-20", status: "Needs Check", reports_count: 1, cases_count: 1 },
-                { name: "Hinjawadi Hill Extension", last_checked: "2026-10-18", status: "Ready", reports_count: 0, cases_count: 0 },
-              ]).map((area: any, index: number) => {
-                const isRunning = runningArea === area.name;
+              {(data?.monitoring_areas || []).map((area: any, index: number) => {
                 const isChange = area.status === "Change Found";
                 return (
                   <article key={area.name} className="my-3 grid gap-5 rounded-2xl border border-[#1D2A20]/10 bg-white px-5 py-6 shadow-[0_8px_28px_rgba(29,42,32,0.035)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(29,42,32,0.07)] sm:px-7 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -344,8 +332,8 @@ export default function Admin() {
                       )}
                     </div>
                     <div className="flex flex-wrap items-center gap-2 pl-7 lg:pl-0">
-                      <Button v={isChange ? "primary" : "ghost"} className="!min-h-[46px] !rounded-full !px-4 !text-sm !uppercase !tracking-wider" disabled={isRunning} onClick={() => handleQuickCheck(area.name)}>
-                        <IconPulse size={14} /><span>{isRunning ? "Verifying pass…" : "Check for change"}</span>
+                      <Button v={isChange ? "primary" : "ghost"} className="!min-h-[46px] !rounded-full !px-4 !text-sm !uppercase !tracking-wider" onClick={() => navigate("/admin/areas")}>
+                        <IconPulse size={14} /><span>Open grid analysis</span>
                       </Button>
                       <Button v="ghost" className="!min-h-[46px] !rounded-full !px-4 !text-sm !uppercase !tracking-wider" onClick={() => navigate("/admin/satellite")}>
                         Upload imagery
@@ -355,6 +343,9 @@ export default function Admin() {
                 );
               })}
             </div>
+            {data?.monitoring_areas?.length === 0 && (
+              <p className="mt-4 rounded-xl border border-dashed border-[#C9D5C6] bg-white/70 px-4 py-5 text-sm leading-6 text-[#687166]">No monitoring boundaries are registered yet. Add or inspect PMC/PCMC grids in <Link to="/admin/areas" className="font-bold text-[#405B3D] underline underline-offset-2">Monitoring areas</Link>.</p>
+            )}
           </section>
 
           {/* Satellite workflow note */}

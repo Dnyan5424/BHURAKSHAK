@@ -270,8 +270,8 @@ export default function Officer() {
                         {item.activity_type || item.change_type}
                       </h3>
                       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#687267]">
-                        <span>Disturbed area: <strong className="font-semibold text-[#3E4D40]">{item.area_hectares ?? 2.8} ha</strong></span>
-                        <span>Algorithm confidence: <strong className="font-semibold text-[#3E4D40]">{item.confidence ?? 86}%</strong></span>
+                        <span>Disturbed area: <strong className="font-semibold text-[#3E4D40]">{item.area_hectares != null ? `${Number(item.area_hectares).toFixed(2)} ha` : "Unavailable"}</strong></span>
+                        <span>Algorithm confidence: <strong className="font-semibold text-[#3E4D40]">{item.confidence != null ? `${Math.round(Number(item.confidence))}%` : "Unavailable"}</strong></span>
                       </div>
 
                       {item.petition?.description && (

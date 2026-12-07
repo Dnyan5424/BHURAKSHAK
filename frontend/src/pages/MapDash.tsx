@@ -81,6 +81,7 @@ export default function MapDash() {
               <Button
                 key={val}
                 v={view === val ? "primary" : "ghost"}
+                aria-pressed={view === val}
                 className={`!min-h-[40px] rounded-lg !px-3 text-xs font-bold sm:text-sm ${view === val ? "" : "border border-[#D8DFD3] bg-white text-[#52614F]"}`}
                 onClick={() => setView(val)}
               >
@@ -111,6 +112,7 @@ export default function MapDash() {
                 <button
                   key={lvl}
                   type="button"
+                  aria-pressed={filter === lvl}
                   onClick={() => setFilter(lvl)}
                   className={`min-h-[40px] rounded-lg border px-4 text-sm font-semibold transition-colors ${
                     filter === lvl
@@ -131,6 +133,7 @@ export default function MapDash() {
                 <button
                   key={activity}
                   type="button"
+                  aria-pressed={activityFilter === activity}
                   onClick={() => setActivityFilter(activity)}
                   className={`min-h-[38px] rounded-lg border px-3.5 text-sm font-medium transition-colors ${
                     activityFilter === activity
@@ -167,6 +170,13 @@ export default function MapDash() {
               overlay={scene ? { url: API + scene.preview, bounds: scene.bounds } : undefined}
             />
 
+            {!loading && visibleDetections.length === 0 && (
+              <div role="status" className="pointer-events-none absolute left-1/2 top-1/2 z-[450] w-[min(90%,360px)] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-[#D5DDD1] bg-white/95 p-4 text-center shadow-md backdrop-blur-sm">
+                <p className="text-sm font-semibold text-[#344A35]">No observations match these filters</p>
+                <p className="mt-1 text-xs leading-5 text-[#74806F]">Change the attention or activity filters to see other mapped records.</p>
+              </div>
+            )}
+
             {/* Map legend */}
             <div className="absolute bottom-3 left-3 z-[500] max-w-[calc(100%-1.5rem)] rounded-lg border border-[#D5DDD1] bg-white/95 p-3 shadow-md backdrop-blur-sm sm:bottom-4 sm:left-4 sm:p-4">
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#405B3D]">
@@ -174,7 +184,7 @@ export default function MapDash() {
               </p>
               <Legend />
               <p className="mt-2 border-t border-[#E1E6DD] pt-2 text-[11px] leading-5 text-[#74806F]">
-                Green: Normal · Yellow: Needs checking · Orange: High attention · Red: Critical
+                Green: Low · Amber: Moderate · Orange: High · Red: Critical
               </p>
             </div>
           </div>

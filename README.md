@@ -288,6 +288,7 @@ The backend includes a comprehensive pytest suite verifying authentication, spec
 
 ```bash
 cd backend
+pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
 

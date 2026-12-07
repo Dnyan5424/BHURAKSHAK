@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { api, API, download, role } from "../api";
-import MapView from "../MapView";
+import MapView, { Legend } from "../MapView";
 import {
   Button,
   FormField,
@@ -42,6 +42,7 @@ export default function CaseDetail() {
 
   const [decision, setDecision] = useState(OFFICER_DECISIONS[1]); // 'Potential Violation'
   const [remarks, setRemarks] = useState("");
+  const [permitReference, setPermitReference] = useState("");
   const [fieldPhoto, setFieldPhoto] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [decisionSubmitted, setDecisionSubmitted] = useState(false);
@@ -71,6 +72,7 @@ export default function CaseDetail() {
             if (matched.decision) {
               setDecision(matched.decision);
               setRemarks(matched.remarks || "");
+              setPermitReference(matched.permit_reference || "");
             }
           }
         }
@@ -99,6 +101,7 @@ export default function CaseDetail() {
       await api.patch(`/api/officer/cases/${officerCase.case_id}/decision`, {
         decision,
         remarks: remarks.trim(),
+        permit_reference: permitReference.trim(),
       });
 
       if (fieldPhoto) {
@@ -140,7 +143,8 @@ export default function CaseDetail() {
     );
   }
 
-  const scene = scenes.find((s) => s.image_type === view);
+  const linkedSceneId = detection.satellite_observations?.[view]?.id;
+  const scene = scenes.find((item) => item.id === linkedSceneId);
   const petition = officerCase?.petition;
 
   return (
@@ -243,6 +247,7 @@ export default function CaseDetail() {
                 <Button
                   v={view === "before" ? "primary" : "ghost"}
                   className="min-h-[40px] flex-1 rounded-md !px-4 text-sm font-semibold sm:flex-none"
+                  aria-pressed={view === "before"}
                   onClick={() => setView("before")}
                 >
                   Baseline
@@ -250,6 +255,7 @@ export default function CaseDetail() {
                 <Button
                   v={view === "after" ? "primary" : "ghost"}
                   className="min-h-[40px] flex-1 rounded-md !px-4 text-sm font-semibold sm:flex-none"
+                  aria-pressed={view === "after"}
                   onClick={() => setView("after")}
                 >
                   Recent pass
@@ -267,8 +273,12 @@ export default function CaseDetail() {
                 Optical frame: <span className="capitalize">{view}</span> · Detection boundary highlighted
               </div>
             </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E0E5DC] bg-[#F8F9F6] px-5 py-3">
+              <Legend />
+              {!scene && <span className="text-xs font-medium text-[#7A6854]" role="status">No scene preview is linked to this record.</span>}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E0E5DC] bg-white px-5 py-3 text-sm text-[#788274]">
-              <span>Evidence layer: {scene ? "Scene preview available" : "No scene preview available"}</span>
+              <span>{scene ? `Scene: ${scene.scene_date} · ${scene.source || scene.sensor || "Satellite observation"}` : "No linked satellite scene preview is available for this case."}</span>
               <span className="font-mono text-xs font-semibold uppercase tracking-wide">Geospatial review</span>
             </div>
           </div>
@@ -371,7 +381,7 @@ export default function CaseDetail() {
                 <label className="mb-3 block text-sm font-bold text-[#263B2A]">
                   Official case outcome
                 </label>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div role="group" aria-label="Official case outcome" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {OFFICER_DECISIONS.map((d) => {
                     const isSelected = decision === d;
                     return (
@@ -393,6 +403,18 @@ export default function CaseDetail() {
                   })}
                 </div>
               </div>
+
+              {decision === "Legal / Permitted" && (
+                <FormField label="Permit or record reference (mandatory)" hint="Enter the permit number or official record used to support this decision.">
+                  <input
+                    required
+                    value={permitReference}
+                    onChange={(event) => setPermitReference(event.target.value)}
+                    placeholder="e.g. Permit number or file reference"
+                    className="w-full rounded-lg border border-[#CDD8C9] bg-white px-3 py-3 text-sm text-[#263B2A] placeholder:text-[#9AA397] focus:border-[#718A68] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40"
+                  />
+                </FormField>
+              )}
 
               <FormField
                 label="Officer inspection remark (mandatory)"
@@ -425,7 +447,7 @@ export default function CaseDetail() {
                 <Button
                   v="primary"
                   className="w-full !min-h-[50px] rounded-lg text-base font-bold"
-                  disabled={saving || !remarks.trim()}
+                  disabled={saving || !remarks.trim() || (decision === "Legal / Permitted" && !permitReference.trim())}
                   onClick={handleSubmitDecision}
                 >
                   {saving ? "Recording determination…" : "Submit official decision"}

@@ -262,10 +262,10 @@ export default function AdminCases() {
                     <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#697568] sm:text-base">
                       <span className="inline-flex items-center gap-2">
                         <IconPin size={17} />
-                        Footprint: <b className="text-[#263B2A]">{item.area_hectares ?? 2.8} ha</b>
+                        Footprint: <b className="text-[#263B2A]">{item.area_hectares != null ? `${Number(item.area_hectares).toFixed(2)} ha` : "Unavailable"}</b>
                       </span>
                       <span>
-                        Certainty: <b className="text-[#263B2A]">{item.confidence ?? 86}%</b>
+                        Certainty: <b className="text-[#263B2A]">{item.confidence != null ? `${Math.round(Number(item.confidence))}%` : "Unavailable"}</b>
                       </span>
                       {item.decision && (
                         <span className="text-[#405B3D]">

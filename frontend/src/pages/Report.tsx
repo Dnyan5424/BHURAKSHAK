@@ -109,7 +109,7 @@ export default function Report() {
 
   const [isAnonymous, setIsAnonymous] = useState(false);
 
-  const [consentGiven, setConsentGiven] = useState(true);
+  const [consentGiven, setConsentGiven] = useState(false);
 
 
 
@@ -398,7 +398,7 @@ export default function Report() {
         </div>
       </header>
 
-      <div className="mb-6 border border-[#D8DCCF] bg-white px-4 py-3 sm:px-5">
+        <div className="mb-6 border border-[#D8DCCF] bg-white px-4 py-3 sm:px-5" aria-label="Report submission progress">
         <Timeline
           steps={["1. Set location", "2. Describe issue", "3. Confirm & submit"]}
           currentStep={step}
@@ -498,7 +498,7 @@ export default function Report() {
           <div className="p-4 sm:p-5">
             <div className="mb-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#687267]">Disturbance category</p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <div role="group" aria-label="Disturbance category" className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {PROBLEM_CATEGORIES.map((cat) => {
                   const isSelected = category === cat.id;
                   return (

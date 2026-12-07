@@ -292,8 +292,12 @@ async def import_monitoring_grid_collection(
                 grid = MonitoringGrid(grid_id=p["grid_id"])
                 s.add(grid)
             grid.municipality = municipality
-            grid.ward_id = ward.id if ward else None
-            grid.ward_code = ward_code
+            grid.municipal_ward_id = ward.id if ward else None
+            grid.ward_id = str(p.get("ward_id") or "")
+            grid.corporation = str(p.get("corporation") or municipality)
+            grid.ward_no = str(p.get("ward_no") or ward_code)
+            grid.ward_name = str(p.get("ward_name") or "")
+            grid.ward_code = grid.ward_no
             grid.grid_size_m = 1000
             grid.grid_name = p.get("grid_name") or p["grid_id"]
             grid.geometry_geojson = json.dumps(mapping(geometry), separators=(",", ":"))
@@ -318,6 +322,7 @@ def municipalities(u=Depends(need("officer", "admin")), s=Depends(db)):
 def monitoring_grids(
     municipality: str | None = None,
     ward_code: str | None = None,
+    ward_no: str | None = None,
     grid_id: str | None = None,
     status: str | None = None,
     include_geometry: bool = False,
@@ -327,19 +332,20 @@ def monitoring_grids(
     query = s.query(MonitoringGrid).filter(MonitoringGrid.active.is_(True), MonitoringGrid.grid_size_m == 1000)
     if municipality in {"PMC", "PCMC"}:
         query = query.filter_by(municipality=municipality)
-    if ward_code:
-        query = query.filter_by(ward_code=ward_code)
+    if ward_no or ward_code:
+        query = query.filter_by(ward_no=ward_no or ward_code)
     if grid_id:
         query = query.filter_by(grid_id=grid_id)
     if status in {"Not Started", "Processing", "Completed", "Failed"}:
         query = query.filter_by(status=status)
     return [{
         "id": grid.id, "grid_id": grid.grid_id, "grid_name": grid.grid_name,
-        "municipality": grid.municipality, "ward_id": grid.ward_id, "ward_code": grid.ward_code,
+        "municipality": grid.municipality, "ward_id": grid.ward_id, "corporation": grid.corporation,
+        "ward_no": grid.ward_no, "ward_name": grid.ward_name, "ward_code": grid.ward_no or grid.ward_code,
         "grid_size_m": grid.grid_size_m, "area_sq_km": grid.area_sq_km, "status": grid.status,
         **({"geometry": json.loads(grid.geometry_geojson)} if include_geometry else {}),
         "last_job_id": grid.last_job_id,
-    } for grid in query.order_by(MonitoringGrid.municipality, MonitoringGrid.ward_code, MonitoringGrid.grid_id).limit(2000)]
+    } for grid in query.order_by(MonitoringGrid.municipality, MonitoringGrid.ward_no, MonitoringGrid.grid_id).limit(2000)]
 
 
 @router.get("/api/admin/monitoring-grids/{grid_id}")
@@ -349,7 +355,8 @@ def monitoring_grid_detail(grid_id: str, u=Depends(need("officer", "admin")), s=
         raise HTTPException(404, "1 km monitoring grid not found")
     return {
         "id": grid.id, "grid_id": grid.grid_id, "grid_name": grid.grid_name,
-        "municipality": grid.municipality, "ward_id": grid.ward_id, "ward_code": grid.ward_code,
+        "municipality": grid.municipality, "ward_id": grid.ward_id, "corporation": grid.corporation,
+        "ward_no": grid.ward_no, "ward_name": grid.ward_name, "ward_code": grid.ward_no or grid.ward_code,
         "grid_size_m": grid.grid_size_m, "area_sq_km": grid.area_sq_km, "status": grid.status,
         "geometry": json.loads(grid.geometry_geojson), "last_job_id": grid.last_job_id,
     }
@@ -359,10 +366,16 @@ def monitoring_grid_detail(grid_id: str, u=Depends(need("officer", "admin")), s=
 def municipality_wards(municipality: str, u=Depends(need("officer", "admin")), s=Depends(db)):
     if municipality.upper() not in {"PMC", "PCMC"}:
         raise HTTPException(422, "municipality must be PMC or PCMC")
-    return [{
-        "ward_code": ward.ward_code, "ward_name": ward.ward_name, "ward_type": ward.ward_type,
-        "area_sq_km": ward.area_sq_km,
-    } for ward in s.query(MunicipalWard).filter_by(municipality=municipality.upper()).order_by(MunicipalWard.ward_code)]
+    corporation = municipality.upper()
+    grids = s.query(MonitoringGrid.ward_no, MonitoringGrid.ward_name, MonitoringGrid.corporation).filter(
+        MonitoringGrid.municipality == corporation, MonitoringGrid.active.is_(True), MonitoringGrid.ward_no.isnot(None),
+    ).distinct().order_by(MonitoringGrid.ward_no).all()
+    if grids:
+        return [{"ward_no": row.ward_no, "ward_code": row.ward_no, "ward_name": row.ward_name,
+                 "corporation": row.corporation or corporation, "ward_type": "electoral"} for row in grids]
+    return [{"ward_no": ward.ward_code, "ward_code": ward.ward_code, "ward_name": ward.ward_name,
+             "corporation": corporation, "ward_type": ward.ward_type, "area_sq_km": ward.area_sq_km}
+            for ward in s.query(MunicipalWard).filter_by(municipality=corporation).order_by(MunicipalWard.ward_code)]
 
 
 @router.post("/api/admin/monitoring-grids/{grid_id}/run", status_code=202)

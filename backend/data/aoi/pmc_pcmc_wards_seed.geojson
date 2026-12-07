@@ -1,0 +1,1838 @@
+{
+ "type": "FeatureCollection",
+ "name": "pmc_pcmc_wards_seed",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.9,
+     18.596
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-01",
+    "corporation": "PMC",
+    "ward_no": 1,
+    "ward_name": "Kalas-Dhanori-Lohegaon",
+    "localities": [
+     "Kalas",
+     "Dhanori",
+     "Lohegaon"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.883,
+     18.575
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-02",
+    "corporation": "PMC",
+    "ward_no": 2,
+    "ward_name": "Phulenagar-Nagpur Chawl",
+    "localities": [
+     "Phulenagar",
+     "Nagpur Chawl"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.915,
+     18.575
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-03",
+    "corporation": "PMC",
+    "ward_no": 3,
+    "ward_name": "Vimannagar-Lohegaon",
+    "localities": [
+     "Vimannagar",
+     "Lohegaon"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.95,
+     18.56
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-04",
+    "corporation": "PMC",
+    "ward_no": 4,
+    "ward_name": "Kharadi-Wagholi",
+    "localities": [
+     "Kharadi",
+     "Wagholi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.91,
+     18.553
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-05",
+    "corporation": "PMC",
+    "ward_no": 5,
+    "ward_name": "Kalyaninagar-Vadgaonsheri",
+    "localities": [
+     "Kalyaninagar",
+     "Vadgaonsheri"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.888,
+     18.555
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-06",
+    "corporation": "PMC",
+    "ward_no": 6,
+    "ward_name": "Yerawada-Gandhinagar",
+    "localities": [
+     "Yerawada",
+     "Gandhinagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.845,
+     18.532
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-07",
+    "corporation": "PMC",
+    "ward_no": 7,
+    "ward_name": "Gokhalenagar-Wakdewadi",
+    "localities": [
+     "Gokhalenagar",
+     "Wakdewadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.815,
+     18.564
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-08",
+    "corporation": "PMC",
+    "ward_no": 8,
+    "ward_name": "Aundh-Bopodi",
+    "localities": [
+     "Aundh",
+     "Bopodi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.78,
+     18.55
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-09",
+    "corporation": "PMC",
+    "ward_no": 9,
+    "ward_name": "Sus-Baner-Pashan",
+    "localities": [
+     "Sus",
+     "Baner",
+     "Pashan"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.78,
+     18.51
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-10",
+    "corporation": "PMC",
+    "ward_no": 10,
+    "ward_name": "Bavdhan-Bhusari Colony",
+    "localities": [
+     "Bavdhan",
+     "Bhusari Colony"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.802,
+     18.509
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-11",
+    "corporation": "PMC",
+    "ward_no": 11,
+    "ward_name": "Rambaug Colony-Shivteerthnagar",
+    "localities": [
+     "Rambaug Colony",
+     "Shivteerthnagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.84,
+     18.533
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-12",
+    "corporation": "PMC",
+    "ward_no": 12,
+    "ward_name": "Shivajinagar-Model Colony",
+    "localities": [
+     "Shivajinagar",
+     "Model Colony"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.874,
+     18.532
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-13",
+    "corporation": "PMC",
+    "ward_no": 13,
+    "ward_name": "Pune Station-Jay Jawannagar",
+    "localities": [
+     "Pune Station",
+     "Jay Jawannagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.912,
+     18.533
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-14",
+    "corporation": "PMC",
+    "ward_no": 14,
+    "ward_name": "Koregaon Park-Ghorpadi-Mundhwa",
+    "localities": [
+     "Koregaon Park",
+     "Ghorpadi",
+     "Mundhwa"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.955,
+     18.52
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-15",
+    "corporation": "PMC",
+    "ward_no": 15,
+    "ward_name": "Manjri-Budhruk-Keshavnagar-Sadesatranali",
+    "localities": [
+     "Manjri",
+     "Budhruk",
+     "Keshavnagar",
+     "Sadesatranali"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.92,
+     18.505
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-16",
+    "corporation": "PMC",
+    "ward_no": 16,
+    "ward_name": "Hadapsar-Satavwadi",
+    "localities": [
+     "Hadapsar",
+     "Satavwadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.908,
+     18.498
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-17",
+    "corporation": "PMC",
+    "ward_no": 17,
+    "ward_name": "Ramtekdi-Malwadi-Vaiduwadi",
+    "localities": [
+     "Ramtekdi",
+     "Malwadi",
+     "Vaiduwadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.897,
+     18.485
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-18",
+    "corporation": "PMC",
+    "ward_no": 18,
+    "ward_name": "Wanowrie-Salunkhe Vihar",
+    "localities": [
+     "Wanowrie",
+     "Salunkhe Vihar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.893,
+     18.473
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-19",
+    "corporation": "PMC",
+    "ward_no": 19,
+    "ward_name": "Kondhwa Khurd-Kausurbaug",
+    "localities": [
+     "Kondhwa Khurd",
+     "Kausurbaug"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.863,
+     18.47
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-20",
+    "corporation": "PMC",
+    "ward_no": 20,
+    "ward_name": "Shankar Maharaj Math-Bibewadi",
+    "localities": [
+     "Shankar Maharaj Math",
+     "Bibewadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.868,
+     18.5
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-21",
+    "corporation": "PMC",
+    "ward_no": 21,
+    "ward_name": "Mukundnagar-Salisbury Park",
+    "localities": [
+     "Mukundnagar",
+     "Salisbury Park"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.873,
+     18.512
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-22",
+    "corporation": "PMC",
+    "ward_no": 22,
+    "ward_name": "Kashewadi-Dias Plot",
+    "localities": [
+     "Kashewadi",
+     "Dias Plot"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.864,
+     18.515
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-23",
+    "corporation": "PMC",
+    "ward_no": 23,
+    "ward_name": "Rawiwar Peth-Nana Peth",
+    "localities": [
+     "Rawiwar Peth",
+     "Nana Peth"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.863,
+     18.519
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-24",
+    "corporation": "PMC",
+    "ward_no": 24,
+    "ward_name": "Kasba Ganpati-Kamla Nehru Hospital-KEM hospital",
+    "localities": [
+     "Kasba Ganpati",
+     "Kamla Nehru Hospital",
+     "KEM hospital"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.856,
+     18.516
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-25",
+    "corporation": "PMC",
+    "ward_no": 25,
+    "ward_name": "Shaniwar Peth-Mahatma Phule Mandai",
+    "localities": [
+     "Shaniwar Peth",
+     "Mahatma Phule Mandai"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.864,
+     18.511
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-26",
+    "corporation": "PMC",
+    "ward_no": 26,
+    "ward_name": "Ghorpade Peth-Gurwar Peth-Samta Bhoomi",
+    "localities": [
+     "Ghorpade Peth",
+     "Gurwar Peth",
+     "Samta Bhoomi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.85,
+     18.504
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-27",
+    "corporation": "PMC",
+    "ward_no": 27,
+    "ward_name": "Navi Peth-Parvati",
+    "localities": [
+     "Navi Peth",
+     "Parvati"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.835,
+     18.49
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-28",
+    "corporation": "PMC",
+    "ward_no": 28,
+    "ward_name": "Janta Vasahat-Hingane Khurd",
+    "localities": [
+     "Janta Vasahat",
+     "Hingane Khurd"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.83,
+     18.51
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-29",
+    "corporation": "PMC",
+    "ward_no": 29,
+    "ward_name": "Deccan Gymkhana-Happy Colony",
+    "localities": [
+     "Deccan Gymkhana",
+     "Happy Colony"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.818,
+     18.492
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-30",
+    "corporation": "PMC",
+    "ward_no": 30,
+    "ward_name": "Karvenagar-Hingane Home Colony",
+    "localities": [
+     "Karvenagar",
+     "Hingane Home Colony"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.812,
+     18.503
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-31",
+    "corporation": "PMC",
+    "ward_no": 31,
+    "ward_name": "Mayur Colony-Kothrud",
+    "localities": [
+     "Mayur Colony",
+     "Kothrud"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.801,
+     18.49
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-32",
+    "corporation": "PMC",
+    "ward_no": 32,
+    "ward_name": "Warje-Popularnagar",
+    "localities": [
+     "Warje",
+     "Popularnagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.79,
+     18.456
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-33",
+    "corporation": "PMC",
+    "ward_no": 33,
+    "ward_name": "Shivane-Khadakwasla-Dhayari",
+    "localities": [
+     "Shivane",
+     "Khadakwasla",
+     "Dhayari"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.815,
+     18.46
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-34",
+    "corporation": "PMC",
+    "ward_no": 34,
+    "ward_name": "Vadgaon Budhruk-Dhayari",
+    "localities": [
+     "Vadgaon Budhruk",
+     "Dhayari"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.83,
+     18.482
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-35",
+    "corporation": "PMC",
+    "ward_no": 35,
+    "ward_name": "Suncity-Manikbaug",
+    "localities": [
+     "Suncity",
+     "Manikbaug"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.855,
+     18.487
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-36",
+    "corporation": "PMC",
+    "ward_no": 36,
+    "ward_name": "Sahakarnagar-Padmavati",
+    "localities": [
+     "Sahakarnagar",
+     "Padmavati"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.858,
+     18.456
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-37",
+    "corporation": "PMC",
+    "ward_no": 37,
+    "ward_name": "Dhankawadi-Katraj Dairy",
+    "localities": [
+     "Dhankawadi",
+     "Katraj Dairy"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.848,
+     18.456
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-38",
+    "corporation": "PMC",
+    "ward_no": 38,
+    "ward_name": "Balajinagar-Ambegaon-Katraj",
+    "localities": [
+     "Balajinagar",
+     "Ambegaon",
+     "Katraj"
+    ],
+    "seats": 5,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.866,
+     18.468
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-39",
+    "corporation": "PMC",
+    "ward_no": 39,
+    "ward_name": "Upper Super Indiranagar",
+    "localities": [
+     "Upper Super Indiranagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.904,
+     18.458
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-40",
+    "corporation": "PMC",
+    "ward_no": 40,
+    "ward_name": "Kondhwa Budhruk-Yeolewadi",
+    "localities": [
+     "Kondhwa Budhruk",
+     "Yeolewadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.918,
+     18.46
+    ]
+   },
+   "properties": {
+    "ward_id": "PMC-41",
+    "corporation": "PMC",
+    "ward_no": 41,
+    "ward_name": "Mohammadwadi-Undri",
+    "localities": [
+     "Mohammadwadi",
+     "Undri"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Wikipedia: 2026 Pune Municipal Corporation election (ward table, 2025 SEC delimitation)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.77,
+     18.7
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-01",
+    "corporation": "PCMC",
+    "ward_no": 1,
+    "ward_name": "Chikhali Gaothan-More Wasti",
+    "localities": [
+     "Chikhali Gaothan",
+     "More Wasti"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.845,
+     18.67
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-02",
+    "corporation": "PCMC",
+    "ward_no": 2,
+    "ward_name": "Moshi-Borhadewadi",
+    "localities": [
+     "Moshi",
+     "Borhadewadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.9,
+     18.635
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-03",
+    "corporation": "PCMC",
+    "ward_no": 3,
+    "ward_name": "Charholi-Dudulgaon",
+    "localities": [
+     "Charholi",
+     "Dudulgaon"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.86,
+     18.615
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-04",
+    "corporation": "PCMC",
+    "ward_no": 4,
+    "ward_name": "Dighi-Bopkhel",
+    "localities": [
+     "Dighi",
+     "Bopkhel"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.843,
+     18.635
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-05",
+    "corporation": "PCMC",
+    "ward_no": 5,
+    "ward_name": "Gawali Nagar-Chakrapani Vasahat",
+    "localities": [
+     "Gawali Nagar",
+     "Chakrapani Vasahat"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.855,
+     18.645
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-06",
+    "corporation": "PCMC",
+    "ward_no": 6,
+    "ward_name": "Dhawade Wasti-Sadguru Nagar",
+    "localities": [
+     "Dhawade Wasti",
+     "Sadguru Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.84,
+     18.645
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-07",
+    "corporation": "PCMC",
+    "ward_no": 7,
+    "ward_name": "Bhosari Gaothan-Sandvik Colony",
+    "localities": [
+     "Bhosari Gaothan",
+     "Sandvik Colony"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.855,
+     18.638
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-08",
+    "corporation": "PCMC",
+    "ward_no": 8,
+    "ward_name": "Indrayani Nagar-Balaji Nagar",
+    "localities": [
+     "Indrayani Nagar",
+     "Balaji Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.812,
+     18.638
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-09",
+    "corporation": "PCMC",
+    "ward_no": 9,
+    "ward_name": "Nehru Nagar-Kharalwadi",
+    "localities": [
+     "Nehru Nagar",
+     "Kharalwadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.796,
+     18.643
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-10",
+    "corporation": "PCMC",
+    "ward_no": 10,
+    "ward_name": "Sambhaji Nagar-Morwadi",
+    "localities": [
+     "Sambhaji Nagar",
+     "Morwadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.79,
+     18.665
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-11",
+    "corporation": "PCMC",
+    "ward_no": 11,
+    "ward_name": "Krishna Nagar-Gharakul Project",
+    "localities": [
+     "Krishna Nagar",
+     "Gharakul Project"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.777,
+     18.68
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-12",
+    "corporation": "PCMC",
+    "ward_no": 12,
+    "ward_name": "Talawade Gaothan-Rupi Nagar",
+    "localities": [
+     "Talawade Gaothan",
+     "Rupi Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.77,
+     18.661
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-13",
+    "corporation": "PCMC",
+    "ward_no": 13,
+    "ward_name": "Nigdi Gaothan-Yamuna Nagar",
+    "localities": [
+     "Nigdi Gaothan",
+     "Yamuna Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.783,
+     18.645
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-14",
+    "corporation": "PCMC",
+    "ward_no": 14,
+    "ward_name": "Chinchwad Railway Station-Akurdi Gaothan",
+    "localities": [
+     "Chinchwad Railway Station",
+     "Akurdi Gaothan"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.765,
+     18.652
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-15",
+    "corporation": "PCMC",
+    "ward_no": 15,
+    "ward_name": "Nigdi-Pradhikaran",
+    "localities": [
+     "Nigdi",
+     "Pradhikaran"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.74,
+     18.645
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-16",
+    "corporation": "PCMC",
+    "ward_no": 16,
+    "ward_name": "Ravet-Kiwale",
+    "localities": [
+     "Ravet",
+     "Kiwale"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.784,
+     18.634
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-17",
+    "corporation": "PCMC",
+    "ward_no": 17,
+    "ward_name": "Walhekarwadi-Chinchwade Nagar",
+    "localities": [
+     "Walhekarwadi",
+     "Chinchwade Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.795,
+     18.632
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-18",
+    "corporation": "PCMC",
+    "ward_no": 18,
+    "ward_name": "Chinchwad Gaothan-Keshav Nagar",
+    "localities": [
+     "Chinchwad Gaothan",
+     "Keshav Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.795,
+     18.623
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-19",
+    "corporation": "PCMC",
+    "ward_no": 19,
+    "ward_name": "Empire Estate-Anand Nagar",
+    "localities": [
+     "Empire Estate",
+     "Anand Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.818,
+     18.62
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-20",
+    "corporation": "PCMC",
+    "ward_no": 20,
+    "ward_name": "Sant Tukaram Nagar-Kasarwadi",
+    "localities": [
+     "Sant Tukaram Nagar",
+     "Kasarwadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.804,
+     18.626
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-21",
+    "corporation": "PCMC",
+    "ward_no": 21,
+    "ward_name": "Pimpri Gaon-Jijamata Hospital",
+    "localities": [
+     "Pimpri Gaon",
+     "Jijamata Hospital"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.793,
+     18.613
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-22",
+    "corporation": "PCMC",
+    "ward_no": 22,
+    "ward_name": "Kalewadi-Nade Nagar",
+    "localities": [
+     "Kalewadi",
+     "Nade Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.772,
+     18.614
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-23",
+    "corporation": "PCMC",
+    "ward_no": 23,
+    "ward_name": "Thergaon Gaothan-Padwal Nagar",
+    "localities": [
+     "Thergaon Gaothan",
+     "Padwal Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.765,
+     18.62
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-24",
+    "corporation": "PCMC",
+    "ward_no": 24,
+    "ward_name": "Ganesh Nagar-Padamji Paper Mill",
+    "localities": [
+     "Ganesh Nagar",
+     "Padamji Paper Mill"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.745,
+     18.622
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-25",
+    "corporation": "PCMC",
+    "ward_no": 25,
+    "ward_name": "Punawale-Tathawade",
+    "localities": [
+     "Punawale",
+     "Tathawade"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.776,
+     18.596
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-26",
+    "corporation": "PCMC",
+    "ward_no": 26,
+    "ward_name": "Pimple Nilakh-Kaspate Wasti",
+    "localities": [
+     "Pimple Nilakh",
+     "Kaspate Wasti"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.787,
+     18.602
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-27",
+    "corporation": "PCMC",
+    "ward_no": 27,
+    "ward_name": "Kalewadi-Rahatani Gaothan",
+    "localities": [
+     "Kalewadi",
+     "Rahatani Gaothan"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.794,
+     18.595
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-28",
+    "corporation": "PCMC",
+    "ward_no": 28,
+    "ward_name": "Pimple Saudagar",
+    "localities": [
+     "Pimple Saudagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.802,
+     18.586
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-29",
+    "corporation": "PCMC",
+    "ward_no": 29,
+    "ward_name": "Pimple Gurav-Javalkar Nagar",
+    "localities": [
+     "Pimple Gurav",
+     "Javalkar Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.827,
+     18.583
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-30",
+    "corporation": "PCMC",
+    "ward_no": 30,
+    "ward_name": "Dapodi-Phugewadi",
+    "localities": [
+     "Dapodi",
+     "Phugewadi"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.803,
+     18.575
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-31",
+    "corporation": "PCMC",
+    "ward_no": 31,
+    "ward_name": "Navi Sangvi-Vinayak Nagar",
+    "localities": [
+     "Navi Sangvi",
+     "Vinayak Nagar"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.813,
+     18.581
+    ]
+   },
+   "properties": {
+    "ward_id": "PCMC-32",
+    "corporation": "PCMC",
+    "ward_no": 32,
+    "ward_name": "Sangvi Gaothan",
+    "localities": [
+     "Sangvi Gaothan"
+    ],
+    "seats": 4,
+    "ward_office": null,
+    "delimitation": "2025-26",
+    "coord_quality": "approx_anchor",
+    "name_source": "Free Press Journal: PCMC election results ward-wise list, 16 Jan 2026"
+   }
+  }
+ ]
+}
