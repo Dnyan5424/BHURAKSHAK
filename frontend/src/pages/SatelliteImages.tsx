@@ -6,9 +6,6 @@ import {
   IconSatellite,
   IconPulse,
   IconShieldCheck,
-  IconFileDoc,
-  IconPin,
-  TopoLinesGraphic,
 } from "../icons";
 
 export default function SatelliteImages() {
@@ -300,448 +297,407 @@ export default function SatelliteImages() {
     }
   };
 
-  return (
-    <main className="page-enter mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      {/* Title */}
-      <div className="mb-6 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#D8D2C4] pb-4">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-g2 flex items-center gap-1.5">
-            <IconSatellite size={14} />
-            Remote Sensing Pipeline
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-g1 mt-0.5">
-            Three-Click Satellite Check
-          </h1>
+return (
+    <main className="page-enter mx-auto w-full max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
+      <header className="mb-7 border-b border-[#D8DCCF] pb-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.17em] text-[#526B50]">
+              <IconSatellite size={15} />
+              <span>Remote sensing operations</span>
+              <span className="text-[#A3AA9A]">/</span>
+              <span className="font-mono tracking-wider">CHANGE ANALYSIS</span>
+            </div>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#26372C] sm:text-4xl">
+              Satellite change detection
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#687267]">
+              Compare baseline and recent satellite observations for a selected monitoring grid and review potential land-surface changes.
+            </p>
+          </div>
+          <div className="w-fit border border-[#D8DCCF] bg-[#F7F8F4] px-3 py-2">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#75816F]">Analysis workflow</p>
+            <p className="mt-0.5 text-sm font-semibold text-[#354638]">3 operational stages</p>
+          </div>
         </div>
-        <span className="text-xs text-mute font-medium">Automatic Spectral Differentiation</span>
-      </div>
+      </header>
 
       {error && (
-        <div className="mb-4 rounded-[6px] border border-red/30 bg-[#FFF5F3] px-4 py-3 text-xs text-red font-medium">
+        <div role="alert" className="mb-5 border border-[#D9B6AE] bg-[#FBF3F0] px-4 py-3 text-sm text-[#8A4036]">
           {error}
         </div>
       )}
-      {currentRole === "officer" || currentRole === "admin" ? (
-        <section className="mb-6 rounded-[12px] border border-[#CBD8CC] bg-white p-5 shadow-sm">
-          <h2 className="text-base font-bold text-ink">Search real Sentinel-2 data</h2>
-          <p className="mt-1 text-xs text-mute">Public Microsoft Planetary Computer catalogue, limited to the selected 1 km grid.</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <label className="text-xs font-semibold text-mute">Area / municipality<select aria-label="Select monitoring area" value={selectedMunicipality} onChange={(e) => {
-              const nextMunicipality = e.target.value;
-              const firstGrid = gridOptions.find((grid) => grid.municipality === nextMunicipality);
-              setSelectedMunicipality(nextMunicipality);
-              void selectGrid(firstGrid || null);
-            }} className="mt-1 w-full text-sm">
-              <option value="PMC">Pune Municipal Corporation (PMC)</option>
-              <option value="PCMC">Pimpri-Chinchwad Municipal Corporation (PCMC)</option>
-            </select></label>
-            <label className="text-xs font-semibold text-mute">1 km grid<select aria-label="Select 1 km monitoring grid" value={selectedGrid?.municipality === selectedMunicipality ? selectedGrid?.grid_id || "" : ""} onChange={(e) => {
-              const next = availableGrids.find((grid) => grid.grid_id === e.target.value);
-              void selectGrid(next || null);
-            }} className="mt-1 w-full text-sm">
-              {availableGrids.length ? availableGrids.map((grid) => <option key={grid.grid_id} value={grid.grid_id}>{grid.grid_id} · Ward {grid.ward_code}</option>) : <option value="">No grids available</option>}
-            </select></label>
-            <label className="text-xs font-semibold text-mute">From<input type="date" value={realStart} onChange={(e) => setRealStart(e.target.value)} className="mt-1 w-full text-sm" /></label>
-            <label className="text-xs font-semibold text-mute">To<input type="date" value={realEnd} onChange={(e) => setRealEnd(e.target.value)} className="mt-1 w-full text-sm" /></label>
-            <label className="text-xs font-semibold text-mute">Max cloud %<input type="number" min="0" max="20" value={realCloud} onChange={(e) => setRealCloud(e.target.value)} className="mt-1 w-full text-sm" /></label>
-            <Button disabled={fetchingRemote || gridGeometryLoading || !selectedGrid?.geometry} onClick={searchRealScenes} className="self-end">{gridGeometryLoading ? "Loading grid…" : fetchingRemote ? "Searching..." : "Search catalogue"}</Button>
+
+      {(currentRole === "officer" || currentRole === "admin") && (
+        <section className="mb-7 border border-[#D8DCCF] bg-white" aria-labelledby="catalog-title">
+          <div className="border-b border-[#E3E7DE] px-4 py-4 sm:px-5">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#75816F]">Remote data access</p>
+                <h2 id="catalog-title" className="mt-1 text-lg font-semibold text-[#293B2E]">Search Sentinel-2 catalogue</h2>
+                <p className="mt-1 text-sm leading-5 text-[#687267]">
+                  Search the public Microsoft Planetary Computer catalogue for the selected monitoring grid.
+                </p>
+              </div>
+              <span className="mt-2 w-fit border border-[#D8DCCF] bg-[#F7F8F4] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#687267] sm:mt-0">
+                Maximum 6 results
+              </span>
+            </div>
           </div>
-          {realNotice && <p className="mt-3 text-xs font-semibold text-g1">{realNotice}</p>}
+
+          <div className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3 sm:p-5">
+            <label className="block text-xs font-semibold text-[#596458]">
+              Municipality
+              <select
+                aria-label="Select monitoring area"
+                value={selectedMunicipality}
+                onChange={(e) => {
+                  const nextMunicipality = e.target.value;
+                  const firstGrid = gridOptions.find((grid) => grid.municipality === nextMunicipality);
+                  setSelectedMunicipality(nextMunicipality);
+                  void selectGrid(firstGrid || null);
+                }}
+                className="mt-1.5 min-h-[42px] w-full border border-[#CDD4C8] bg-[#FBFCF9] px-3 text-sm text-[#293B2E]"
+              >
+                <option value="PMC">Pune Municipal Corporation (PMC)</option>
+                <option value="PCMC">Pimpri-Chinchwad Municipal Corporation (PCMC)</option>
+              </select>
+            </label>
+            <label className="block text-xs font-semibold text-[#596458]">
+              1 km monitoring grid
+              <select
+                aria-label="Select 1 km monitoring grid"
+                value={selectedGrid?.municipality === selectedMunicipality ? selectedGrid?.grid_id || "" : ""}
+                onChange={(e) => {
+                  const next = availableGrids.find((grid) => grid.grid_id === e.target.value);
+                  void selectGrid(next || null);
+                }}
+                className="mt-1.5 min-h-[42px] w-full border border-[#CDD4C8] bg-[#FBFCF9] px-3 text-sm text-[#293B2E]"
+              >
+                {availableGrids.length ? availableGrids.map((grid) => (
+                  <option key={grid.grid_id} value={grid.grid_id}>{grid.grid_id} · Ward {grid.ward_code}</option>
+                )) : <option value="">No grids available</option>}
+              </select>
+            </label>
+            <label className="block text-xs font-semibold text-[#596458]">
+              Start date
+              <input type="date" value={realStart} onChange={(e) => setRealStart(e.target.value)} className="mt-1.5 min-h-[42px] w-full border border-[#CDD4C8] bg-[#FBFCF9] px-3 text-sm" />
+            </label>
+            <label className="block text-xs font-semibold text-[#596458]">
+              End date
+              <input type="date" value={realEnd} onChange={(e) => setRealEnd(e.target.value)} className="mt-1.5 min-h-[42px] w-full border border-[#CDD4C8] bg-[#FBFCF9] px-3 text-sm" />
+            </label>
+            <label className="block text-xs font-semibold text-[#596458]">
+              Maximum cloud cover (%)
+              <input type="number" min="0" max="20" value={realCloud} onChange={(e) => setRealCloud(e.target.value)} className="mt-1.5 min-h-[42px] w-full border border-[#CDD4C8] bg-[#FBFCF9] px-3 text-sm" />
+            </label>
+            <div className="flex items-end">
+              <Button
+                disabled={fetchingRemote || gridGeometryLoading || !selectedGrid?.geometry}
+                onClick={searchRealScenes}
+                className="min-h-[42px] w-full"
+              >
+                {gridGeometryLoading ? "Loading grid…" : fetchingRemote ? "Searching catalogue…" : "Search satellite catalogue"}
+              </Button>
+            </div>
+          </div>
+
+          {realNotice && (
+            <div className="mx-4 mb-4 border-l-2 border-[#758B70] bg-[#F5F7F2] px-3 py-2 text-sm text-[#526153] sm:mx-5">
+              {realNotice}
+            </div>
+          )}
+
           {realScenes.length > 0 && (
-            <div className="mt-4 space-y-2">
-              {realScenes.map((scene) => (
-                <div key={scene.id} className="flex flex-col gap-2 rounded border border-line p-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-ink">{scene.external_scene_id}</p>
-                    <p className="text-[11px] text-mute">{scene.scene_date} · {scene.tile_id} · {scene.cloud_cover_percent.toFixed(2)}% cloud · {scene.download_status}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <a href={`${API}/api/satellite/scenes/${scene.id}/preview`} target="_blank" rel="noreferrer" className="inline-flex min-h-[34px] items-center rounded-[6px] border border-line px-2.5 text-xs font-bold text-gov">
-                      Preview image
-                    </a>
-                    <Button v="ghost" className="!min-h-[34px] text-xs" onClick={() => downloadSceneImage(scene)}>
-                      Download image
-                    </Button>
-                    <Button v="ghost" className="!min-h-[34px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "before" } : item))}>
-                      {scene.selectedType === "before" ? "Baseline selected" : "Use as baseline"}
-                    </Button>
-                    <Button v="ghost" className="!min-h-[34px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "after" } : item))}>
-                      {scene.selectedType === "after" ? "Recent selected" : "Use as recent"}
-                    </Button>
-                    <Button v="ghost" className="!min-h-[34px] text-xs" disabled={!scene.selectedType} onClick={() => scene.selectedType && downloadRealScene(scene, scene.selectedType)}>
-                      {scene.download_status === "complete" ? (scene.selectedType ? `Set as ${scene.selectedType}` : "Downloaded") : scene.selectedType ? `Download ${scene.selectedType}` : "Select before download"}
-                    </Button>
-                    <Button v="ghost" className="!min-h-[34px] text-xs" disabled={npzDownloadingId !== null} onClick={() => downloadSceneNpz(scene)}>
-                      {npzDownloadingId === scene.id ? "Preparing NPZ…" : "Download NPZ only"}
-                    </Button>
-                  </div>
-                </div>
-              ))}
+            <div className="border-t border-[#E3E7DE]">
+              <div className="flex items-center justify-between px-4 py-3 sm:px-5">
+                <h3 className="text-sm font-semibold text-[#354638]">Catalogue results</h3>
+                <span className="font-mono text-xs text-[#75816F]">{realScenes.length} scenes</span>
+              </div>
+              <div className="divide-y divide-[#E8EBE4]">
+                {realScenes.map((scene) => (
+                  <article key={scene.id} className="px-4 py-4 sm:px-5">
+                    <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+                      <div className="min-w-0">
+                        <p className="break-all font-mono text-xs font-semibold text-[#354638]">{scene.external_scene_id}</p>
+                        <p className="mt-1 text-xs leading-5 text-[#737D70]">
+                          {scene.scene_date} · Tile {scene.tile_id} · {scene.cloud_cover_percent.toFixed(2)}% cloud · {scene.download_status}
+                        </p>
+                        {scene.selectedType && (
+                          <span className="mt-2 inline-flex border border-[#C9D6C4] bg-[#F1F5EF] px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#526B50]">
+                            Selected as {scene.selectedType === "before" ? "baseline" : "recent"}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <a href={`${API}/api/satellite/scenes/${scene.id}/preview`} target="_blank" rel="noreferrer" className="inline-flex min-h-[36px] items-center border border-[#CDD4C8] px-3 text-xs font-semibold text-[#465747] hover:bg-[#F5F7F2]">
+                          Preview image ↗
+                        </a>
+                        <Button v="ghost" className="!min-h-[36px] text-xs" onClick={() => downloadSceneImage(scene)}>Download image</Button>
+                        <Button v="ghost" className="!min-h-[36px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "before" } : item))}>
+                          {scene.selectedType === "before" ? "Baseline selected" : "Use as baseline"}
+                        </Button>
+                        <Button v="ghost" className="!min-h-[36px] text-xs" onClick={() => setRealScenes((items) => items.map((item) => item.id === scene.id ? { ...item, selectedType: "after" } : item))}>
+                          {scene.selectedType === "after" ? "Recent selected" : "Use as recent"}
+                        </Button>
+                        <Button v="ghost" className="!min-h-[36px] text-xs" disabled={!scene.selectedType} onClick={() => scene.selectedType && downloadRealScene(scene, scene.selectedType)}>
+                          {scene.download_status === "complete" ? (scene.selectedType ? `Set as ${scene.selectedType}` : "Downloaded") : scene.selectedType ? `Download ${scene.selectedType}` : "Select before download"}
+                        </Button>
+                        <Button v="ghost" className="!min-h-[36px] text-xs" disabled={npzDownloadingId !== null} onClick={() => downloadSceneNpz(scene)}>
+                          {npzDownloadingId === scene.id ? "Preparing NPZ…" : "Download NPZ"}
+                        </Button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           )}
         </section>
-      ) : null}
+      )}
 
-      {/* 3-CLICK PIPELINE WORKSPACE */}
-      <div className="relative overflow-hidden rounded-[12px] border border-[#CBD8CC] bg-white p-5 sm:p-7 shadow-sm mb-6">
-        <TopoLinesGraphic className="absolute -top-10 -right-16 w-80 text-g2 pointer-events-none" />
-
-        {/* CLICK 1: SELECT MONITORING AREA */}
-        <div className="relative z-10 pb-5 border-b border-line">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="h-6 w-6 rounded-full bg-g1 text-accent flex items-center justify-center text-xs font-extrabold font-mono border border-accent/40">
-              1
-            </span>
-            <h2 className="text-base font-bold text-ink">
-              Click 1: Select Observation Boundary
-            </h2>
-          </div>
-          <p className="rounded-[6px] border border-line bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-mute">
-            Selected boundary: {selectedMunicipality} · {selectedGrid?.grid_id || "No grid selected"}
-          </p>
+      <section className="mb-7 border border-[#D8DCCF] bg-white" aria-labelledby="workflow-title">
+        <div className="border-b border-[#E3E7DE] px-4 py-4 sm:px-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#75816F]">Change detection workflow</p>
+          <h2 id="workflow-title" className="mt-1 text-xl font-semibold text-[#293B2E]">Three-stage comparison</h2>
+          <p className="mt-1 text-sm text-[#687267]">Select the grid, provide two observation dates, then execute the comparison.</p>
         </div>
 
-        {/* CLICK 2: UPLOAD / VERIFY IMAGES */}
-        <div className="relative z-10 py-5 border-b border-line">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="h-6 w-6 rounded-full bg-g1 text-accent flex items-center justify-center text-xs font-extrabold font-mono border border-accent/40">
-              2
-            </span>
-            <h2 className="text-base font-bold text-ink">
-              Click 2: Verify Satellite Optical Frames
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            {/* Before Image */}
-            <div className="border border-[#CBD8CC] rounded-[8px] p-4 bg-[#FAF8F4] text-center">
-              <span className="text-xs font-bold text-ink block mb-0.5">
-                Baseline Raster (Before)
-              </span>
-              <span className="text-[10px] text-mute block mb-3">
-                Pre-disturbance multispectral scene
-              </span>
-
-              {beforePreview ? (
-                <div className="relative mb-3">
-                  <img
-                    src={beforePreview}
-                    alt="Baseline satellite scene"
-                    className="h-36 w-full rounded object-cover border border-[#C5CDC5]"
-                  />
-                  <span className="absolute bottom-1.5 right-1.5 bg-black/70 text-white font-mono text-[9px] px-1.5 py-0.5 rounded">
-                    Baseline Loaded
-                  </span>
-                </div>
-              ) : (
-                <div className="h-36 border border-dashed border-[#CBD8CC] rounded flex flex-col items-center justify-center text-xs text-mute mb-3 bg-white px-3">
-                  {beforeFile ? (
-                    <>
-                      <span className="font-bold text-g1">{fileTypeLabel(beforeFile)}</span>
-                      <span className="mt-1 max-w-full truncate text-[11px]" title={beforeFile.name}>{beforeFile.name}</span>
-                    </>
-                  ) : "No baseline scene loaded"}
-                </div>
-              )}
-
-              <label className="inline-flex min-h-[36px] items-center justify-center rounded-[6px] border border-[#CBD8CC] bg-white px-3 text-xs font-bold text-ink hover:border-g2 cursor-pointer shadow-sm">
-                <span>Upload Before Raster</span>
-                <input
-                  type="file"
-                  accept=".npz,.tif,.tiff"
-                  onChange={(e) => e.target.files?.[0] && handleBeforeUpload(e.target.files[0])}
-                  className="hidden"
-                />
-              </label>
-              <p className="mt-2 text-[10px] text-mute">Accepted: NPZ spectral raster or GeoTIFF (.tif/.tiff)</p>
+        <div className="border-b border-[#E3E7DE] p-4 sm:p-5">
+          <div className="mb-3 flex items-center gap-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#B9C8B4] bg-[#F1F5EF] font-mono text-xs font-bold text-[#526B50]">01</span>
+            <div>
+              <h3 className="text-sm font-semibold text-[#354638]">Select observation boundary</h3>
+              <p className="text-xs text-[#737D70]">Choose a municipality and its monitoring grid above when catalogue access is available.</p>
             </div>
-
-            {/* After Image */}
-            <div className="border border-[#CBD8CC] rounded-[8px] p-4 bg-[#FAF8F4] text-center">
-              <span className="text-xs font-bold text-ink block mb-0.5">
-                Recent Raster (After)
-              </span>
-              <span className="text-[10px] text-mute block mb-3">
-                Current pass to check for changes
-              </span>
-
-              {afterPreview ? (
-                <div className="relative mb-3">
-                  <img
-                    src={afterPreview}
-                    alt="Recent satellite scene"
-                    className="h-36 w-full rounded object-cover border border-[#C5CDC5]"
-                  />
-                  <span className="absolute bottom-1.5 right-1.5 bg-black/70 text-white font-mono text-[9px] px-1.5 py-0.5 rounded">
-                    Recent Loaded
-                  </span>
-                </div>
-              ) : (
-                <div className="h-36 border border-dashed border-[#CBD8CC] rounded flex flex-col items-center justify-center text-xs text-mute mb-3 bg-white px-3">
-                  {afterFile ? (
-                    <>
-                      <span className="font-bold text-g1">{fileTypeLabel(afterFile)}</span>
-                      <span className="mt-1 max-w-full truncate text-[11px]" title={afterFile.name}>{afterFile.name}</span>
-                    </>
-                  ) : "No recent pass loaded"}
-                </div>
-              )}
-
-              <label className="inline-flex min-h-[36px] items-center justify-center rounded-[6px] border border-[#CBD8CC] bg-white px-3 text-xs font-bold text-ink hover:border-g2 cursor-pointer shadow-sm">
-                <span>Upload After Raster</span>
-                <input
-                  type="file"
-                  accept=".npz,.tif,.tiff"
-                  onChange={(e) => e.target.files?.[0] && handleAfterUpload(e.target.files[0])}
-                  className="hidden"
-                />
-              </label>
-              <p className="mt-2 text-[10px] text-mute">Accepted: NPZ spectral raster or GeoTIFF (.tif/.tiff)</p>
+          </div>
+          <div className="grid gap-2 border border-[#E1E6DC] bg-[#F7F8F4] px-3 py-3 sm:grid-cols-2">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Municipality</p>
+              <p className="mt-1 text-sm font-semibold text-[#354638]">{selectedMunicipality}</p>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Selected grid</p>
+              <p className="mt-1 font-mono text-sm font-semibold text-[#354638]">{selectedGrid?.grid_id || "No grid selected"}</p>
             </div>
           </div>
         </div>
 
-        {/* CLICK 3: CHECK FOR CHANGE */}
-        <div className="relative z-10 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="h-6 w-6 rounded-full bg-g1 text-accent flex items-center justify-center text-xs font-extrabold font-mono border border-accent/40">
-              3
-            </span>
-            <span className="text-xs text-mute leading-tight">
-              Execute automatic spectral band comparison across green cover and soil indices.
-            </span>
+        <div className="p-4 sm:p-5">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#B9C8B4] bg-[#F1F5EF] font-mono text-xs font-bold text-[#526B50]">02</span>
+            <div>
+              <h3 className="text-sm font-semibold text-[#354638]">Provide baseline and recent rasters</h3>
+              <p className="text-xs text-[#737D70]">Upload both scenes, or select and download both from the satellite catalogue.</p>
+            </div>
           </div>
 
-          <Button
-            v="primary"
-            className="!min-h-[46px] px-8 text-sm font-extrabold w-full sm:w-auto gap-2"
-            disabled={checking}
-            onClick={handleCheckForChange}
-          >
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="border border-[#D8DCCF] bg-[#F8F9F6]">
+              <div className="border-b border-[#E3E7DE] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Baseline · Before</p>
+                <h4 className="mt-1 text-sm font-semibold text-[#354638]">Pre-disturbance raster</h4>
+              </div>
+              <div className="p-4">
+                {beforePreview ? (
+                  <div className="relative mb-3">
+                    <img src={beforePreview} alt="Baseline satellite scene" className="h-44 w-full border border-[#D8DCCF] object-cover" />
+                    <span className="absolute bottom-2 left-2 border border-white/40 bg-[#26372C]/90 px-2 py-1 font-mono text-[10px] text-white">Baseline loaded</span>
+                  </div>
+                ) : (
+                  <div className="mb-3 flex h-44 flex-col items-center justify-center border border-dashed border-[#C9D3C5] bg-white px-3 text-center">
+                    {beforeFile ? (
+                      <>
+                        <span className="text-sm font-semibold text-[#526B50]">{fileTypeLabel(beforeFile)}</span>
+                        <span className="mt-1 max-w-full truncate text-xs text-[#737D70]" title={beforeFile.name}>{beforeFile.name}</span>
+                      </>
+                    ) : <span className="text-sm text-[#899287]">No baseline scene loaded</span>}
+                  </div>
+                )}
+                <label className="flex min-h-[40px] cursor-pointer items-center justify-center border border-[#CDD4C8] bg-white px-3 text-xs font-semibold text-[#465747] hover:bg-[#F1F5EF]">
+                  Upload baseline raster
+                  <input type="file" accept=".npz,.tif,.tiff" onChange={(e) => e.target.files?.[0] && handleBeforeUpload(e.target.files[0])} className="hidden" />
+                </label>
+                <p className="mt-2 text-[11px] text-[#7A8377]">Accepted formats: NPZ spectral raster, GeoTIFF (.tif / .tiff)</p>
+              </div>
+            </div>
+
+            <div className="border border-[#D8DCCF] bg-[#F8F9F6]">
+              <div className="border-b border-[#E3E7DE] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Recent · After</p>
+                <h4 className="mt-1 text-sm font-semibold text-[#354638]">Current observation raster</h4>
+              </div>
+              <div className="p-4">
+                {afterPreview ? (
+                  <div className="relative mb-3">
+                    <img src={afterPreview} alt="Recent satellite scene" className="h-44 w-full border border-[#D8DCCF] object-cover" />
+                    <span className="absolute bottom-2 left-2 border border-white/40 bg-[#26372C]/90 px-2 py-1 font-mono text-[10px] text-white">Recent loaded</span>
+                  </div>
+                ) : (
+                  <div className="mb-3 flex h-44 flex-col items-center justify-center border border-dashed border-[#C9D3C5] bg-white px-3 text-center">
+                    {afterFile ? (
+                      <>
+                        <span className="text-sm font-semibold text-[#526B50]">{fileTypeLabel(afterFile)}</span>
+                        <span className="mt-1 max-w-full truncate text-xs text-[#737D70]" title={afterFile.name}>{afterFile.name}</span>
+                      </>
+                    ) : <span className="text-sm text-[#899287]">No recent pass loaded</span>}
+                  </div>
+                )}
+                <label className="flex min-h-[40px] cursor-pointer items-center justify-center border border-[#CDD4C8] bg-white px-3 text-xs font-semibold text-[#465747] hover:bg-[#F1F5EF]">
+                  Upload recent raster
+                  <input type="file" accept=".npz,.tif,.tiff" onChange={(e) => e.target.files?.[0] && handleAfterUpload(e.target.files[0])} className="hidden" />
+                </label>
+                <p className="mt-2 text-[11px] text-[#7A8377]">Accepted formats: NPZ spectral raster, GeoTIFF (.tif / .tiff)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 border-t border-[#E3E7DE] bg-[#F7F8F4] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div className="flex items-start gap-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#B9C8B4] bg-white font-mono text-xs font-bold text-[#526B50]">03</span>
+            <div>
+              <h3 className="text-sm font-semibold text-[#354638]">Execute spectral comparison</h3>
+              <p className="mt-1 max-w-xl text-xs leading-5 text-[#737D70]">Compare vegetation and soil-related spectral signals across the selected scenes.</p>
+            </div>
+          </div>
+          <Button v="primary" className="!min-h-[46px] w-full gap-2 px-6 text-sm font-semibold sm:w-auto" disabled={checking} onClick={handleCheckForChange}>
             <IconPulse size={16} />
-            <span>{checking ? "Analyzing Spectral Bands…" : "Check for Change"}</span>
+            {checking ? "Analyzing spectral bands…" : "Run change detection"}
           </Button>
         </div>
-      </div>
+      </section>
 
-      {/* PLAIN LANGUAGE RESULTS DISPLAY */}
       {result && (
-        <div className="rounded-[10px] border border-red/30 bg-white p-5 sm:p-6 mb-6 shadow-sm border-t-4 border-t-red space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-line">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-red">
-                Change Detection Result
-              </span>
-              <h2 className="text-xl font-extrabold text-ink mt-0.5">{result.title}</h2>
+        <section className="mb-7 border border-[#D8DCCF] bg-white" aria-labelledby="results-title">
+          <div className="border-b border-[#E3E7DE] px-4 py-4 sm:px-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#75816F]">Analysis output</p>
+            <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <h2 id="results-title" className="text-xl font-semibold text-[#293B2E]">{result.title}</h2>
+              <AttentionBadge level={result.attention_level} />
             </div>
-            <AttentionBadge level={result.attention_level} />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-2">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-mute block">
-                Changed Area
-              </span>
-              <p className="text-lg font-bold font-mono text-ink mt-0.5">{result.area_affected}</p>
+          <div className="grid grid-cols-2 divide-x divide-y divide-[#E3E7DE] sm:grid-cols-4 sm:divide-y-0">
+            <div className="p-4">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Changed area</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-[#354638]">{result.area_affected}</p>
             </div>
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-mute block">
-                How sure is the system?
-              </span>
-              <p className="text-lg font-bold font-mono text-g2 mt-0.5">{result.how_sure}</p>
+            <div className="p-4">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Average confidence</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-[#526B50]">{result.how_sure}</p>
             </div>
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-mute block">
-                Attention Level
-              </span>
-              <p className="text-sm font-bold text-ink mt-1">{result.attention_level}</p>
+            <div className="p-4">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Attention level</p>
+              <p className="mt-1 text-sm font-semibold text-[#354638]">{result.attention_level}</p>
             </div>
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-mute block">
-                Near Forest Area?
-              </span>
-              <p className="text-sm font-bold text-ink mt-1">{result.near_forest}</p>
+            <div className="p-4">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Near forest area</p>
+              <p className="mt-1 text-sm font-semibold text-[#354638]">{result.near_forest}</p>
             </div>
           </div>
 
           {detectedAreas.length > 0 && (
-            <section className="border-t border-line pt-4">
-              <div className="flex items-center justify-between gap-3 mb-3">
+            <div className="border-t border-[#E3E7DE] px-4 py-4 sm:px-5">
+              <div className="mb-3 flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-extrabold text-ink">Detected change areas</h3>
-                  <p className="text-[11px] text-mute mt-0.5">
-                    Each area is a separate preliminary signal for officer verification.
-                  </p>
+                  <h3 className="text-base font-semibold text-[#354638]">Detected change areas</h3>
+                  <p className="mt-1 text-xs text-[#737D70]">Each record is a preliminary signal requiring officer verification.</p>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-g2">
-                  {detectedAreas.length} records
-                </span>
+                <span className="font-mono text-xs font-semibold text-[#526B50]">{detectedAreas.length} records</span>
               </div>
-
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-3 lg:grid-cols-2">
                 {detectedAreas.map((area, index) => {
-                  const nearForest =
-                    area.gis?.near_protected_area ||
-                    Number(area.gis?.distance_to_forest_m) < 300;
+                  const nearForest = area.gis?.near_protected_area || Number(area.gis?.distance_to_forest_m) < 300;
                   const caseId = detectedCaseIds[index];
                   return (
-                    <article
-                      key={area.id}
-                      className="rounded-[8px] border border-[#CBD8CC] bg-[#FAF8F4] p-4"
-                    >
+                    <article key={area.id} className="border border-[#D8DCCF] bg-[#FAFBF8] p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-mute">
-                            Detection #{area.id}
-                          </span>
-                          <h4 className="mt-1 text-sm font-extrabold text-g1">
-                            {area.change_type}
-                          </h4>
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#75816F]">Detection #{area.id}</p>
+                          <h4 className="mt-1 text-sm font-semibold text-[#354638]">{area.change_type}</h4>
                         </div>
                         <AttentionBadge level={area.risk_level} />
                       </div>
-
-                      <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
-                        <div>
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-mute">
-                            Changed area
-                          </span>
-                          <strong className="mt-0.5 block font-mono text-ink">
-                            {Number(area.area_hectares || 0).toFixed(2)} ha
-                          </strong>
-                        </div>
-                        <div>
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-mute">
-                            System certainty
-                          </span>
-                          <strong className="mt-0.5 block font-mono text-g2">
-                            {area.confidence ?? "—"}%
-                          </strong>
-                        </div>
-                        <div>
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-mute">
-                            Near forest area?
-                          </span>
-                          <strong className="mt-0.5 block text-ink">
-                            {nearForest ? "Yes" : "No"}
-                          </strong>
-                        </div>
-                        <div>
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-mute">
-                            GIS distance
-                          </span>
-                          <strong className="mt-0.5 block font-mono text-ink">
-                            {area.gis?.distance_to_forest_m != null
-                              ? `${Math.round(area.gis.distance_to_forest_m)} m`
-                              : "Unavailable"}
-                          </strong>
-                        </div>
+                      <div className="mt-4 grid grid-cols-2 gap-3 border-y border-[#E3E7DE] py-3">
+                        <div><p className="text-[10px] uppercase tracking-wider text-[#75816F]">Changed area</p><p className="mt-1 font-mono text-sm font-semibold text-[#354638]">{Number(area.area_hectares || 0).toFixed(2)} ha</p></div>
+                        <div><p className="text-[10px] uppercase tracking-wider text-[#75816F]">Confidence</p><p className="mt-1 font-mono text-sm font-semibold text-[#526B50]">{area.confidence ?? "—"}%</p></div>
+                        <div><p className="text-[10px] uppercase tracking-wider text-[#75816F]">Near forest area</p><p className="mt-1 text-sm font-semibold text-[#354638]">{nearForest ? "Yes" : "No"}</p></div>
+                        <div><p className="text-[10px] uppercase tracking-wider text-[#75816F]">GIS distance</p><p className="mt-1 font-mono text-sm font-semibold text-[#354638]">{area.gis?.distance_to_forest_m != null ? `${Math.round(area.gis.distance_to_forest_m)} m` : "Unavailable"}</p></div>
                       </div>
-
-                      <div className="mt-3 border-t border-line pt-3">
-                        <p className="text-[11px] leading-relaxed text-[#47574D]">
-                          {area.gis?.explanation || area.why_flagged || "Preliminary spectral change signal requires field verification."}
-                        </p>
-                        {area.evidence_calculations && (
-                          <div className="mt-3 rounded border border-g2/20 bg-white p-2.5 text-[10px] text-mute">
-                            <p className="font-bold uppercase tracking-wider text-g2">Evidence calculations</p>
-                            <p className="mt-1">
-                              Changed pixels: <b>{area.evidence_calculations.changed_pixels}</b> ·
-                              Valid coverage: <b>{area.evidence_calculations.valid_pixel_coverage_percent}%</b> ·
-                              Cloud estimate: <b>{area.evidence_calculations.cloud_fraction_percent}%</b>
-                            </p>
-                          </div>
-                        )}
-                        {caseId && (
-                          <Link
-                            to={`/case/${caseId}`}
-                            className="mt-3 inline-flex min-h-[32px] items-center rounded-[6px] bg-g1 px-3 text-[11px] font-bold text-white hover:bg-g2"
-                          >
-                            Review detection →
-                          </Link>
-                        )}
-                      </div>
+                      <p className="mt-3 text-xs leading-5 text-[#586457]">{area.gis?.explanation || area.why_flagged || "Preliminary spectral change signal requires field verification."}</p>
+                      {area.evidence_calculations && (
+                        <div className="mt-3 border border-[#E0E5DA] bg-white p-3 text-[11px] text-[#687267]">
+                          <p className="font-semibold uppercase tracking-wider text-[#526B50]">Evidence calculations</p>
+                          <p className="mt-1 leading-5">
+                            Changed pixels: <strong>{area.evidence_calculations.changed_pixels}</strong> · Valid coverage: <strong>{area.evidence_calculations.valid_pixel_coverage_percent}%</strong> · Cloud estimate: <strong>{area.evidence_calculations.cloud_fraction_percent}%</strong>
+                          </p>
+                        </div>
+                      )}
+                      {caseId && (
+                        <Link to={`/case/${caseId}`} className="mt-3 inline-flex min-h-[36px] items-center border border-[#425D45] bg-[#425D45] px-3 text-xs font-semibold text-white hover:bg-[#304735]">
+                          Review detection →
+                        </Link>
+                      )}
                     </article>
                   );
                 })}
               </div>
-            </section>
+            </div>
           )}
 
-          <div className="p-3.5 rounded-[6px] border border-g2/30 bg-[#EDF4EE] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex flex-col gap-3 border-t border-[#E3E7DE] bg-[#F5F7F2] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
-              <p className="font-bold text-g1">Status: {result.status}</p>
-              <p className="text-[#2B563D] mt-0.5">
-                Observation indexed and made available in the officer inspection queue.
-              </p>
+              <p className="text-sm font-semibold text-[#354638]">Status: {result.status}</p>
+              <p className="mt-1 text-xs text-[#687267]">Observation indexed and made available in the officer inspection queue.</p>
             </div>
-            {result.case_id && <Link
-              to={`/case/${result.case_id}`}
-              className="inline-flex min-h-[38px] items-center rounded-[6px] bg-g1 px-4 font-bold text-white hover:bg-g2 shadow-sm shrink-0"
-            >
-              Open Officer Review →
-            </Link>}
+            {result.case_id && (
+              <Link to={`/case/${result.case_id}`} className="inline-flex min-h-[40px] items-center justify-center border border-[#425D45] bg-[#425D45] px-4 text-xs font-semibold text-white hover:bg-[#304735]">
+                Open officer review →
+              </Link>
+            )}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* ADVANCED ACCORDION */}
-      <div className="rounded-[8px] border border-[#CBD8CC] bg-[#FAF8F4] overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setShowAdvanced(!showAdvanced)}
-          className="w-full p-4 text-left flex items-center justify-between hover:bg-white transition"
-        >
-          <span className="text-xs font-bold text-[#47574D] uppercase tracking-wider">
-            {showAdvanced ? "− Hide Advanced Parameters" : "+ Advanced Remote Sensing Options (Cloud Cover & Retrieval)"}
+      <section className="mb-7 border border-[#D8DCCF] bg-white" aria-labelledby="advanced-title">
+        <button type="button" onClick={() => setShowAdvanced(!showAdvanced)} aria-expanded={showAdvanced} className="flex min-h-[58px] w-full items-center justify-between gap-3 px-4 text-left hover:bg-[#FAFBF8] sm:px-5">
+          <span>
+            <span className="block text-sm font-semibold text-[#354638]">{showAdvanced ? "Hide advanced parameters" : "Advanced remote-sensing parameters"}</span>
+            <span className="mt-0.5 block text-xs text-[#7A8377]">Cloud-cover threshold and catalogue query controls</span>
           </span>
-          <span className="text-[11px] text-mute font-mono">Optional</span>
+          <span className="border border-[#D8DCCF] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#687267]">{showAdvanced ? "− Close" : "+ Optional"}</span>
         </button>
 
         {showAdvanced && (
-          <div className="p-4 space-y-4 border-t border-line bg-white text-xs">
-            <div className="grid sm:grid-cols-2 gap-4">
-              <FormField
-                label="Maximum Cloud Cover Threshold (%)"
-                hint="Filter out passes where cloud obscuration exceeds threshold."
+          <div className="grid gap-4 border-t border-[#E3E7DE] p-4 sm:grid-cols-2 sm:p-5">
+            <FormField label="Maximum cloud cover threshold (%)" hint="Filter out passes where cloud obscuration exceeds the selected threshold.">
+              <input type="number" min="0" max="100" value={cloudCover} onChange={(e) => setCloudCover(e.target.value)} className="w-full text-sm" />
+            </FormField>
+            <div>
+              <p className="mb-1 text-xs font-semibold text-[#596458]">Catalogue query</p>
+              <Button
+                v="ghost"
+                className="!min-h-[40px] w-full border border-[#CDD4C8] text-xs font-semibold"
+                disabled={fetchingRemote}
+                onClick={() => {
+                  setFetchingRemote(true);
+                  setTimeout(() => {
+                    setFetchingRemote(false);
+                    alert("Simulated Sentinel-2 pass verified and synchronized.");
+                  }, 1200);
+                }}
               >
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value={cloudCover}
-                  onChange={(e) => setCloudCover(e.target.value)}
-                  className="w-full text-xs"
-                />
-              </FormField>
-
-              <div>
-                <span className="block font-bold text-ink mb-1">Catalog Query</span>
-                <Button
-                  v="ghost"
-                  className="!min-h-[36px] text-xs font-bold w-full"
-                  disabled={fetchingRemote}
-                  onClick={() => {
-                    setFetchingRemote(true);
-                    setTimeout(() => {
-                      setFetchingRemote(false);
-                      alert("Simulated Sentinel-2 pass verified and synchronized.");
-                    }, 1200);
-                  }}
-                >
-                  <IconSatellite size={14} />
-                  <span>{fetchingRemote ? "Connecting to repository…" : "Fetch Latest Pass"}</span>
-                </Button>
-                <span className="text-[10px] text-mute mt-1 block">
-                  Queries simulated repository for latest clear multispectral pass.
-                </span>
-              </div>
+                <IconSatellite size={14} />
+                {fetchingRemote ? "Connecting to repository…" : "Fetch latest pass"}
+              </Button>
+              <p className="mt-2 text-[11px] leading-5 text-[#7A8377]">Queries simulated repository for latest clear multispectral pass.</p>
             </div>
           </div>
         )}
-      </div>
+      </section>
 
-      <div className="mt-6">
+      <div className="border-t border-[#D8DCCF] pt-5">
         <Disclaimer />
       </div>
     </main>

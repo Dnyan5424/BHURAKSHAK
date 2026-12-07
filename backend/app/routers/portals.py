@@ -1,15 +1,7 @@
-import os,csv,io,json
-from datetime import datetime
 from typing import Optional
-import numpy as np
-from fastapi import APIRouter,Depends,HTTPException,UploadFile,File,Form
-from fastapi.responses import FileResponse,Response
-from ..models import *
-from ..schemas import *
-from ..security import db,hp,make_token,user,need
-from ..config import DISCLAIMER
-from ..utils.helpers import *
-from .. import services as sv
+from fastapi import APIRouter, Depends
+from ..models import Portal
+from ..security import db
 router=APIRouter()
 @router.get("/api/portals")
 def portals(category:Optional[str]=None,s=Depends(db)):

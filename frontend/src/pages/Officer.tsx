@@ -1,14 +1,11 @@
 import { useEffect, useState, useMemo } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { api, role } from "../api";
 import { Button, AttentionBadge, StatusBadge, EmptyState } from "../ui";
 import {
   IconShieldCheck,
   IconSearch,
-  IconMapSheet,
   IconFileDoc,
-  IconPin,
-  TopoLinesGraphic,
 } from "../icons";
 
 export default function Officer() {
@@ -83,60 +80,84 @@ export default function Officer() {
   };
 
   return (
-    <main className="page-enter mx-auto max-w-5xl px-4 py-6 sm:py-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-[#D8D2C4] pb-4">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gov flex items-center gap-1.5">
-            <IconShieldCheck size={14} />
-            Field Verification Register
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-g1 mt-0.5">
-            Officer Case Queue
-          </h1>
-          <p className="text-xs text-mute mt-0.5">
-            Inspect remote sensing detections and record on-ground enforcement decisions.
-          </p>
-        </div>
+    <main className="page-enter mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
+      <header className="mb-7 border-b border-[#D8DCCF] pb-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#526B50]">
+              <IconShieldCheck size={15} />
+              <span>Field verification register</span>
+              <span className="text-[#A3AA9A]">/</span>
+              <span className="font-mono tracking-[0.12em]">OFFICER PORTAL</span>
+            </div>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#26372C] sm:text-4xl">
+              Officer case queue
+            </h1>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#687267]">
+              Review remote-sensing detections, examine supporting observations and record field enforcement decisions.
+            </p>
+          </div>
 
-        {/* Counter Indicators */}
-        <div className="flex items-center gap-2 text-xs">
-          <span className="rounded-[6px] border border-[#CBD8CC] bg-white px-3 py-1 font-semibold text-ink">
-            Assigned: <b>{cases.length}</b>
-          </span>
-          <span className="rounded-[6px] border border-[#EED7B3] bg-[#FCF4E7] px-3 py-1 font-semibold text-[#8A5314]">
-            Pending Decision: <b>{pendingCount}</b>
-          </span>
-          <span className="rounded-[6px] border border-[#F0BCBC] bg-[#FBE8E8] px-3 py-1 font-semibold text-red">
-            Critical/High: <b>{criticalCount}</b>
-          </span>
+          <div className="grid grid-cols-3 gap-2 sm:min-w-[390px]">
+            <div className="border-l-2 border-[#758B70] bg-[#F2F4EF] px-3 py-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#687267]">Assigned</p>
+              <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#293B2E]">{cases.length}</p>
+            </div>
+            <div className="border-l-2 border-[#B78B45] bg-[#F8F4EA] px-3 py-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#80683F]">Pending</p>
+              <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#705326]">{pendingCount}</p>
+            </div>
+            <div className="border-l-2 border-[#A85D50] bg-[#F8F0ED] px-3 py-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#8A554D]">High / critical</p>
+              <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#81483F]">{criticalCount}</p>
+            </div>
+          </div>
         </div>
-      </div>
+      </header>
 
       {error && (
-        <div className="mb-4 rounded-[6px] border border-red/30 bg-[#FFF5F3] px-4 py-3 text-xs text-red font-medium">
+        <div role="alert" className="mb-5 border border-[#D9B6AE] bg-[#FBF3F0] px-4 py-3 text-sm text-[#8A4036]">
           {error}
         </div>
       )}
+
       {alerts.length > 0 && (
-        <div className="mb-4 rounded-[8px] border border-[#EED7B3] bg-[#FFF9ED] px-4 py-3">
-          <p className="text-xs font-extrabold text-[#8A5314]">New automatic review alerts ({alerts.length})</p>
-          <p className="mt-1 text-xs text-mute">{alerts[0].message}</p>
-        </div>
-      )}
-      <section className="mb-5 rounded-[8px] border border-[#CBD8CC] bg-white p-4 shadow-sm">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-sm font-bold text-ink">Automatic real-satellite fetch</h2>
-            <p className="text-xs text-mute">Provider discovery runs once daily after 06:00 IST. This setting controls review checks.</p>
+        <section className="mb-5 border border-[#D9C8A5] bg-[#FAF6EC] px-4 py-4 sm:px-5" aria-label="Automatic review alerts">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#80602C]">
+                Automatic review alert · {alerts.length} active
+              </p>
+              <p className="mt-1 text-sm leading-6 text-[#625A4B]">{alerts[0].message}</p>
+            </div>
+            <span className="mt-1 inline-flex w-fit items-center border border-[#D9C8A5] px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#80602C]">
+              Attention required
+            </span>
           </div>
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="text-xs font-semibold text-mute">
+        </section>
+      )}
+
+      <section className="mb-7 border border-[#D8DCCF] bg-white" aria-labelledby="review-schedule-title">
+        <div className="flex flex-col gap-4 border-b border-[#E5E8E0] px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#72896B]" />
+              <h2 id="review-schedule-title" className="text-base font-semibold text-[#293B2E]">
+                Automatic review schedule
+              </h2>
+            </div>
+            <p className="mt-1 text-sm leading-5 text-[#687267]">
+              Provider discovery runs once daily after 06:00 IST. This setting controls review checks.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-end gap-3">
+            <label className="block text-xs font-semibold text-[#596458]">
               Review interval
               <select
                 value={frequency.frequency_minutes}
                 onChange={(e) => setFrequency({ ...frequency, frequency_minutes: Number(e.target.value) })}
-                className="mt-1 block min-h-[36px] text-sm"
+                className="mt-1.5 block min-h-[40px] min-w-[172px] border border-[#CDD4C8] bg-[#FBFCF9] px-3 text-sm text-[#293B2E] outline-none focus:border-[#607B5C] focus:ring-1 focus:ring-[#607B5C]"
               >
                 <option value={15}>Every 15 minutes</option>
                 <option value={60}>Every hour</option>
@@ -144,112 +165,149 @@ export default function Officer() {
                 <option value={1440}>Once a day</option>
               </select>
             </label>
-            <label className="flex min-h-[36px] items-center gap-2 px-2 text-xs font-semibold text-ink">
-              <input type="checkbox" checked={frequency.enabled} onChange={(e) => setFrequency({ ...frequency, enabled: e.target.checked })} />
+            <label className="flex min-h-[40px] items-center gap-2 border border-[#D8DCCF] px-3 text-sm font-medium text-[#435044]">
+              <input
+                type="checkbox"
+                checked={frequency.enabled}
+                onChange={(e) => setFrequency({ ...frequency, enabled: e.target.checked })}
+                className="h-4 w-4 accent-[#526B50]"
+              />
               Enabled
             </label>
-            <Button disabled={savingFrequency} onClick={saveFrequency}>{savingFrequency ? "Saving..." : "Save"}</Button>
+            <Button disabled={savingFrequency} onClick={saveFrequency}>
+              {savingFrequency ? "Saving..." : "Save schedule"}
+            </Button>
           </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F7F8F4] px-4 py-2.5 text-[11px] text-[#737D70] sm:px-5">
+          <span className="font-mono uppercase tracking-wider">Review configuration</span>
+          <span>{frequency.enabled ? "Scheduled checks enabled" : "Scheduled checks disabled"}</span>
         </div>
       </section>
 
-      {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 items-center justify-between mb-5 bg-white p-3 rounded-[8px] border border-[#CBD8CC]">
-        <div className="flex flex-wrap gap-1.5 w-full sm:w-auto">
-          {["All", "Pending", "Critical", "High", "Moderate", "Low"].map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              className={`rounded-[6px] px-3 py-1.5 text-xs font-semibold transition ${
-                filter === f
-                  ? "bg-gov text-white font-bold shadow-sm"
-                  : "border border-line bg-[#FAF8F4] text-mute hover:text-ink hover:bg-white"
-              }`}
-            >
-              {f === "Pending" ? "Awaiting Decision" : f}
-            </button>
-          ))}
+      <section aria-labelledby="case-register-title">
+        <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-[#75816F]">Work allocation</p>
+            <h2 id="case-register-title" className="mt-1 text-xl font-semibold text-[#293B2E]">
+              Assigned case register
+            </h2>
+          </div>
+          <p className="text-xs text-[#7A8377]">
+            Showing <span className="font-mono font-semibold text-[#3F5140]">{filteredCases.length}</span> of{" "}
+            <span className="font-mono font-semibold text-[#3F5140]">{cases.length}</span> cases
+          </p>
         </div>
 
-        <div className="w-full sm:w-64">
-          <input
-            type="search"
-            placeholder="Search case # or type..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full text-xs !min-h-[36px]"
-          />
+        <div className="mb-4 border border-[#D8DCCF] bg-white p-3 sm:p-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter cases by status or risk">
+              {["All", "Pending", "Critical", "High", "Moderate", "Low"].map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFilter(f)}
+                  aria-pressed={filter === f}
+                  className={`min-h-[36px] border px-3 text-xs font-semibold transition-colors ${
+                    filter === f
+                      ? "border-[#425D45] bg-[#425D45] text-white"
+                      : "border-[#D8DCCF] bg-[#FAFBF8] text-[#626E60] hover:border-[#91A18B] hover:bg-[#F2F5EF]"
+                  }`}
+                >
+                  {f === "Pending" ? "Awaiting decision" : f}
+                </button>
+              ))}
+            </div>
+            <label className="relative block w-full lg:max-w-xs">
+              <span className="sr-only">Search cases</span>
+              <IconSearch size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#899287]" />
+              <input
+                type="search"
+                placeholder="Search case number or type..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="min-h-[40px] w-full border border-[#CDD4C8] bg-[#FBFCF9] pl-9 pr-3 text-sm text-[#293B2E] outline-none placeholder:text-[#929A8F] focus:border-[#607B5C] focus:ring-1 focus:ring-[#607B5C]"
+              />
+            </label>
+          </div>
         </div>
-      </div>
 
-      {/* Cases Queue List */}
-      {loading ? (
-        <div className="text-center py-12 text-sm text-mute">Loading case register…</div>
-      ) : filteredCases.length === 0 ? (
-        <EmptyState icon={<IconFileDoc size={28} />}>
-          <p className="font-bold text-ink">No cases matching this criteria.</p>
-          <p className="text-xs text-mute mt-1">Adjust filters or search parameters above.</p>
-        </EmptyState>
-      ) : (
-        <div className="space-y-3">
-          {filteredCases.map((item) => {
-            const hasDecision = Boolean(item.decision);
-            return (
-              <div
-                key={item.case_id}
-                className="rounded-[10px] border border-[#CBD8CC] bg-white p-4 sm:p-5 hover:border-g2 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span className="font-mono text-xs font-extrabold text-gov">
-                      CASE-{item.case_id}
-                    </span>
-                    <AttentionBadge level={item.risk_level} />
-                    <StatusBadge status={item.case_status} />
-                    {item.petition?.code && (
-                      <span className="text-[11px] font-mono text-mute bg-[#FAF8F4] border border-line rounded px-1.5 py-0.5">
-                        {item.petition.code}
-                      </span>
-                    )}
-                  </div>
+        {loading ? (
+          <div className="border border-[#D8DCCF] bg-white px-5 py-14 text-center">
+            <div className="mx-auto mb-3 h-5 w-5 animate-spin rounded-full border-2 border-[#D8E0D5] border-t-[#526B50]" />
+            <p className="text-sm text-[#687267]">Loading case register…</p>
+          </div>
+        ) : filteredCases.length === 0 ? (
+          <div className="border border-[#D8DCCF] bg-white px-5 py-12 text-center">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center border border-[#D8DCCF] bg-[#F5F7F2] text-[#65775F]">
+              <IconFileDoc size={22} />
+            </div>
+            <p className="font-semibold text-[#354638]">No cases match these criteria.</p>
+            <p className="mt-1 text-sm text-[#7A8377]">Adjust the filters or search parameters above.</p>
+          </div>
+        ) : (
+          <div className="divide-y divide-[#E3E7DE] border border-[#D8DCCF] bg-white">
+            {filteredCases.map((item) => {
+              const hasDecision = Boolean(item.decision);
+              return (
+                <article key={item.case_id} className="px-4 py-5 transition-colors hover:bg-[#FAFBF8] sm:px-5">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-2 flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-bold tracking-wide text-[#526B50]">
+                          CASE-{item.case_id}
+                        </span>
+                        <AttentionBadge level={item.risk_level} />
+                        <StatusBadge status={item.case_status} />
+                        {item.petition?.code && (
+                          <span className="border border-[#E0E4DA] bg-[#F7F8F4] px-2 py-1 font-mono text-[10px] text-[#737D70]">
+                            {item.petition.code}
+                          </span>
+                        )}
+                      </div>
 
-                  <h3 className="text-base font-extrabold text-ink">
-                    {item.activity_type || item.change_type}
-                  </h3>
+                      <h3 className="text-lg font-semibold leading-snug text-[#293B2E]">
+                        {item.activity_type || item.change_type}
+                      </h3>
+                      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#687267]">
+                        <span>Disturbed area: <strong className="font-semibold text-[#3E4D40]">{item.area_hectares ?? 2.8} ha</strong></span>
+                        <span>Algorithm confidence: <strong className="font-semibold text-[#3E4D40]">{item.confidence ?? 86}%</strong></span>
+                      </div>
 
-                  <p className="text-xs text-mute mt-1">
-                    Disturbed Area: <b>{item.area_hectares ?? 2.8} ha</b> · Algorithm Confidence:{" "}
-                    <b>{item.confidence ?? 86}%</b>
-                  </p>
+                      {item.petition?.description && (
+                        <div className="mt-3 border-l-2 border-[#A7B39E] bg-[#F7F8F4] px-3 py-2">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Citizen observation</p>
+                          <p className="mt-1 line-clamp-2 text-sm leading-5 text-[#586457]">“{item.petition.description}”</p>
+                        </div>
+                      )}
 
-                  {item.petition?.description && (
-                    <p className="text-xs text-[#475569] mt-2 line-clamp-1 italic bg-[#FAF8F4] p-2 rounded border border-[#E2DDCF]">
-                      Citizen observation: "{item.petition.description}"
-                    </p>
-                  )}
-
-                  {hasDecision && (
-                    <div className="mt-2 text-xs text-g1 font-semibold flex items-center gap-1.5">
-                      <span className="text-g2">✓</span> Decision Recorded: <b>{item.decision}</b>
+                      {hasDecision && (
+                        <p className="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium text-[#526B50]">
+                          <IconShieldCheck size={15} />
+                          Decision recorded: <strong>{item.decision}</strong>
+                        </p>
+                      )}
                     </div>
-                  )}
-                </div>
 
-                <div className="shrink-0 flex sm:flex-col gap-2">
-                  <Button
-                    v={hasDecision ? "ghost" : "primary"}
-                    className="!min-h-[40px] text-xs font-bold w-full sm:w-auto"
-                    onClick={() => navigate(`/case/${item.id}`)}
-                  >
-                    {hasDecision ? "Review Dossier →" : "Review & Decide →"}
-                  </Button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+                    <div className="flex shrink-0 items-center gap-3 border-t border-[#EDF0E9] pt-3 lg:border-0 lg:pt-0">
+                      <span className={`text-[10px] font-bold uppercase tracking-wider ${hasDecision ? "text-[#71806D]" : "text-[#98713A]"}`}>
+                        {hasDecision ? "Decision on file" : "Action pending"}
+                      </span>
+                      <Button
+                        v={hasDecision ? "ghost" : "primary"}
+                        className="!min-h-[42px] text-xs font-bold"
+                        onClick={() => navigate(`/case/${item.id}`)}
+                      >
+                        {hasDecision ? "Review dossier →" : "Review & decide →"}
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </main>
   );
 }

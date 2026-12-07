@@ -8,10 +8,6 @@ from datetime import datetime
 
 import numpy as np
 import requests
-from rasterio.enums import Resampling
-from rasterio.mask import mask
-from rasterio.warp import reproject, transform as transform_coords, transform_geom
-from rasterio.transform import xy
 
 from ..config import PLANETARY_COMPUTER_STAC, PUNE_BOUNDARY_URL
 from ..utils.helpers import BASE
@@ -22,6 +18,22 @@ VALID_SCL = {4, 5, 6, 7}
 REQUEST_TIMEOUT = 300
 MAX_RETRIES = 2
 RASTER_JOB_LIMIT = threading.BoundedSemaphore(2)
+
+
+def _rasterio_api():
+    """Load Rasterio only for operations that actually need geospatial rasters."""
+    try:
+        import rasterio
+        from rasterio.enums import Resampling
+        from rasterio.mask import mask
+        from rasterio.warp import reproject, transform as transform_coords, transform_geom
+        from rasterio.transform import xy
+        return rasterio, Resampling, mask, reproject, transform_coords, transform_geom, xy
+    except (ImportError, OSError) as exc:
+        raise RuntimeError(
+            "Rasterio is unavailable in this Python environment. "
+            "Use the supported Python version or reinstall Rasterio before downloading satellite rasters."
+        ) from exc
 
 
 def pune_boundary():
@@ -98,7 +110,7 @@ def _signed(href):
 
 
 def _open_remote(href):
-    import rasterio
+    rasterio, *_ = _rasterio_api()
     for attempt in range(MAX_RETRIES + 1):
         try:
             return rasterio.open(_signed(href))
@@ -109,6 +121,7 @@ def _open_remote(href):
 
 
 def _target_grid(dataset, geometry):
+    _, _, mask, _, _, transform_geom, _ = _rasterio_api()
     source_geometry = transform_geom("EPSG:4326", dataset.crs, geometry)
     clipped, transform = mask(dataset, [source_geometry], crop=True, filled=False)
     if clipped.shape[1] == 0 or clipped.shape[2] == 0:
@@ -118,6 +131,7 @@ def _target_grid(dataset, geometry):
 
 def download_scene(metadata, output_directory):
     """Download only the six required assets and emit the existing five-band NPZ contract."""
+    rasterio, Resampling, _, reproject, transform_coords, _, xy = _rasterio_api()
     with RASTER_JOB_LIMIT:
         assets = metadata["assets"]
         missing = set((*BANDS, "SCL")) - set(assets)

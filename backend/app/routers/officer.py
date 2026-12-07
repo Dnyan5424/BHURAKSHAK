@@ -1,15 +1,12 @@
-import os,csv,io,json
+import os
 from datetime import datetime
-from typing import Optional
-import numpy as np
-from fastapi import APIRouter,Depends,HTTPException,UploadFile,File,Form
-from fastapi.responses import FileResponse,Response
-from ..models import *
-from ..schemas import *
-from ..security import db,hp,make_token,user,need
-from ..config import DISCLAIMER
-from ..utils.helpers import *
-from .. import services as sv
+from fastapi import APIRouter,Depends,HTTPException,UploadFile,File
+from fastapi.responses import FileResponse
+from ..models import Notification, Case, Detection, Petition
+from ..schemas import Decision
+from ..security import db,need
+from ..utils.helpers import BASE, DECISIONS, case_out
+from ..utils.uploads import save_photo
 router=APIRouter()
 @router.get("/api/officer/alerts")
 def alerts(u=Depends(need("officer","admin")),s=Depends(db)):
@@ -43,16 +40,13 @@ def decide(i:int,r:Decision,u=Depends(need("officer","admin")),s=Depends(db)):
 async def field(i:int,f:UploadFile=File(...),u=Depends(need("officer","admin")),s=Depends(db)):
     c=s.get(Case,i)
     if not c:raise HTTPException(404)
-    upload_dir = os.path.join(BASE,"data","uploads")
-    os.makedirs(upload_dir, exist_ok=True)
-    p=os.path.join(upload_dir,f"case{i}_{os.path.basename(f.filename or 'field.jpg')}")
-    open(p,"wb").write(await f.read())
+    p, _ = await save_photo(f, os.path.join(BASE,"data","uploads"), f"case{i}")
     c.field_photo_url=p;s.commit()
     return {"ok":True,"photo_url":f"/api/officer/cases/{i}/field-photo"}
 @router.get("/api/officer/cases/{i}/field-photo")
-def get_field_photo(i:int,s=Depends(db)):
+def get_field_photo(i:int,u=Depends(need("officer","admin")),s=Depends(db)):
     c=s.get(Case,i)
     if not c or not c.field_photo_url or not os.path.exists(c.field_photo_url):raise HTTPException(404,"Field photo not found")
-    return FileResponse(c.field_photo_url)
+    return FileResponse(c.field_photo_url, headers={"Cache-Control": "private, no-store"})
 @router.patch("/api/officer/cases/{i}/close")
 def close(i:int,u=Depends(need("officer","admin")),s=Depends(db)):return decide(i,Decision(decision="Closed",remarks="Case closed by officer review."),u,s)

@@ -134,12 +134,13 @@ cp backend/.env.example backend/.env
 
 | Variable Name | Type | Default Value | Description |
 |---|---|---|---|
-| `SECRET_KEY` | `string` | `dev-change-me` | Cryptographic secret key used to sign and verify JWT authentication tokens. Must be changed in production. |
+| `APP_ENV` | `string` | `development` | Set to `production` to require a strong secret and disable the automatic-review worker by default. |
+| `SECRET_KEY` | `string` | `dev-change-me` | Cryptographic secret key used to sign and verify authentication tokens. Production requires at least 32 characters. |
 | `DATABASE_URL` | `string` | `sqlite:///./bhurakshak.db` | SQLAlchemy connection URI. Supports SQLite local file or PostgreSQL / PostGIS connection strings. |
+| `CORS_ORIGINS` | `string` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated list of allowed frontend origins. Set these to the exact deployed frontend origins. |
+| `AUTOMATIC_REVIEW_WORKER` | `boolean` | `true` in development, `false` in production | Enable on exactly one backend process to run scheduled satellite reviews. |
 | `PORT` | `integer` | `8000` | Port for the Uvicorn ASGI server to bind to. |
 | `HOST` | `string` | `0.0.0.0` | Host IP address binding. `0.0.0.0` allows local network access. |
-| `CORS_ORIGINS` | `string` | `*` | Comma-separated list of permitted origins (e.g. `http://localhost:5173,https://bhurakshak.gov.in`). |
-| `MAX_UPLOAD_SIZE_MB` | `integer` | `15` | Maximum permissible upload size for field photos and satellite raster files. |
 
 ### Real Satellite Acquisition
 
@@ -149,6 +150,8 @@ The backend uses public Microsoft Planetary Computer STAC discovery and does not
 cd backend
 pip install -r requirements.txt
 ```
+
+FastAPI serves the committed production frontend bundle from `backend/static`. After frontend changes, build with `npm --prefix frontend run build` and copy `frontend/dist/` into `backend/static/` before deploying the API-hosted site.
 
 Officer/admin endpoints:
 

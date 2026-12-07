@@ -1,13 +1,9 @@
-import os,csv,io,json
-from datetime import datetime
-from typing import Optional
-import numpy as np
-from fastapi import APIRouter,Depends,HTTPException,UploadFile,File,Form
-from fastapi.responses import FileResponse,Response
-from ..models import *
-from ..schemas import *
-from ..security import db,hp,make_token,user,need
+import json
+import os
+from fastapi import HTTPException
+from ..models import Case, Detection, Gis, Petition, Scene
 from ..config import DISCLAIMER
+from ..security import make_photo_token
 from .. import services as sv
 BASE=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DECISIONS = {
@@ -59,8 +55,8 @@ def case_out(c,s):
     d=s.get(Detection,c.change_detection_id);o=D(d,s.query(Gis).filter_by(change_detection_id=d.id).first())
     pe=s.get(Petition,c.petition_id) if c.petition_id else None
     return o|{"case_id":c.id,"case_status":c.status,"decision":c.officer_decision,"remarks":c.officer_remarks,"permit_reference":c.permit_reference,
-              "field_photo_url":c.field_photo_url,
-              "petition":{"code":pe.petition_code,"category":pe.category,"description":pe.description,"photo_url":pe.photo_url,"village_city":pe.village_city,"district":pe.district,"created_at":pe.created_at.isoformat() if pe and pe.created_at else None} if pe else None}
+              "field_photo_url":f"/api/officer/cases/{c.id}/field-photo" if c.field_photo_url and os.path.exists(c.field_photo_url) else None,
+              "petition":{"code":pe.petition_code,"category":pe.category,"description":pe.description,"photo_url":f"/api/petitions/{pe.petition_code}/photo?access_token={make_photo_token(pe.petition_code, pe.mobile)}" if pe.photo_url and os.path.exists(pe.photo_url) else None,"village_city":pe.village_city,"district":pe.district,"created_at":pe.created_at.isoformat() if pe and pe.created_at else None} if pe else None}
 def rows_for(i,s):
     c=s.get(Case,i)
     if not c:raise HTTPException(404)

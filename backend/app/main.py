@@ -8,14 +8,15 @@ from fastapi.staticfiles import StaticFiles
 import os
 import requests
 from .database import B,E,migrate_schema
-from .models import *
+from . import models  # Register ORM tables before schema creation.
 from .utils.helpers import BASE
 from .routers import auth,petitions,detections,officer,portals,reports,admin,satellite
 B.metadata.create_all(E)
 migrate_schema()
 app=FastAPI(title="BhuRakshak API",description="AI-assisted land-use change detection. Not a legal determination.")
 logger = logging.getLogger("bhurakshak.automatic_review")
-app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_methods=["*"],allow_headers=["*"])
+from .config import AUTOMATIC_REVIEW_WORKER, CORS_ORIGINS
+app.add_middleware(CORSMiddleware,allow_origins=CORS_ORIGINS,allow_methods=["*"],allow_headers=["*"])
 for r in (auth,petitions,detections,officer,portals,reports,admin,satellite):app.include_router(r.router)
 
 async def _automatic_review_loop():
@@ -87,7 +88,8 @@ def recover_interrupted_grid_jobs():
 
 @app.on_event("startup")
 async def start_automatic_review():
-    app.state.automatic_review_task = asyncio.create_task(_automatic_review_loop())
+    if AUTOMATIC_REVIEW_WORKER:
+        app.state.automatic_review_task = asyncio.create_task(_automatic_review_loop())
 
 @app.on_event("shutdown")
 async def stop_automatic_review():

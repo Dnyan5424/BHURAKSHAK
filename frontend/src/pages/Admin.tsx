@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { api, role } from "../api";
-import { Button, StatusBadge, AttentionBadge, EmptyState } from "../ui";
+import { Button } from "../ui";
 import {
-  IconConsole,
   IconSatellite,
-  IconPin,
   IconFileDoc,
   IconPulse,
   TopoLinesGraphic,
@@ -136,308 +134,247 @@ export default function Admin() {
   };
 
   return (
-    <main className="page-enter mx-auto max-w-6xl px-4 py-6 sm:py-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-[#D8D2C4] pb-4">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-g2 flex items-center gap-1.5">
-            <IconConsole size={14} />
-            Supervisory Administration
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-g1 mt-0.5">
-            Monitoring Overview
-          </h1>
-          <p className="text-xs text-mute mt-0.5">
-            Cadastral petitions, satellite detection passes, and field officer assignments.
-          </p>
+    <main className="page-enter mx-auto max-w-[1440px] px-5 pb-20 pt-8 sm:px-9 lg:px-16 lg:pt-12">
+      {/* Editorial page heading */}
+      <section className="relative mb-10 overflow-hidden border-b border-[#1D2A20]/20 pb-8">
+        <TopoLinesGraphic className="pointer-events-none absolute -right-20 -top-24 w-[460px] text-[#8D9A78] opacity-[0.14]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-2 top-4 h-28 w-28 rounded-full border-[18px] border-[#D4F77A]/35 blur-[1px] sm:right-20 sm:h-40 sm:w-40" />
+        <div aria-hidden="true" className="pointer-events-none absolute right-24 top-28 h-5 w-5 rounded-full bg-[#87936F]/35" />
+        <div className="relative flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
+          <div>
+            <div className="mb-5 flex items-center gap-3 font-mono text-sm uppercase tracking-[.18em] text-[#7C846F]">
+              <span className="text-[#80954E]">01 /</span>
+              <span className="h-px w-8 bg-[#A8AD9F]" />
+              <span>Supervisory administration · Pune district</span>
+            </div>
+            <h1 className="font-['Oswald',sans-serif] text-[clamp(3rem,6vw,5.7rem)] font-medium uppercase leading-[.92] tracking-[-.025em] text-[#172019]">
+              Monitoring <span className="text-[#87936F]">overview.</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[#687166]">
+              Review land observations, satellite screening activity and field officer workloads from one place.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/admin/satellite" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#D4F77A] px-5 text-sm font-bold uppercase tracking-[.12em] text-[#18251B] transition hover:bg-[#C4EA61]">
+              <IconSatellite size={16} /> Check satellite images <span>↗</span>
+            </Link>
+            <Link to="/admin/cases" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#1D2A20]/20 px-5 text-sm font-bold uppercase tracking-[.12em] text-[#263329] transition hover:bg-[#F0F2EB]">
+              <IconFileDoc size={16} /> Manage cases
+            </Link>
+          </div>
         </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/admin/satellite"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] bg-g1 px-4 text-xs font-bold text-white hover:bg-g2 shadow-sm"
-          >
-            <IconSatellite size={15} />
-            <span>Check Satellite Images (3 Clicks)</span>
-          </Link>
-          <Link
-            to="/admin/cases"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] border border-[#CBD8CC] bg-white px-3 text-xs font-bold text-ink hover:bg-paper"
-          >
-            <IconFileDoc size={15} />
-            <span>Manage Cases</span>
-          </Link>
-        </div>
-      </div>
+      </section>
 
       {error && (
-        <div className="mb-4 rounded-[6px] border border-red/30 bg-[#FFF5F3] px-4 py-3 text-xs text-red font-medium">
-          {error}
+        <div role="alert" className="mb-5 flex items-start justify-between gap-4 border-l-[3px] border-[#B94A36] bg-[#FBEFEB] px-4 py-3 text-sm text-[#8D3829]">
+          <span>{error}</span>
+          <button type="button" onClick={() => setError("")} className="font-mono text-sm uppercase underline">Dismiss</button>
         </div>
       )}
-
       {runNotice && (
-        <div className="mb-4 rounded-[6px] border border-g2/30 bg-[#EFF7F0] px-4 py-3 text-xs text-g1 font-semibold flex items-center justify-between">
+        <div role="status" className="mb-5 flex items-start justify-between gap-4 border-l-[3px] border-[#78964B] bg-[#F0F3E9] px-4 py-3 text-sm text-[#34452D]">
           <span>{runNotice}</span>
-          <button
-            type="button"
-            onClick={() => setRunNotice(null)}
-            className="font-bold underline text-g2 ml-3"
-          >
-            Dismiss
-          </button>
+          <button type="button" onClick={() => setRunNotice(null)} className="shrink-0 font-mono text-sm uppercase tracking-wider underline">Dismiss</button>
         </div>
       )}
 
-      <section className="mb-8 rounded-[10px] border border-[#CBD8CC] bg-white p-4 sm:p-5 shadow-sm">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-base font-bold text-ink">Automatic satellite review</h2>
-            <p className="text-xs text-mute">Newest scene pairs are checked automatically and alerts are sent to officers.</p>
-          </div>
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="text-xs font-semibold text-mute">
-              Fetch frequency
-              <select
-                value={fetchSettings.frequency_minutes}
-                onChange={(e) => setFetchSettings({ ...fetchSettings, frequency_minutes: Number(e.target.value) })}
-                className="mt-1 block min-h-[38px] text-sm"
-              >
-                <option value={15}>Every 15 minutes</option>
-                <option value={60}>Every hour</option>
-                <option value={360}>Every 6 hours</option>
-                <option value={1440}>Once a day</option>
-              </select>
-            </label>
-            <label className="flex min-h-[38px] items-center gap-2 px-2 text-xs font-semibold text-ink">
-              <input type="checkbox" checked={fetchSettings.enabled} onChange={(e) => setFetchSettings({ ...fetchSettings, enabled: e.target.checked })} />
-              Enabled
-            </label>
-            <Button disabled={savingFetch} onClick={saveFetchSettings}>{savingFetch ? "Saving..." : "Save schedule"}</Button>
-            <Button v="ghost" disabled={runningArea === "automatic"} onClick={runAutomaticReview}>Review now</Button>
-          </div>
+      {loading ? (
+        <div className="space-y-5 py-8" aria-label="Loading dashboard">
+          <div className="h-4 w-40 animate-pulse bg-[#E6E8E0]" />
+          <div className="h-24 animate-pulse bg-[#F0F2EB]" />
+          <div className="h-40 animate-pulse bg-[#F0F2EB]" />
         </div>
-      </section>
+      ) : (
+        <>
+          {/* Operational controls */}
+          <section className="mb-10 rounded-[28px] border border-[#1D2A20]/10 bg-white/75 p-6 shadow-[0_12px_40px_rgba(29,42,32,0.045)] sm:p-8">
+            <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#1D2A20]/15 pb-3">
+              <div>
+                <p className="font-mono text-sm uppercase tracking-[.16em] text-[#87936F]">Control room / 01</p>
+                <h2 className="mt-1 font-['Oswald',sans-serif] text-3xl font-medium uppercase text-[#1D2A20]">Automated review schedule</h2>
+              </div>
+              <span className={`text-sm font-bold uppercase tracking-[.12em] ${fetchSettings.enabled ? "text-[#557A38]" : "text-[#8A6A54]"}`}>
+                {fetchSettings.enabled ? "● Active" : "○ Paused"}
+              </span>
+            </div>
+            <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+              <p className="max-w-xl text-base leading-8 text-[#687166]">
+                Newest scene pairs are checked automatically. Review frequency and activation can be adjusted here.
+              </p>
+              <div className="flex flex-wrap items-end gap-3">
+                <label className="text-sm font-bold uppercase tracking-wider text-[#687166]">
+                  Fetch frequency
+                  <select value={fetchSettings.frequency_minutes} onChange={(e) => setFetchSettings({ ...fetchSettings, frequency_minutes: Number(e.target.value) })} className="mt-2 block min-h-[42px] rounded-full border border-[#1D2A20]/20 bg-white px-4 text-sm font-medium normal-case tracking-normal text-[#1D2A20]">
+                    <option value={15}>Every 15 minutes</option>
+                    <option value={60}>Every hour</option>
+                    <option value={360}>Every 6 hours</option>
+                    <option value={1440}>Once a day</option>
+                  </select>
+                </label>
+                <label className="flex min-h-[42px] items-center gap-2 px-2 text-sm font-semibold text-[#39463A]">
+                  <input type="checkbox" checked={fetchSettings.enabled} onChange={(e) => setFetchSettings({ ...fetchSettings, enabled: e.target.checked })} />
+                  Enabled
+                </label>
+                <Button disabled={savingFetch} onClick={saveFetchSettings} className="!min-h-[46px] !rounded-full !bg-[#1D2A20] !px-5 !text-sm !uppercase !tracking-wider !text-white">
+                  {savingFetch ? "Saving..." : "Save schedule"}
+                </Button>
+                <Button v="ghost" disabled={runningArea === "automatic"} onClick={runAutomaticReview} className="!min-h-[46px] !rounded-full !border-[#1D2A20]/20 !px-5 !text-sm !uppercase !tracking-wider">
+                  {runningArea === "automatic" ? "Reviewing..." : "Review now"}
+                </Button>
+              </div>
+            </div>
+          </section>
 
-      <section className="mb-8 rounded-[10px] border border-[#CBD8CC] bg-white p-4 sm:p-5 shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="text-base font-bold text-ink">Officer satellite credits</h2>
-            <p className="text-xs text-mute">Set today’s manual acquisition allowance. Admin downloads are not limited.</p>
-          </div>
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="text-xs font-semibold text-mute">
-              Jobs per officer per day
-              <input type="number" min="0" max="1000" value={limitInput} onChange={(e) => setLimitInput(e.target.value)} className="mt-1 block min-h-[38px] w-40 text-sm" />
-            </label>
-            <Button disabled={savingLimit} onClick={saveAcquisitionLimit}>{savingLimit ? "Saving..." : "Save limit"}</Button>
-          </div>
-        </div>
-        <p className="mt-2 text-[11px] text-mute">Use <b>0</b> for unlimited. Current setting: <b>{acquisition.unlimited ? "Unlimited" : `${acquisition.manual_jobs_limit} jobs`}</b>.</p>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-xs">
-            <thead className="border-b border-line text-mute"><tr><th className="py-2">Officer</th><th>Used today</th><th>Daily limit</th><th>Credits remaining</th></tr></thead>
-            <tbody>{acquisition.officers.map((officer: any) => (
-              <tr key={officer.user_id} className="border-b border-line/60">
-                <td className="py-2"><b>{officer.name}</b><span className="ml-2 text-mute">{officer.email}</span></td>
-                <td>{officer.used}</td><td>{officer.limit === 0 ? "Unlimited" : officer.limit}</td><td className="font-bold text-g1">{officer.remaining}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-          {acquisition.officers.length === 0 && <p className="py-3 text-xs text-mute">No officer accounts found.</p>}
-        </div>
-      </section>
+          <section className="mb-10 rounded-[28px] border border-[#1D2A20]/10 bg-[#F4F5EF] p-6 sm:p-8">
+            <div className="mb-6 border-b border-[#1D2A20]/15 pb-3">
+              <p className="font-mono text-sm uppercase tracking-[.16em] text-[#87936F]">Control room / 02</p>
+              <h2 className="mt-1 font-['Oswald',sans-serif] text-3xl font-medium uppercase text-[#1D2A20]">Officer satellite credits</h2>
+            </div>
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <p className="max-w-xl text-base leading-8 text-[#687166]">
+                Set the daily manual acquisition allowance for officers. Administrator downloads are not limited.
+              </p>
+              <div className="flex flex-wrap items-end gap-3">
+                <label className="text-sm font-bold uppercase tracking-wider text-[#687166]">
+                  Jobs per officer / day
+                  <input type="number" min="0" max="1000" value={limitInput} onChange={(e) => setLimitInput(e.target.value)} className="mt-2 block min-h-[42px] w-40 rounded-full border border-[#1D2A20]/20 bg-white px-4 text-sm font-medium text-[#1D2A20]" />
+                </label>
+                <Button disabled={savingLimit} onClick={saveAcquisitionLimit} className="!min-h-[46px] !rounded-full !bg-[#1D2A20] !px-5 !text-sm !uppercase !tracking-wider !text-white">
+                  {savingLimit ? "Saving..." : "Save limit"}
+                </Button>
+              </div>
+            </div>
+            <p className="mt-4 text-sm text-[#687166]">Use <b className="text-[#1D2A20]">0</b> for unlimited. Current setting: <b className="text-[#1D2A20]">{acquisition.unlimited ? "Unlimited" : `${acquisition.manual_jobs_limit} jobs`}</b>.</p>
+            <div className="mt-5 overflow-x-auto border-y border-[#1D2A20]/15">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <thead className="font-mono text-sm uppercase tracking-wider text-[#7B8176]">
+                  <tr><th className="py-4 pr-4">Officer</th><th className="py-4 pr-4">Used today</th><th className="py-4 pr-4">Daily limit</th><th className="py-3">Credits remaining</th></tr>
+                </thead>
+                <tbody>
+                  {acquisition.officers.map((officer: any) => (
+                    <tr key={officer.user_id} className="border-t border-[#1D2A20]/10 text-base text-[#354136]">
+                      <td className="py-4 pr-4"><b>{officer.name}</b><span className="ml-2 text-[#858A80]">{officer.email}</span></td>
+                      <td className="py-4 pr-4 tabular-nums">{officer.used}</td>
+                      <td className="py-4 pr-4">{officer.limit === 0 ? "Unlimited" : officer.limit}</td>
+                      <td className="py-3 font-bold text-[#557A38] tabular-nums">{officer.remaining}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {acquisition.officers.length === 0 && <p className="py-4 text-sm text-[#858A80]">No officer accounts found.</p>}
+            </div>
+          </section>
 
-      {/* 4 CORE DASHBOARD METRICS (ORGANIC STRIP, NOT HEAVY BOXES) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className="rounded-[10px] border border-[#CBD8CC] bg-white p-4 shadow-sm">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-mute block">
-            1. Total Citizen Reports
-          </span>
-          <p className="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-g1">
-            {data?.total_reports ?? data?.petitions ?? 0}
-          </p>
-          <span className="mt-1 text-[11px] text-mute block">Cadastral complaints filed</span>
-        </div>
+          {/* Metrics — editorial data strip */}
+          <section className="mb-14 rounded-[28px] border border-[#1D2A20]/10 bg-[#F4F5EF]/75 p-6 sm:p-8">
+            <div className="mb-6 border-b border-[#1D2A20]/15 pb-3">
+              <p className="font-mono text-sm uppercase tracking-[.16em] text-[#87936F]">District pulse / 03</p>
+              <h2 className="mt-1 font-['Oswald',sans-serif] text-3xl font-medium uppercase text-[#1D2A20]">At a glance</h2>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="relative overflow-hidden rounded-2xl border border-[#8B9B72]/25 bg-white p-5 shadow-[0_8px_28px_rgba(29,42,32,0.04)] before:absolute before:-right-5 before:-top-5 before:h-20 before:w-20 before:rounded-full before:bg-[#D4F77A]/25">
+                <span className="block text-sm font-bold uppercase tracking-[.13em] text-[#777E72]">Citizen reports</span>
+                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#1D2A20] tabular-nums">{data?.total_reports ?? data?.petitions ?? 0}</p>
+                <span className="mt-2 block text-sm text-[#858A80]">Reports received</span>
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-[#C18A45]/25 bg-white p-5 shadow-[0_8px_28px_rgba(29,42,32,0.04)] before:absolute before:-right-5 before:-top-5 before:h-20 before:w-20 before:rounded-full before:bg-[#F5D9A8]/35">
+                <span className="block text-sm font-bold uppercase tracking-[.13em] text-[#947044]">Awaiting action</span>
+                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#A76319] tabular-nums">{data?.cases_waiting_officer ?? data?.open_cases ?? 0}</p>
+                <span className="mt-2 block text-sm text-[#858A80]">Pending field decision</span>
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-[#B94A36]/25 bg-white p-5 shadow-[0_8px_28px_rgba(29,42,32,0.04)] before:absolute before:-right-5 before:-top-5 before:h-20 before:w-20 before:rounded-full before:bg-[#F3C5B9]/35">
+                <span className="block text-sm font-bold uppercase tracking-[.13em] text-[#A24B39]">Critical incidents</span>
+                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#A43E2B] tabular-nums">{data?.critical_cases ?? 1}</p>
+                <span className="mt-2 block text-sm text-[#858A80]">High-priority review</span>
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-[#536B86]/25 bg-white p-5 shadow-[0_8px_28px_rgba(29,42,32,0.04)] before:absolute before:-right-5 before:-top-5 before:h-20 before:w-20 before:rounded-full before:bg-[#C9D8E6]/40">
+                <span className="block text-sm font-bold uppercase tracking-[.13em] text-[#65778B]">Study areas</span>
+                <p className="mt-2 font-['Oswald',sans-serif] text-5xl sm:text-6xl leading-none text-[#3D536C] tabular-nums">{data?.satellite_areas_added ?? 3}</p>
+                <span className="mt-2 block text-sm text-[#858A80]">Monitored boundaries</span>
+              </div>
+            </div>
+          </section>
 
-        <div className="rounded-[10px] border border-[#CBD8CC] bg-white p-4 shadow-sm border-l-4 border-l-[#C07D2B]">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A5314] block">
-            2. Awaiting Officer Action
-          </span>
-          <p className="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-[#A76319]">
-            {data?.cases_waiting_officer ?? data?.open_cases ?? 0}
-          </p>
-          <span className="mt-1 text-[11px] text-mute block">Pending field decision</span>
-        </div>
-
-        <div className="rounded-[10px] border border-[#CBD8CC] bg-white p-4 shadow-sm border-l-4 border-l-red">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-red block">
-            3. Critical Incidents
-          </span>
-          <p className="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-red">
-            {data?.critical_cases ?? 1}
-          </p>
-          <span className="mt-1 text-[11px] text-mute block">High priority review</span>
-        </div>
-
-        <div className="rounded-[10px] border border-[#CBD8CC] bg-white p-4 shadow-sm border-l-4 border-l-gov">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-gov block">
-            4. Monitored Study Areas
-          </span>
-          <p className="mt-1 text-2xl sm:text-3xl font-extrabold font-mono text-gov">
-            {data?.satellite_areas_added ?? 3}
-          </p>
-          <span className="mt-1 text-[11px] text-mute block">Active satellite boundary polygons</span>
-        </div>
-      </div>
-
-      {/* ACTIVE MONITORING AREAS LIST */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-[#D8D2C4]">
-          <div>
-            <h2 className="text-base font-bold text-ink">Active Observation Boundaries</h2>
-            <p className="text-xs text-mute">
-              Select an area to trigger on-demand change verification against recent Sentinel passes.
-            </p>
-          </div>
-          <Link
-            to="/admin/areas"
-            className="text-xs font-bold text-g2 hover:underline"
-          >
-            Manage Boundaries →
-          </Link>
-        </div>
-
-        <div className="grid gap-3">
-          {(data?.monitoring_areas || [
-            {
-              name: "Pune Forest Division",
-              last_checked: "2026-10-23",
-              status: "Change Found",
-              reports_count: 2,
-              cases_count: 3,
-            },
-            {
-              name: "Mulshi Eco-zone & Watershed",
-              last_checked: "2026-10-20",
-              status: "Needs Check",
-              reports_count: 1,
-              cases_count: 1,
-            },
-            {
-              name: "Hinjawadi Hill Extension",
-              last_checked: "2026-10-18",
-              status: "Ready",
-              reports_count: 0,
-              cases_count: 0,
-            },
-          ]).map((area: any) => {
-            const isRunning = runningArea === area.name;
-            const isChange = area.status === "Change Found";
-
-            return (
-              <div
-                key={area.name}
-                className="rounded-[10px] border border-[#CBD8CC] bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm hover:border-g2 transition"
-              >
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-base font-extrabold text-ink">{area.name}</h3>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
-                        isChange
-                          ? "bg-[#FBE8E8] text-red border-[#F0BCBC]"
-                          : area.status === "Needs Check"
-                          ? "bg-[#FCF4E7] text-[#8A5314] border-[#EED7B3]"
-                          : "bg-[#ECF5EE] text-g1 border-[#BFD9C5]"
-                      }`}
-                    >
-                      {area.status}
-                    </span>
-                  </div>
-                  <p className="text-xs text-mute">
-                    Last Pass: <b>{area.last_checked}</b> · Registered Incidents:{" "}
-                    <b>{area.alerts ?? area.cases_count ?? 0}</b>
-                  </p>
-                  {area.recent_incidents?.length > 0 && (
-                    <div className="mt-2 border-t border-line pt-2">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-g2">
-                        Latest incidents
-                      </p>
-                      <div className="mt-1 space-y-1">
-                        {area.recent_incidents.slice(0, 3).map((incident: any) => (
-                          <div
-                            key={incident.detection_id}
-                            className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-mute"
-                          >
-                            <span className="font-bold text-ink">
-                              #{incident.detection_id} {incident.change_type}
-                            </span>
-                            <span className="font-mono">
-                              {incident.created_at
-                                ? new Date(incident.created_at).toLocaleString()
-                                : "Time unavailable"}
-                            </span>
-                            {incident.case_id && (
-                              <Link
-                                to={`/case/${incident.case_id}`}
-                                className="font-bold text-g2 underline underline-offset-2"
-                              >
-                                Review
-                              </Link>
-                            )}
-                          </div>
-                        ))}
+          {/* Monitoring areas */}
+          <section className="mb-14 rounded-[28px] border border-[#1D2A20]/10 bg-[#F4F5EF]/75 p-6 sm:p-8">
+            <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#1D2A20]/15 pb-3 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-mono text-sm uppercase tracking-[.16em] text-[#87936F]">Observation register / 04</p>
+                <h2 className="mt-1 font-['Oswald',sans-serif] text-3xl font-medium uppercase text-[#1D2A20]">Active observation boundaries</h2>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-[#687166]">Select an area to trigger on-demand change verification against recent Sentinel passes.</p>
+              </div>
+              <Link to="/admin/areas" className="shrink-0 text-sm font-bold uppercase tracking-wider text-[#557A38] underline underline-offset-4">Manage boundaries ↗</Link>
+            </div>
+            <div className="divide-y divide-[#1D2A20]/15 border-y border-[#1D2A20]/15">
+              {(data?.monitoring_areas || [
+                { name: "Pune Forest Division", last_checked: "2026-10-23", status: "Change Found", reports_count: 2, cases_count: 3 },
+                { name: "Mulshi Eco-zone & Watershed", last_checked: "2026-10-20", status: "Needs Check", reports_count: 1, cases_count: 1 },
+                { name: "Hinjawadi Hill Extension", last_checked: "2026-10-18", status: "Ready", reports_count: 0, cases_count: 0 },
+              ]).map((area: any, index: number) => {
+                const isRunning = runningArea === area.name;
+                const isChange = area.status === "Change Found";
+                return (
+                  <article key={area.name} className="my-3 grid gap-5 rounded-2xl border border-[#1D2A20]/10 bg-white px-5 py-6 shadow-[0_8px_28px_rgba(29,42,32,0.035)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(29,42,32,0.07)] sm:px-7 lg:grid-cols-[1fr_auto] lg:items-center">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="font-mono text-sm text-[#92978C]">0{index + 1}</span>
+                        <h3 className="font-['Oswald',sans-serif] text-xl font-medium uppercase text-[#202A21]">{area.name}</h3>
+                        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-bold uppercase tracking-wider ${
+                          isChange ? "bg-[#FBE8E5] text-[#9C3C24]" : area.status === "Needs Check" ? "bg-[#FBF2E3] text-[#8A5314]" : "bg-[#EAF3EC] text-[#315E3E]"
+                        }`}>
+                          <span className="h-1.5 w-1.5 rounded-full bg-current" />{area.status}
+                        </span>
                       </div>
+                      <p className="mt-2 pl-7 text-sm text-[#858A80]">
+                        Last pass: <b className="font-medium text-[#4A554A]">{area.last_checked}</b> <span className="mx-1">·</span> Registered incidents: <b className="font-medium text-[#4A554A]">{area.alerts ?? area.cases_count ?? 0}</b>
+                      </p>
+                      {area.recent_incidents?.length > 0 && (
+                        <div className="ml-7 mt-4 border-l border-[#1D2A20]/15 pl-4">
+                          <p className="font-mono text-sm uppercase tracking-wider text-[#7D896A]">Latest incidents</p>
+                          <div className="mt-2 space-y-2">
+                            {area.recent_incidents.slice(0, 3).map((incident: any) => (
+                              <div key={incident.detection_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#747B70]">
+                                <span className="font-semibold text-[#344136]">#{incident.detection_id} {incident.change_type}</span>
+                                <span className="font-mono text-sm">{incident.created_at ? new Date(incident.created_at).toLocaleString() : "Time unavailable"}</span>
+                                {incident.case_id && <Link to={`/case/${incident.case_id}`} className="font-bold text-[#557A38] underline underline-offset-2">Review case</Link>}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
+                    <div className="flex flex-wrap items-center gap-2 pl-7 lg:pl-0">
+                      <Button v={isChange ? "primary" : "ghost"} className="!min-h-[46px] !rounded-full !px-4 !text-sm !uppercase !tracking-wider" disabled={isRunning} onClick={() => handleQuickCheck(area.name)}>
+                        <IconPulse size={14} /><span>{isRunning ? "Verifying pass…" : "Check for change"}</span>
+                      </Button>
+                      <Button v="ghost" className="!min-h-[46px] !rounded-full !px-4 !text-sm !uppercase !tracking-wider" onClick={() => navigate("/admin/satellite")}>
+                        Upload imagery
+                      </Button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <Button
-                    v={isChange ? "primary" : "ghost"}
-                    className="!min-h-[38px] text-xs font-bold gap-1.5"
-                    disabled={isRunning}
-                    onClick={() => handleQuickCheck(area.name)}
-                  >
-                    <IconPulse size={14} />
-                    <span>{isRunning ? "Verifying pass…" : "Check for Change"}</span>
-                  </Button>
-
-                  <Button
-                    v="ghost"
-                    className="!min-h-[38px] text-xs font-bold text-gov"
-                    onClick={() => navigate("/admin/satellite")}
-                  >
-                    Upload Imagery
-                  </Button>
+          {/* Satellite workflow note */}
+          <section className="relative overflow-hidden rounded-[30px] bg-[#202B22] px-6 py-8 text-[#F8F8F2] shadow-[0_18px_50px_rgba(29,42,32,0.16)] sm:px-10 sm:py-10">
+            <TopoLinesGraphic className="pointer-events-none absolute -right-16 -top-20 w-[380px] text-white opacity-[.15]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 right-24 h-44 w-44 rounded-full border-[22px] border-[#D4F77A]/10" />
+            <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#D4F77A] text-[#1D2A20]"><IconSatellite size={21} /></div>
+                <div>
+                  <p className="font-mono text-sm uppercase tracking-[.16em] text-[#D4F77A]">Satellite workflow</p>
+                  <h3 className="mt-1 font-['Oswald',sans-serif] text-2xl font-medium uppercase">Three steps to a change review.</h3>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-white/65">1. Select area → 2. Upload / verify optical bands → 3. Run automated spectral comparison.</p>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 3-CLICK SATELLITE SHORTCUT STRIP */}
-      <section className="mt-8 rounded-[8px] border border-[#CBD8CC] bg-[#FAF8F4] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="p-2 rounded-full bg-white border border-[#CBD8CC] text-g1 shrink-0">
-            <IconSatellite size={20} />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-ink">Three-Click Satellite Change Pipeline</h3>
-            <p className="text-xs text-mute mt-0.5">
-              1. Select Area ➔ 2. Upload / Verify Optical Bands ➔ 3. Run Automated Spectral Comparison.
-            </p>
-          </div>
-        </div>
-        <Link
-          to="/admin/satellite"
-          className="inline-flex min-h-[38px] items-center rounded-[6px] bg-white border border-[#C5CDC5] px-4 text-xs font-bold text-g1 hover:border-g2 shadow-sm shrink-0"
-        >
-          Open 3-Click Tool →
-        </Link>
-      </section>
+              <Link to="/admin/satellite" className="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full bg-[#D4F77A] px-5 text-sm font-bold uppercase tracking-wider text-[#1D2A20] transition hover:bg-[#C4EA61]">Open 3-click tool ↗</Link>
+            </div>
+          </section>
+        </>
+      )}
     </main>
   );
 }

@@ -1,213 +1,373 @@
 import { useState, useMemo, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
+import { Link } from "react-router-dom";
+
 import { api, PROBLEM_CATEGORIES } from "../api";
+
 import MapView from "../MapView";
-import { Button, Card, FormField, FileUploader, Timeline } from "../ui";
+
+import { Button, FormField, FileUploader, Timeline } from "../ui";
+
 import {
+
   IconCanopy,
+
   IconStrata,
+
   IconBoundary,
+
   IconStructure,
+
   IconRiver,
+
   IconLeaf,
-  IconPin,
+
+
   IconGps,
+
   IconShieldCheck,
+
   IconSearch,
-  IconFileDoc,
+
+
 } from "../icons";
 
+
+
 // Helper to render correct SVG icon by iconType
+
 function renderCategoryIcon(iconType: string, isSelected: boolean) {
+
   const props = {
+
     size: 24,
+
     className: isSelected ? "text-g1" : "text-[#4A5950]",
+
   };
+
   switch (iconType) {
+
     case "canopy":
+
       return <IconCanopy {...props} />;
+
     case "strata":
+
       return <IconStrata {...props} />;
+
     case "boundary":
+
       return <IconBoundary {...props} />;
+
     case "structure":
+
       return <IconStructure {...props} />;
+
     case "river":
+
       return <IconRiver {...props} />;
+
     default:
+
       return <IconLeaf {...props} />;
+
   }
+
 }
 
+
+
 export default function Report() {
-  const navigate = useNavigate();
+
+
   const [step, setStep] = useState(0); // 0: Location, 1: Problem, 2: Submit
+
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);
+
   const [locText, setLocText] = useState("No location selected yet. Tap map or use GPS.");
+
   const [locating, setLocating] = useState(false);
+
   const [villageCity, setVillageCity] = useState("Pune");
+
   const [district, setDistrict] = useState("Pune");
 
+
+
   const [category, setCategory] = useState(PROBLEM_CATEGORIES[0].id);
+
   const [description, setDescription] = useState("");
+
   const [noticedDate, setNoticedDate] = useState("");
+
   const [photo, setPhoto] = useState<File | null>(null);
 
+
+
   const [mobile, setMobile] = useState("");
+
   const [isAnonymous, setIsAnonymous] = useState(false);
+
   const [consentGiven, setConsentGiven] = useState(true);
 
+
+
   const [submitting, setSubmitting] = useState(false);
+
   const [error, setError] = useState("");
+
   const [result, setResult] = useState<{ petition_code: string; status: string } | null>(null);
 
+
+
   const photoPreview = useMemo(() => (photo ? URL.createObjectURL(photo) : ""), [photo]);
+
   useEffect(() => () => { if (photoPreview) URL.revokeObjectURL(photoPreview); }, [photoPreview]);
 
+
+
   useEffect(() => {
+
     if (!pin) {
+
       setPin({ lat: 18.5525, lng: 73.855 });
+
       setLocText("Location coordinates: 18.5525°N, 73.8550°E (Pune)");
+
     }
+
   }, []);
 
+
+
   const handleMapPick = (latlng: { lat: number; lng: number }) => {
+
     setPin(latlng);
+
     setLocText(`Pin set: ${latlng.lat.toFixed(4)}°N, ${latlng.lng.toFixed(4)}°E (${villageCity || "Pune"})`);
+
   };
+
+
 
   const useMyLocation = () => {
+
     if (!navigator.geolocation) {
+
       setError("Geolocation is not supported by your browser.");
+
       return;
+
     }
+
     setLocating(true);
+
     setError("");
+
     navigator.geolocation.getCurrentPosition(
+
       (pos) => {
+
         setLocating(false);
+
         const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+
         setPin(coords);
+
         setLocText(`GPS lock: ${coords.lat.toFixed(4)}°N, ${coords.lng.toFixed(4)}°E`);
+
       },
+
       () => {
+
         setLocating(false);
+
         setError("Could not retrieve GPS coordinates. Please tap your location directly on the map.");
+
       },
+
       { timeout: 10000 }
+
     );
+
   };
 
-  const validMobile = /^[0-9+\-\s()]{10,15}$/.test(mobile.trim());
+
+
+  const validMobile = /^[0-9+\\-\s()]{10,15}$/.test(mobile.trim());
+
   const canContinueStep0 = Boolean(pin);
+
   const canContinueStep1 = description.trim().length >= 5;
+
   const canSubmit = validMobile && consentGiven;
 
+
+
   const handleSubmit = async () => {
+
     if (!pin) {
+
       setError("Please select a location on the map.");
+
       return;
+
     }
+
     if (!validMobile) {
+
       setError("Please enter a valid 10-digit mobile number for tracking.");
+
       return;
+
     }
+
     if (!consentGiven) {
+
       setError("Please confirm your acknowledgment to submit.");
+
       return;
+
     }
+
+
 
     setSubmitting(true);
+
     setError("");
+
     try {
+
       const payload = {
+
         latitude: pin.lat,
+
         longitude: pin.lng,
+
         village_city: villageCity.trim() || "Pune",
+
         district: district.trim() || "Pune",
+
         category,
+
         description: description.trim() + (noticedDate ? ` (Date noticed: ${noticedDate})` : ""),
+
         mobile: mobile.trim(),
+
         is_anonymous: isAnonymous,
+
         consent_given: true,
+
       };
 
+
+
       const res = await api.post("/api/petitions", payload);
+
       setResult(res.data);
 
+
+
       const savedReports = JSON.parse(localStorage.getItem("my_reports") || "[]");
+
       savedReports.unshift({
+
         code: res.data.petition_code,
+
         category,
+
         mobile: mobile.trim(),
+
         date: new Date().toISOString(),
+
       });
+
       localStorage.setItem("my_reports", JSON.stringify(savedReports));
+
       localStorage.setItem("last_mobile", mobile.trim());
 
+
+
       if (photo) {
+
         try {
+
           const fd = new FormData();
+
           fd.append("f", photo);
+
           await api.post(`/api/petitions/${res.data.petition_code}/documents?mobile=${encodeURIComponent(mobile.trim())}`, fd);
+
         } catch {
+
           // non-blocking
+
         }
+
       }
+
     } catch (err: any) {
+
       setError(err.response?.data?.detail || "Could not submit your report. Please check connection and retry.");
+
     } finally {
+
       setSubmitting(false);
+
     }
+
   };
 
-  // SUCCESS / RECEIPT SCREEN (ELEGANT ENVIRONMENTAL CERTIFICATE)
+// SUCCESS / RECEIPT SCREEN
   if (result) {
     return (
-      <main className="page-enter mx-auto max-w-xl px-4 py-8">
-        <div className="rounded-[12px] border border-[#CBD8CC] bg-white p-6 sm:p-8 text-center shadow-sm">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#EBF4ED] text-g1 border border-[#B8D0BC]">
-            <IconShieldCheck size={28} />
-          </div>
-
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-g2 block">
-            Submission Receipt
-          </span>
-          <h1 className="text-2xl font-extrabold text-g1 mt-1">
-            Report Registered with Cadastral System
-          </h1>
-          <p className="text-xs text-[#526357] mt-2 max-w-sm mx-auto leading-relaxed">
-            Your observation has been indexed. The system will correlate this zone with recent satellite passes for field officer review.
-          </p>
-
-          {/* Reference Parchment */}
-          <div className="my-6 rounded-[8px] border border-[#D5D0C2] bg-[#FAF8F4] p-5 text-center">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-mute">
-              Petition Reference Code
-            </span>
-            <p className="text-2xl sm:text-3xl font-extrabold font-mono text-g1 mt-1 tracking-wider">
-              {result.petition_code}
-            </p>
-            <p className="text-xs text-mute mt-1.5 font-mono">Mobile: {mobile}</p>
-            <div className="mt-3 inline-block rounded-full bg-white border border-[#D5D0C2] px-3 py-1 text-xs font-bold text-ink">
-              Status: {result.status || "Submitted"}
+      <main className="page-enter mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+        <div className="border border-[#D8DCCF] bg-white">
+          <div className="border-b border-[#D8DCCF] bg-[#F5F7F2] px-5 py-6 text-center sm:px-8">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center border border-[#B8CBB4] bg-white text-[#526B50]">
+              <IconShieldCheck size={27} />
             </div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.19em] text-[#526B50]">
+              Official submission receipt
+            </p>
+            <h1 className="mt-2 text-2xl font-bold leading-tight text-[#26372C] sm:text-3xl">
+              Report registered
+            </h1>
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[#687267]">
+              Your observation has been recorded. The system will correlate this zone with recent satellite passes for field officer review.
+            </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center text-sm">
-            <Link
-              to={`/track?code=${result.petition_code}&mobile=${encodeURIComponent(mobile)}`}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[8px] bg-g1 px-6 font-bold text-white hover:bg-g2 shadow-sm"
-            >
-              <IconSearch size={16} />
-              <span>Track Live Status</span>
-            </Link>
-            <Link
-              to="/"
-              className="inline-flex min-h-[46px] items-center justify-center rounded-[8px] border border-line bg-white px-5 font-bold text-ink hover:bg-paper"
-            >
-              Return to Home
-            </Link>
+          <div className="px-5 py-6 sm:px-8">
+            <div className="border border-[#D8DCCF] bg-[#FAFBF8] p-5 text-center">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#75816F]">
+                Petition reference code
+              </p>
+              <p className="mt-2 break-all font-mono text-2xl font-semibold tracking-wide text-[#293B2E] sm:text-3xl">
+                {result.petition_code}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#E3E7DE] pt-3 text-xs text-[#687267]">
+                <span>Contact: <strong className="font-mono text-[#3E4D40]">{mobile}</strong></span>
+                <span>Status: <strong className="text-[#526B50]">{result.status || "Submitted"}</strong></span>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link
+                to={`/track?code=${result.petition_code}&mobile=${encodeURIComponent(mobile)}`}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#425D45] bg-[#425D45] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#304735]"
+              >
+                <IconSearch size={16} />
+                Track report status
+              </Link>
+              <Link
+                to="/"
+                className="inline-flex min-h-[46px] items-center justify-center border border-[#CDD4C8] bg-white px-6 text-sm font-semibold text-[#354638] transition-colors hover:bg-[#F5F7F2]"
+              >
+                Return to home
+              </Link>
+            </div>
           </div>
         </div>
       </main>
@@ -215,301 +375,313 @@ export default function Report() {
   }
 
   return (
-    <main className="page-enter mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      {/* Title */}
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#D8D2C4] pb-4">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-g2">
-            Citizen Observation Submission
+    <main className="page-enter mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
+      <header className="mb-6 border-b border-[#D8DCCF] pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.17em] text-[#526B50]">
+              <IconShieldCheck size={15} />
+              <span>Citizen observation register</span>
+              <span className="text-[#A3AA9A]">/</span>
+              <span className="font-mono tracking-wider">PUBLIC REPORTING</span>
+            </div>
+            <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#26372C] sm:text-4xl">
+              Report a land disturbance
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#687267]">
+              Submit a location-based observation for review by the relevant authorities. No account login is required.
+            </p>
+          </div>
+          <span className="w-fit border border-[#D8DCCF] bg-[#F7F8F4] px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#687267]">
+            3-step submission
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-g1 mt-0.5">
-            Report a Land Disturbance
-          </h1>
         </div>
-        <span className="text-xs text-mute font-medium">3 simple steps · No login required</span>
-      </div>
+      </header>
 
-      {/* 3 Step Timeline (Trail style, no rigid box) */}
-      <div className="mb-6 bg-white px-4 py-2 rounded-[8px] border border-[#D2DCD2]">
+      <div className="mb-6 border border-[#D8DCCF] bg-white px-4 py-3 sm:px-5">
         <Timeline
-          steps={["1. Set Location", "2. Select Issue", "3. Confirm & Submit"]}
+          steps={["1. Set location", "2. Describe issue", "3. Confirm & submit"]}
           currentStep={step}
         />
       </div>
 
       {error && (
-        <div className="mb-4 rounded-[8px] border border-red/30 bg-[#FFF5F3] px-4 py-3 text-xs text-red font-medium">
+        <div role="alert" className="mb-5 border border-[#D9B6AE] bg-[#FBF3F0] px-4 py-3 text-sm text-[#8A4036]">
           {error}
         </div>
       )}
 
-      {/* STEP 1: SELECT LOCATION */}
       {step === 0 && (
-        <div className="rounded-[10px] border border-[#CBD8CC] bg-white p-5 sm:p-6 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-line">
-            <div>
-              <h2 className="text-base sm:text-lg font-bold text-ink">
-                Step 1: Point to the Observed Location
-              </h2>
-              <p className="text-xs text-mute">Tap the cadastral map or click GPS lock.</p>
-            </div>
-            <Button
-              v="ghost"
-              className="!min-h-[38px] text-xs font-bold border-g2 text-g1 hover:bg-[#EAF5EE] shrink-0 gap-1.5"
-              onClick={useMyLocation}
-              disabled={locating}
-            >
-              <IconGps size={15} />
-              <span>{locating ? "Acquiring GPS…" : "Acquire My GPS Location"}</span>
-            </Button>
-          </div>
-
-          {/* Leaflet Map with coordinates stamp */}
-          <div className="relative h-[340px] rounded-[8px] overflow-hidden border border-[#BDCBBD]">
-            <MapView onPick={handleMapPick} pin={pin} />
-            <div className="absolute top-2 left-2 z-[500] bg-white/95 border border-line rounded px-3 py-1.5 shadow-sm text-xs font-mono text-g1 font-semibold">
-              {locText}
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <FormField label="Village / Town / Landmark">
-              <input
-                type="text"
-                value={villageCity}
-                onChange={(e) => setVillageCity(e.target.value)}
-                placeholder="e.g. Mulshi, Lonavala, Hinjawadi"
-                className="w-full text-sm"
-              />
-            </FormField>
-            <FormField label="Administrative District">
-              <input
-                type="text"
-                value={district}
-                onChange={(e) => setDistrict(e.target.value)}
-                placeholder="e.g. Pune"
-                className="w-full text-sm"
-              />
-            </FormField>
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-line flex justify-end">
-            <Button
-              v="primary"
-              className="w-full sm:w-auto"
-              disabled={!canContinueStep0}
-              onClick={() => {
-                setError("");
-                setStep(1);
-              }}
-            >
-              Next: Disturbance Details →
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* STEP 2: DESCRIBE PROBLEM */}
-      {step === 1 && (
-        <div className="rounded-[10px] border border-[#CBD8CC] bg-white p-5 sm:p-6 shadow-sm">
-          <div className="mb-4 pb-3 border-b border-line">
-            <h2 className="text-base sm:text-lg font-bold text-ink">
-              Step 2: Choose Disturbance Type
+        <section className="border border-[#D8DCCF] bg-white" aria-labelledby="location-step-title">
+          <div className="border-b border-[#E3E7DE] px-4 py-4 sm:px-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#75816F]">Step 01 · Location</p>
+            <h2 id="location-step-title" className="mt-1 text-xl font-semibold text-[#293B2E]">
+              Identify the observed location
             </h2>
-            <p className="text-xs text-mute">Select one primary category and describe the visual change.</p>
+            <p className="mt-1 text-sm text-[#687267]">
+              Select the point on the map or use GPS to acquire your current coordinates.
+            </p>
           </div>
 
-          {/* Category Cards with bespoke SVG vector marks (NO EMOJIS) */}
-          <div className="mb-5">
-            <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-mute">
-              Disturbance Category
-            </span>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {PROBLEM_CATEGORIES.map((cat) => {
-                const isSelected = category === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setCategory(cat.id)}
-                    className={`flex flex-col items-center text-center p-3.5 rounded-[8px] border transition-all duration-150 ${
-                      isSelected
-                        ? "border-g2 bg-[#EAF3EC] ring-2 ring-g2/25 text-g1 font-extrabold shadow-sm"
-                        : "border-[#D6DEC6] bg-[#FCFBF8] hover:border-g2 hover:bg-white text-ink"
-                    }`}
-                  >
-                    <div className="mb-2 p-2 rounded-full bg-white border border-[#D5DDC5]">
-                      {renderCategoryIcon(cat.iconType, isSelected)}
-                    </div>
-                    <span className="text-xs font-bold leading-tight">{cat.title}</span>
-                    <span className="text-[10px] text-mute mt-1 line-clamp-2 leading-tight">
-                      {cat.desc}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <FormField
-            label="Visual Observation"
-            hint="Describe what was observed on the ground (e.g., cleared boundary, soil machinery, unpermitted foundation)."
-          >
-            <textarea
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="e.g. Several old trees cleared along the ravine slope; excavator tracks present on site..."
-              className="w-full text-xs"
-            />
-          </FormField>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            <FormField label="Date Noticed (Optional)">
-              <input
-                type="date"
-                value={noticedDate}
-                onChange={(e) => setNoticedDate(e.target.value)}
-                className="w-full text-xs"
-              />
-            </FormField>
-
-            <FileUploader
-              onFile={setPhoto}
-              label="Field Photograph (Optional)"
-              hint="Attach photo from your camera or gallery."
-            />
-          </div>
-
-          {photoPreview && (
-            <div className="mb-4 flex items-center gap-3 p-2.5 border border-line rounded-[8px] bg-paper">
-              <img src={photoPreview} alt="Selected ground photograph" className="h-14 w-14 rounded object-cover border border-line" />
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-ink truncate">{photo?.name}</p>
-                <p className="text-[10px] text-mute">Photo ready to upload with report</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPhoto(null)}
-                className="text-xs font-bold text-red hover:underline px-2"
+          <div className="p-4 sm:p-5">
+            <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#687267]">Map location</p>
+              <Button
+                v="ghost"
+                className="!min-h-[40px] w-full gap-2 border border-[#CDD4C8] text-xs font-semibold text-[#354638] hover:bg-[#F5F7F2] sm:w-auto"
+                onClick={useMyLocation}
+                disabled={locating}
               >
-                Remove
-              </button>
+                <IconGps size={16} />
+                {locating ? "Acquiring GPS…" : "Use my GPS location"}
+              </Button>
             </div>
-          )}
 
-          <div className="mt-5 pt-3 border-t border-line flex justify-between gap-3">
-            <Button v="ghost" onClick={() => setStep(0)}>
-              ← Back
-            </Button>
-            <Button
-              v="primary"
-              disabled={!canContinueStep1}
-              onClick={() => {
-                setError("");
-                setStep(2);
-              }}
-            >
-              Next: Review & Submit →
-            </Button>
+            <div className="relative h-[340px] overflow-hidden border border-[#CDD4C8] bg-[#F5F7F2] sm:h-[420px]">
+              <MapView onPick={handleMapPick} pin={pin} />
+              <div className="absolute bottom-3 left-3 right-3 z-[500] border border-[#D8DCCF] bg-white/95 px-3 py-2 shadow-sm sm:right-auto sm:max-w-[75%]">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Selected coordinates</p>
+                <p className="mt-0.5 break-words font-mono text-xs font-medium text-[#354638]">{locText}</p>
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <FormField label="Village / town / landmark">
+                <input
+                  type="text"
+                  value={villageCity}
+                  onChange={(e) => setVillageCity(e.target.value)}
+                  placeholder="e.g. Mulshi, Lonavala, Hinjawadi"
+                  className="w-full text-sm"
+                />
+              </FormField>
+              <FormField label="Administrative district">
+                <input
+                  type="text"
+                  value={district}
+                  onChange={(e) => setDistrict(e.target.value)}
+                  placeholder="e.g. Pune"
+                  className="w-full text-sm"
+                />
+              </FormField>
+            </div>
+
+            <div className="mt-5 flex justify-end border-t border-[#E3E7DE] pt-4">
+              <Button
+                v="primary"
+                className="w-full sm:w-auto"
+                disabled={!canContinueStep0}
+                onClick={() => {
+                  setError("");
+                  setStep(1);
+                }}
+              >
+                Continue to issue details →
+              </Button>
+            </div>
           </div>
-        </div>
+        </section>
       )}
 
-      {/* STEP 3: CONFIRM & SUBMIT */}
-      {step === 2 && (
-        <div className="rounded-[10px] border border-[#CBD8CC] bg-white p-5 sm:p-6 shadow-sm">
-          <div className="mb-4 pb-3 border-b border-line">
-            <h2 className="text-base sm:text-lg font-bold text-ink">
-              Step 3: Confirm and File Report
+      {step === 1 && (
+        <section className="border border-[#D8DCCF] bg-white" aria-labelledby="issue-step-title">
+          <div className="border-b border-[#E3E7DE] px-4 py-4 sm:px-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#75816F]">Step 02 · Observation</p>
+            <h2 id="issue-step-title" className="mt-1 text-xl font-semibold text-[#293B2E]">
+              Describe the disturbance
             </h2>
-            <p className="text-xs text-mute">Review your observation summary and enter your mobile number to receive tracking updates.</p>
+            <p className="mt-1 text-sm text-[#687267]">
+              Choose the closest category and provide a brief description of what you observed.
+            </p>
           </div>
 
-          {/* Clean Summary (Natural table layout, not boxes) */}
-          <div className="rounded-[8px] border border-[#D5D0C2] bg-[#FAF8F4] p-4 mb-5 text-xs text-ink space-y-2.5">
-            <div className="flex justify-between border-b border-[#E2DDD0] pb-1.5">
-              <span className="text-mute font-medium">Disturbance Type:</span>
-              <span className="font-bold text-g1">{category}</span>
+          <div className="p-4 sm:p-5">
+            <div className="mb-5">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#687267]">Disturbance category</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {PROBLEM_CATEGORIES.map((cat) => {
+                  const isSelected = category === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setCategory(cat.id)}
+                      aria-pressed={isSelected}
+                      className={`flex min-h-[108px] items-start gap-3 border p-3 text-left transition-colors ${
+                        isSelected
+                          ? "border-[#526B50] bg-[#F1F5EF] ring-1 ring-[#82977C]"
+                          : "border-[#D8DCCF] bg-white hover:border-[#91A18B] hover:bg-[#FAFBF8]"
+                      }`}
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#D8DCCF] bg-white">
+                        {renderCategoryIcon(cat.iconType, isSelected)}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-5 text-[#354638]">{cat.title}</span>
+                        <span className="mt-1 block text-xs leading-5 text-[#737D70]">{cat.desc}</span>
+                        {isSelected && <span className="mt-2 block text-[10px] font-bold uppercase tracking-wider text-[#526B50]">Selected</span>}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="flex justify-between border-b border-[#E2DDD0] pb-1.5">
-              <span className="text-mute font-medium">Cadastral Location:</span>
-              <span className="font-medium">{villageCity}, {district}</span>
+
+            <FormField
+              label="Visual observation"
+              hint="Describe what was observed on the ground, such as a cleared boundary, soil machinery or an unpermitted foundation."
+            >
+              <textarea
+                rows={4}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Describe the visible change or activity..."
+                className="w-full text-sm"
+              />
+            </FormField>
+
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <FormField label="Date noticed (optional)">
+                <input
+                  type="date"
+                  value={noticedDate}
+                  onChange={(e) => setNoticedDate(e.target.value)}
+                  className="w-full text-sm"
+                />
+              </FormField>
+              <FileUploader
+                onFile={setPhoto}
+                label="Field photograph (optional)"
+                hint="Attach a photo from your camera or gallery."
+              />
             </div>
-            <div className="flex justify-between border-b border-[#E2DDD0] pb-1.5">
-              <span className="text-mute font-medium">Geographic Coordinate:</span>
-              <span className="font-mono text-[11px]">{pin?.lat.toFixed(4)}°N, {pin?.lng.toFixed(4)}°E</span>
-            </div>
-            {noticedDate && (
-              <div className="flex justify-between border-b border-[#E2DDD0] pb-1.5">
-                <span className="text-mute font-medium">Date Noticed:</span>
-                <span>{noticedDate}</span>
+
+            {photoPreview && (
+              <div className="mt-4 flex items-center gap-3 border border-[#D8DCCF] bg-[#F7F8F4] p-3">
+                <img src={photoPreview} alt="Selected ground photograph" className="h-16 w-16 border border-[#D8DCCF] object-cover" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-[#354638]">{photo?.name}</p>
+                  <p className="mt-1 text-xs text-[#737D70]">Photo ready to upload with report</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPhoto(null)}
+                  className="min-h-[36px] px-2 text-xs font-semibold text-[#8A4036] hover:underline"
+                >
+                  Remove
+                </button>
               </div>
             )}
-            <div>
-              <span className="text-mute font-medium block mb-1">Observation Remarks:</span>
-              <p className="bg-white p-2.5 rounded border border-[#E0DBCF] text-ink leading-relaxed">
-                "{description}"
-              </p>
+
+            <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E3E7DE] pt-4">
+              <Button v="ghost" onClick={() => setStep(0)}>← Back</Button>
+              <Button
+                v="primary"
+                disabled={!canContinueStep1}
+                onClick={() => {
+                  setError("");
+                  setStep(2);
+                }}
+              >
+                Review report →
+              </Button>
             </div>
-            {photo && (
-              <p className="text-[11px] text-g2 font-semibold pt-1">
-                ✓ Attached file: {photo.name}
-              </p>
-            )}
+          </div>
+        </section>
+      )}
+
+      {step === 2 && (
+        <section className="border border-[#D8DCCF] bg-white" aria-labelledby="confirm-step-title">
+          <div className="border-b border-[#E3E7DE] px-4 py-4 sm:px-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#75816F]">Step 03 · Confirmation</p>
+            <h2 id="confirm-step-title" className="mt-1 text-xl font-semibold text-[#293B2E]">
+              Review and file your report
+            </h2>
+            <p className="mt-1 text-sm text-[#687267]">
+              Check the observation summary and provide a contact number for tracking updates.
+            </p>
           </div>
 
-          <FormField
-            label="Registered Contact Number (For Tracking Updates)"
-            hint="You will use this 10-digit number and your Petition ID to track official action. No password needed."
-          >
-            <input
-              type="tel"
-              inputMode="tel"
-              required
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-              placeholder="e.g. 9876543210"
-              className="w-full text-base font-mono"
-            />
-          </FormField>
+          <div className="p-4 sm:p-5">
+            <div className="mb-5 border border-[#D8DCCF] bg-[#F7F8F4]">
+              <div className="border-b border-[#D8DCCF] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#75816F]">Observation summary</p>
+              </div>
+              <dl className="space-y-3 p-4 text-sm">
+                <div className="grid grid-cols-1 gap-1 border-b border-[#E3E7DE] pb-2 sm:grid-cols-[170px_1fr]">
+                  <dt className="text-[#737D70]">Disturbance type</dt>
+                  <dd className="font-semibold text-[#354638]">{category}</dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 border-b border-[#E3E7DE] pb-2 sm:grid-cols-[170px_1fr]">
+                  <dt className="text-[#737D70]">Location</dt>
+                  <dd className="font-medium text-[#354638]">{villageCity}, {district}</dd>
+                </div>
+                <div className="grid grid-cols-1 gap-1 border-b border-[#E3E7DE] pb-2 sm:grid-cols-[170px_1fr]">
+                  <dt className="text-[#737D70]">Coordinates</dt>
+                  <dd className="break-all font-mono text-xs text-[#354638]">{pin?.lat.toFixed(4)}°N, {pin?.lng.toFixed(4)}°E</dd>
+                </div>
+                {noticedDate && (
+                  <div className="grid grid-cols-1 gap-1 border-b border-[#E3E7DE] pb-2 sm:grid-cols-[170px_1fr]">
+                    <dt className="text-[#737D70]">Date noticed</dt>
+                    <dd className="font-medium text-[#354638]">{noticedDate}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt className="mb-1 text-[#737D70]">Observation remarks</dt>
+                  <dd className="border border-[#E0E5DA] bg-white p-3 leading-6 text-[#465447]">{description}</dd>
+                </div>
+                {photo && <div className="text-xs font-semibold text-[#526B50]">Attached file: {photo.name}</div>}
+              </dl>
+            </div>
 
-          <label className="mb-3 flex items-start gap-2.5 cursor-pointer text-xs text-ink select-none">
-            <input
-              type="checkbox"
-              checked={isAnonymous}
-              onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="mt-0.5 rounded accent-g2"
-            />
-            <span>Keep identity unlisted on public observation map.</span>
-          </label>
-
-          <label className="mb-5 flex items-start gap-2.5 cursor-pointer text-xs text-ink select-none p-3 bg-[#FAF8F4] rounded-[6px] border border-[#D5D0C2]">
-            <input
-              type="checkbox"
-              checked={consentGiven}
-              onChange={(e) => setConsentGiven(e.target.checked)}
-              className="mt-0.5 rounded accent-g2"
-            />
-            <span className="leading-relaxed">
-              I certify that this observation is made in good faith for review by authorized public land authorities.
-            </span>
-          </label>
-
-          <div className="pt-3 border-t border-line flex justify-between gap-3">
-            <Button v="ghost" disabled={submitting} onClick={() => setStep(1)}>
-              ← Back
-            </Button>
-            <Button
-              v="primary"
-              className="px-8 !min-h-[48px] text-sm font-bold"
-              disabled={!canSubmit || submitting}
-              onClick={handleSubmit}
+            <FormField
+              label="Registered contact number"
+              hint="Use this number together with your Petition ID to track official action. No password is needed."
             >
-              {submitting ? "Transmitting Report…" : "File Observation Report"}
-            </Button>
+              <input
+                type="tel"
+                inputMode="tel"
+                required
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                placeholder="e.g. 9876543210"
+                className="w-full text-base font-mono"
+              />
+            </FormField>
+
+            <label className="mb-4 mt-4 flex cursor-pointer items-start gap-3 text-sm text-[#465447]">
+              <input
+                type="checkbox"
+                checked={isAnonymous}
+                onChange={(e) => setIsAnonymous(e.target.checked)}
+                className="mt-0.5 h-4 w-4 accent-[#526B50]"
+              />
+              <span>Keep identity unlisted on the public observation map.</span>
+            </label>
+
+            <label className="mb-5 flex cursor-pointer items-start gap-3 border border-[#D8DCCF] bg-[#F7F8F4] p-3 text-sm leading-6 text-[#465447]">
+              <input
+                type="checkbox"
+                checked={consentGiven}
+                onChange={(e) => setConsentGiven(e.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0 accent-[#526B50]"
+              />
+              <span>I certify that this observation is made in good faith for review by authorized public land authorities.</span>
+            </label>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#E3E7DE] pt-4">
+              <Button v="ghost" disabled={submitting} onClick={() => setStep(1)}>← Back</Button>
+              <Button
+                v="primary"
+                className="!min-h-[48px] px-5 text-sm font-semibold"
+                disabled={!canSubmit || submitting}
+                onClick={handleSubmit}
+              >
+                {submitting ? "Submitting report…" : "File observation report"}
+              </Button>
+            </div>
           </div>
-        </div>
+        </section>
       )}
     </main>
   );

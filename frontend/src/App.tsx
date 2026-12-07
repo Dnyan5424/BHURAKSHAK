@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useNavigate, useLocation } from "react-router-dom";
 import { role, T } from "./api";
 import {
@@ -34,6 +34,11 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
   const t = T[lang] || T.en;
+
+  // Close the mobile menu after navigation to another route.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
   const currentRole = role();
 
   // Role-specific navigation items (Maximum 5 items, using custom SVG icons, ZERO emojis)
@@ -76,10 +81,10 @@ export default function App() {
   };
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `flex min-h-[40px] items-center gap-2 rounded-[6px] px-3 text-xs sm:text-sm font-semibold transition ${
+    `flex min-h-[40px] items-center gap-2 rounded-full px-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-[.10em] transition ${
       isActive
-        ? "bg-white/20 text-white shadow-sm font-bold"
-        : "text-white/80 hover:bg-white/10 hover:text-white"
+        ? "bg-[#D4F77A] text-[#18251B] shadow-sm"
+        : "text-[#687267] hover:bg-[#1D2A20]/[.06] hover:text-[#18251B]"
     }`;
 
   // Mobile Bottom Nav items (Zero emojis, pristine vector iconography)
@@ -109,24 +114,25 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink pb-16 sm:pb-0 font-sans">
+      {/* GLOBAL GLASS NAVBAR — shared by every route */}
       {/* ENVIRONMENTAL TOP HEADER */}
-      <header className="sticky top-0 z-[1000] border-b border-[#244E36] bg-[#122E21] text-white shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
-          {/* Logo & Cartographic Marker */}
+      <header className="sticky top-0 z-[1000] border-b border-white/70 bg-white/80 text-[#18251B] shadow-[0_8px_30px_rgba(24,37,27,.10)] backdrop-blur-2xl" style={{ WebkitBackdropFilter: "blur(24px) saturate(165%)", backdropFilter: "blur(24px) saturate(165%)" }}>
+        <div className="mx-auto flex max-w-[1380px] items-center justify-between px-4 py-3 sm:px-7">
+          {/* Brand mark */}
           <Link
             to="/"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 font-head text-base sm:text-lg font-extrabold tracking-tight text-white select-none"
+            className="flex items-center gap-3 font-head text-base sm:text-lg font-extrabold tracking-tight text-[#18251B] select-none"
           >
-            <span
+            <img
+              src="/media/bhurakshak-emblem.png"
+              alt=""
               aria-hidden="true"
-              className="grid h-8 w-8 place-items-center rounded-[6px] bg-[#2D6A4F] text-accent font-extrabold text-sm border border-accent/30 shadow-inner"
-            >
-              BR
-            </span>
+              className="h-10 w-10 rounded-full object-cover shadow-sm"
+            />
             <span className="flex flex-col">
               <span className="leading-tight tracking-tight">BhuRakshak</span>
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#74C69D] font-mono">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-[#74816B] font-mono">
                 Land Intelligence
               </span>
             </span>
@@ -135,7 +141,7 @@ export default function App() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-1"
           >
             {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} className={navClass}>
@@ -151,7 +157,7 @@ export default function App() {
               aria-label="Language selection"
               value={lang}
               onChange={(e) => setLang(e.target.value)}
-              className="!min-h-[34px] !w-auto !border-white/20 !bg-white/10 !px-2.5 !py-1 !text-xs !text-white !rounded-[6px] font-medium"
+              className="!min-h-[34px] !w-auto !border-[#1D2A20]/15 !bg-white/70 !px-2.5 !py-1 !text-xs !text-[#18251B] !rounded-full font-medium"
             >
               <option value="en" className="text-ink">English</option>
               <option value="hi" className="text-ink">हिन्दी</option>
@@ -160,13 +166,13 @@ export default function App() {
 
             {currentRole ? (
               <div className="flex items-center gap-2">
-                <span className="hidden lg:inline-block text-[10px] font-bold text-accent uppercase tracking-wider px-2 py-0.5 rounded border border-white/15 bg-white/5">
+                <span className="hidden lg:inline-block text-[10px] font-bold text-[#617A36] uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#1D2A20]/15 bg-[#D4F77A]/30">
                   {currentRole}
                 </span>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="min-h-[34px] rounded-[6px] border border-white/20 px-2.5 text-xs font-semibold text-white/90 hover:bg-white/10"
+                  className="min-h-[34px] rounded-full border border-[#1D2A20]/20 px-3 text-xs font-semibold text-[#263329] hover:bg-[#1D2A20]/[.06]"
                 >
                   {t.signOut}
                 </button>
@@ -174,7 +180,7 @@ export default function App() {
             ) : (
               <Link
                 to="/login"
-                className="flex min-h-[34px] items-center rounded-[6px] bg-[#2D6A4F] border border-accent/40 px-3 text-xs font-bold text-white hover:bg-g2"
+                className="flex min-h-[34px] items-center rounded-full bg-[#1D2A20] px-4 text-xs font-bold text-white hover:bg-[#344638]"
               >
                 {t.signIn}
               </Link>
@@ -183,7 +189,7 @@ export default function App() {
             {/* Mobile Hamburger toggle */}
             <button
               type="button"
-              className="md:hidden flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/20 text-white text-sm"
+              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-[#1D2A20]/15 bg-white/70 text-[#18251B] text-sm"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle navigation menu"
             >
@@ -194,7 +200,7 @@ export default function App() {
 
         {/* Mobile dropdown menu */}
         {menuOpen && (
-          <div className="md:hidden border-t border-white/10 bg-[#122E21] px-4 py-3 space-y-1">
+          <div className="lg:hidden border-t border-[#1D2A20]/10 bg-white/90 px-4 py-3 space-y-1 backdrop-blur-xl">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -252,10 +258,12 @@ export default function App() {
       {/* MOBILE BOTTOM NAVIGATION BAR (FIXED FOR THUMB ERGONOMICS) */}
       <nav
         aria-label="Mobile Navigation Bar"
-        className="sm:hidden fixed bottom-0 left-0 right-0 z-[1100] bg-white border-t border-[#D0CABE] shadow-lg flex items-center justify-around py-1.5 px-2"
+        className="sm:hidden fixed bottom-0 left-0 right-0 z-[900] bg-white/90 border-t border-[#D0CABE] shadow-[0_-6px_24px_rgba(24,37,27,.08)] backdrop-blur-xl flex items-center justify-around py-1.5 px-2"
       >
         {mobileBottomItems.map((item) => {
-          const isActive = location.pathname === item.to;
+          const isActive =
+            location.pathname === item.to ||
+            (item.to !== "/" && location.pathname.startsWith(`${item.to}/`));
           return (
             <Link
               key={item.to}

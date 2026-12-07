@@ -79,6 +79,7 @@ def update_acquisition_limit(r: AcquisitionLimitIn, u=Depends(need("admin")), s=
     s.commit()
     return {"manual_jobs_limit": config.manual_jobs_limit, "unlimited": config.manual_jobs_limit == 0}
 MAX_EVIDENCE_BYTES = 25 * 1024 * 1024
+MAX_BOUNDARY_BYTES = 100 * 1024 * 1024
 EVIDENCE_FORMATS = {
     ".jpg": ("image/jpeg", b"\xff\xd8\xff"),
     ".jpeg": ("image/jpeg", b"\xff\xd8\xff"),
@@ -233,7 +234,10 @@ async def import_municipality_boundaries(
     if ward_type not in {"administrative", "electoral", "final"}:
         raise HTTPException(422, "ward_type must be administrative, electoral, or final")
     try:
-        payload = json.loads((await file.read()).decode("utf-8"))
+        contents = await file.read(MAX_BOUNDARY_BYTES + 1)
+        if len(contents) > MAX_BOUNDARY_BYTES:
+            raise HTTPException(413, "Boundary data must be smaller than 100 MB")
+        payload = json.loads(contents.decode("utf-8"))
         return import_municipality(s, payload, municipality, source.strip(), source_year, ward_type)
     except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
         raise HTTPException(422, f"Boundary import failed: {exc}") from exc
@@ -249,7 +253,10 @@ async def import_monitoring_grid_collection(
     from shapely.geometry import mapping, shape
 
     try:
-        payload = json.loads((await file.read()).decode("utf-8"))
+        contents = await file.read(MAX_BOUNDARY_BYTES + 1)
+        if len(contents) > MAX_BOUNDARY_BYTES:
+            raise HTTPException(413, "Grid data must be smaller than 100 MB")
+        payload = json.loads(contents.decode("utf-8"))
         features = payload.get("features", []) if payload.get("type") == "FeatureCollection" else []
         grids = [f for f in features if (f.get("properties") or {}).get("feature_type") == "grid"]
         if not grids:

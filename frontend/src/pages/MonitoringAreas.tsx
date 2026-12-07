@@ -183,86 +183,244 @@ export default function MonitoringAreas() {
   const mapDetections = useMemo(() => selected && selectedGeometry ? [{ ...selected, id: selected.id, polygon: selectedGeometry }] : [], [selected, selectedGeometry]);
 
   return (
-    <main className="page-enter mx-auto max-w-6xl px-4 py-6 sm:py-8">
-      <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#D8D2C4] pb-4 sm:flex-row sm:items-end">
-        <div>
-          <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-g2"><IconPin size={14} /> PMC · PCMC grid register</span>
-          <h1 className="mt-0.5 text-2xl font-extrabold text-g1 sm:text-3xl">Individual Grid Monitoring</h1>
-          <p className="mt-0.5 text-xs text-mute">Select one municipality, ward and 1 km × 1 km grid. Analysis is never bulk-started.</p>
+    <main className="page-enter mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+      <header className="mb-7 flex flex-col gap-5 border-b border-[#D8DED3] pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-3xl">
+          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#65765F]">
+            <IconPin size={16} />
+            <span>PMC / PCMC · Monitoring administration</span>
+          </div>
+          <h1 className="font-['Oswald',sans-serif] text-3xl font-semibold uppercase leading-tight tracking-wide text-[#1D2A20] sm:text-4xl lg:text-5xl">
+            Individual Grid Monitoring
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#667064] sm:text-base">
+            Select a municipality, ward and 1 km × 1 km grid to review satellite coverage and initiate a controlled analysis.
+            Each grid is processed independently.
+          </p>
         </div>
-        <Link to="/admin/satellite" className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[6px] bg-g1 px-4 text-xs font-bold text-white hover:bg-g2"><IconSatellite size={15} /> Manual catalogue / upload →</Link>
-      </div>
+        <Link
+          to="/admin/satellite"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-lg border border-[#344B37] bg-[#263B2A] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1D2A20] focus:outline-none focus:ring-2 focus:ring-[#87936F] focus:ring-offset-2 lg:self-auto"
+        >
+          <IconSatellite size={17} />
+          Manual catalogue / upload
+          <span aria-hidden="true">→</span>
+        </Link>
+      </header>
 
-      {notice && <div className="mb-4 rounded-[6px] border border-g2/30 bg-[#EFF7F0] px-4 py-3 text-xs font-semibold text-g1">{notice}</div>}
+      {notice && (
+        <div role="status" className="mb-6 flex items-start justify-between gap-4 rounded-lg border border-[#C8D7C3] bg-[#F1F5EE] px-4 py-3.5 text-sm leading-6 text-[#29452D]">
+          <span>{notice}</span>
+          <button type="button" onClick={() => setNotice("")} className="shrink-0 font-semibold underline underline-offset-2">Dismiss</button>
+        </div>
+      )}
 
-      <section className="mb-5 grid gap-3 rounded-[10px] border border-[#CBD8CC] bg-white p-4 shadow-sm sm:grid-cols-5">
-        <label className="text-xs font-bold text-mute">Area / municipality<select value={municipality} onChange={(event) => setMunicipality(event.target.value)} className="mt-1 text-sm"><option value="PMC">Pune Municipal Corporation (PMC)</option><option value="PCMC">Pimpri-Chinchwad Municipal Corporation (PCMC)</option></select></label>
-        <label className="text-xs font-bold text-mute">Ward<select value={ward} onChange={(event) => setWard(event.target.value)} className="mt-1 text-sm"><option value="">All wards</option>{wards.map((item) => <option key={item.ward_code} value={item.ward_code}>{item.ward_code} · {item.ward_name}</option>)}</select></label>
-        <label className="text-xs font-bold text-mute">Grid tile<select value={selected?.grid_id || ""} onChange={(event) => { const grid = grids.find((item) => item.grid_id === event.target.value) || null; setSelected(grid); if (grid) setWard(grid.ward_code); }} className="mt-1 text-sm"><option value="">Select a grid</option>{grids.map((grid) => <option key={grid.grid_id} value={grid.grid_id}>{grid.grid_id}</option>)}</select></label>
-        <label className="text-xs font-bold text-mute">Grid size<input value="1 km × 1 km" readOnly className="mt-1 bg-[#F1F0EA] text-sm" /></label>
-        <label className="text-xs font-bold text-mute">Monitoring status<select value={status} onChange={(event) => setStatus(event.target.value)} className="mt-1 text-sm">{statuses.map((item) => <option key={item}>{item}</option>)}</select></label>
+      <section aria-label="Monitoring filters" className="mb-6 rounded-xl border border-[#D7DED2] bg-white p-4 shadow-[0_2px_8px_rgba(29,42,32,0.04)] sm:p-5">
+        <div className="mb-4 border-b border-[#E5E9E1] pb-3">
+          <h2 className="text-base font-semibold text-[#263B2A] sm:text-lg">Monitoring area selection</h2>
+          <p className="mt-1 text-sm text-[#778273]">Set the geographic scope and monitoring status.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <label className="block text-sm font-semibold text-[#52604F]">
+            Area / municipality
+            <select value={municipality} onChange={(event) => setMunicipality(event.target.value)} className="mt-2 min-h-[44px] w-full rounded-lg border border-[#CCD6C8] bg-[#FBFCF9] px-3 text-sm font-normal text-[#263B2A] focus:border-[#87936F] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40">
+              <option value="PMC">Pune Municipal Corporation (PMC)</option>
+              <option value="PCMC">Pimpri-Chinchwad Municipal Corporation (PCMC)</option>
+            </select>
+          </label>
+          <label className="block text-sm font-semibold text-[#52604F]">
+            Ward
+            <select value={ward} onChange={(event) => setWard(event.target.value)} className="mt-2 min-h-[44px] w-full rounded-lg border border-[#CCD6C8] bg-[#FBFCF9] px-3 text-sm font-normal text-[#263B2A] focus:border-[#87936F] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40">
+              <option value="">All wards</option>
+              {wards.map((item) => <option key={item.ward_code} value={item.ward_code}>{item.ward_code} ({item.ward_name})</option>)}
+            </select>
+          </label>
+          <label className="block text-sm font-semibold text-[#52604F]">
+            Grid tile
+            <select value={selected?.grid_id || ""} onChange={(event) => { const grid = grids.find((item) => item.grid_id === event.target.value) || null; setSelected(grid); if (grid) setWard(grid.ward_code); }} className="mt-2 min-h-[44px] w-full rounded-lg border border-[#CCD6C8] bg-[#FBFCF9] px-3 text-sm font-normal text-[#263B2A] focus:border-[#87936F] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40">
+              <option value="">Select a grid</option>
+              {grids.map((grid) => <option key={grid.grid_id} value={grid.grid_id}>{grid.grid_id}</option>)}
+            </select>
+          </label>
+          <label className="block text-sm font-semibold text-[#52604F]">
+            Grid size
+            <input value="1 km × 1 km" readOnly className="mt-2 min-h-[44px] w-full rounded-lg border border-[#D7DED2] bg-[#F1F3EE] px-3 text-sm font-medium text-[#52604F]" />
+          </label>
+          <label className="block text-sm font-semibold text-[#52604F]">
+            Monitoring status
+            <select value={status} onChange={(event) => setStatus(event.target.value)} className="mt-2 min-h-[44px] w-full rounded-lg border border-[#CCD6C8] bg-[#FBFCF9] px-3 text-sm font-normal text-[#263B2A] focus:border-[#87936F] focus:outline-none focus:ring-2 focus:ring-[#D4F77A]/40">
+              {statuses.map((item) => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+        </div>
       </section>
 
-      <div className="mb-4 flex flex-wrap gap-3 text-xs font-semibold text-mute">
-        <span>PMC grids: {municipality === "PMC" ? grids.length : "—"}</span>
-        <span>PCMC grids: {municipality === "PCMC" ? grids.length : "—"}</span>
-        <span>Showing: {grids.length}</span>
-      </div>
+      <section aria-label="Grid counts" className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="rounded-lg border border-[#D7DED2] bg-white px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#778273]">PMC grids</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-[#263B2A]">{municipality === "PMC" ? grids.length : "—"}</p>
+        </div>
+        <div className="rounded-lg border border-[#D7DED2] bg-white px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#778273]">PCMC grids</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-[#263B2A]">{municipality === "PCMC" ? grids.length : "—"}</p>
+        </div>
+        <div className="rounded-lg border border-[#D7DED2] bg-white px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#778273]">Matching grids</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-[#263B2A]">{grids.length}</p>
+        </div>
+      </section>
 
-      {loading ? <p className="py-12 text-center text-sm text-mute">Loading imported grids…</p> : grids.length === 0 ? (
-        <EmptyState icon={<IconPin size={28} />}>No imported 1 km grids match these filters. An administrator must import the verified PMC/PCMC ward GeoJSON before monitoring can start.</EmptyState>
+      {loading ? (
+        <div className="rounded-xl border border-[#D7DED2] bg-white px-5 py-16 text-center text-sm text-[#778273]">Loading imported grids…</div>
+      ) : grids.length === 0 ? (
+        <div className="rounded-xl border border-[#D7DED2] bg-white px-5 py-10">
+          <EmptyState icon={<IconPin size={28} />}>No imported 1 km grids match these filters. An administrator must import the verified PMC/PCMC ward GeoJSON before monitoring can start.</EmptyState>
+        </div>
       ) : (
         <>
-        {!ward && <section className="mb-5 rounded-[10px] border border-[#CBD8CC] bg-white p-4 shadow-sm">
-          <div className="mb-3 flex items-center justify-between gap-3"><div><h2 className="text-sm font-extrabold text-g1">Choose a ward</h2><p className="mt-0.5 text-[11px] text-mute">Pick a ward card to see its 1 km grid tiles.</p></div><span className="text-[11px] font-semibold text-mute">{wards.length} wards</span></div>
-          <div className="grid max-h-80 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
-            {wards.map((item) => {
-              const tileCount = grids.filter((grid) => grid.ward_code === item.ward_code).length;
-              return <button key={item.ward_code} type="button" onClick={() => setWard(item.ward_code)} className="flex min-h-[66px] items-center justify-between gap-3 rounded-[8px] border border-[#CBD8CC] bg-[#FAF8F4] px-3 py-2 text-left hover:border-g2 hover:bg-[#EFF7F0]">
-                <span className="min-w-0"><span className="block text-xs font-extrabold text-g1">Ward {item.ward_code}</span><span className="block truncate text-[11px] text-mute">{item.ward_name}</span></span>
-                <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-gov">{tileCount} tiles</span>
-              </button>;
-            })}
-          </div>
-        </section>}
-        {ward && <div className="mb-3 flex items-center justify-between rounded-[8px] border border-[#CBD8CC] bg-white px-3 py-2"><p className="text-xs font-bold text-g1">Ward {ward} · {grids.length} grid tiles</p><button type="button" onClick={() => setWard("")} className="text-[11px] font-bold text-gov underline">Back to wards</button></div>}
-        {!ward ? <p className="mb-5 rounded-[8px] border border-dashed border-[#CBD8CC] p-5 text-center text-xs text-mute">Select a ward card above to view its grid tiles.</p> : (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(320px,1.15fr)]">
-          <div className="grid content-start gap-2">
-            {grids.map((grid) => (
-              <button key={grid.grid_id} type="button" onClick={() => setSelected(grid)} className={`rounded-[8px] border bg-white p-3 text-left shadow-sm ${selected?.grid_id === grid.grid_id ? "border-g2 ring-2 ring-accent/30" : "border-[#CBD8CC]"}`}>
-                <div className="flex items-start justify-between gap-2"><div><p className="font-mono text-xs font-extrabold text-gov">{grid.grid_id}</p><p className="mt-1 text-xs text-ink">{grid.grid_name}</p></div><span className="rounded border border-line px-2 py-0.5 text-[10px] font-bold">{grid.status}</span></div>
-                <p className="mt-2 text-[11px] text-mute">Ward {grid.ward_code} · {Number(grid.area_sq_km || 0).toFixed(3)} km² · fixed 1000 m grid</p>
-              </button>
-            ))}
-          </div>
-          <section className="overflow-hidden rounded-[10px] border border-[#CBD8CC] bg-white shadow-sm">
-            <div className="border-b border-line px-4 py-3"><p className="text-[10px] font-bold uppercase tracking-wider text-g2">Selected grid</p><h2 className="mt-1 text-lg font-extrabold text-g1">{selected?.grid_id || "Select a grid"}</h2><p className="mt-1 text-xs text-mute">Only this clipped polygon is sent to the satellite pipeline.</p></div>
-            <div className="h-[340px]">{selected && selectedGeometry ? <MapView dets={mapDetections} selected={selected.id} height="340px" /> : <div className="grid h-full place-items-center text-sm text-mute">{selected ? "Loading selected grid map…" : "No grid selected."}</div>}</div>
-            {selected && <div className="border-t border-line p-4">
-              <div className="grid grid-cols-2 gap-3 text-xs"><div><span className="block text-[10px] font-bold uppercase text-mute">Status</span><b>{selected.status}</b></div><div><span className="block text-[10px] font-bold uppercase text-mute">Area</span><b>{Number(selected.area_sq_km || 0).toFixed(3)} km²</b></div></div>
-              <section className="mt-4 rounded border border-line bg-paper p-3">
-                <h3 className="text-xs font-extrabold text-g1">Search Sentinel-2 catalogue</h3>
-                <p className="mt-1 text-[11px] text-mute">Search covers the selected 1 km grid. Choose two scenes to queue clipped downloads and change detection.</p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-4">
-                  <label className="text-[11px] font-bold text-mute">From<input type="date" value={catalogStart} onChange={(event) => setCatalogStart(event.target.value)} className="mt-1 w-full text-xs" /></label>
-                  <label className="text-[11px] font-bold text-mute">To<input type="date" value={catalogEnd} onChange={(event) => setCatalogEnd(event.target.value)} className="mt-1 w-full text-xs" /></label>
-                  <label className="text-[11px] font-bold text-mute">Max cloud %<input type="number" min="0" max="20" value={catalogCloud} onChange={(event) => setCatalogCloud(event.target.value)} className="mt-1 w-full text-xs" /></label>
-                  <Button disabled={catalogSearching} onClick={searchCatalog} className="self-end text-xs">{catalogSearching ? "Searching…" : "Search catalogue"}</Button>
+          {!ward && (
+            <section className="mb-6 rounded-xl border border-[#D7DED2] bg-white p-4 shadow-[0_2px_8px_rgba(29,42,32,0.04)] sm:p-5">
+              <div className="mb-4 flex flex-col gap-1 border-b border-[#E5E9E1] pb-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="text-lg font-semibold text-[#263B2A]">Select a ward</h2>
+                  <p className="mt-1 text-sm text-[#778273]">Choose a ward to view its 1 km grid tiles.</p>
                 </div>
-                {catalogResults.length > 0 && <div className="mt-3 space-y-2">{catalogResults.map((scene) => <div key={scene.id} className="flex flex-col gap-2 rounded border border-line bg-white p-2 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0"><p className="truncate text-[11px] font-bold text-ink">{scene.external_scene_id}</p><p className="text-[10px] text-mute">{scene.scene_date} · {scene.tile_id} · {Number(scene.cloud_cover_percent).toFixed(1)}% cloud</p></div>
-                  <div className="flex flex-wrap items-center gap-2"><select aria-label={`Choose role for ${scene.external_scene_id}`} value={beforeSceneId === scene.id ? "before" : afterSceneId === scene.id ? "after" : ""} onChange={(event) => { if (event.target.value === "before") { setBeforeSceneId(scene.id); if (afterSceneId === scene.id) setAfterSceneId(""); } else if (event.target.value === "after") { setAfterSceneId(scene.id); if (beforeSceneId === scene.id) setBeforeSceneId(""); } else { if (beforeSceneId === scene.id) setBeforeSceneId(""); if (afterSceneId === scene.id) setAfterSceneId(""); } }} className="text-[10px]"><option value="">Select role</option><option value="before">Baseline</option><option value="after">Recent</option></select><button type="button" onClick={() => downloadSceneImage(scene)} disabled={downloadingSceneId === scene.id} className="rounded border border-line px-2 py-1 text-[10px] font-bold text-gov">{downloadingSceneId === scene.id ? "Downloading…" : "Download image"}</button></div>
-                </div>)}
-                  <Button disabled={!beforeSceneId || !afterSceneId || selected.status === "Processing"} onClick={detectSelectedPair} className="w-full text-xs"><IconPulse size={13} /> {selected.status === "Processing" ? "Grid job running…" : "Check for Change"}</Button>
-                </div>}
+                <span className="text-sm text-[#778273]">{wards.length} wards available</span>
+              </div>
+              <div className="grid max-h-96 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+                {wards.map((item) => {
+                  const tileCount = grids.filter((grid) => grid.ward_code === item.ward_code).length;
+                  return (
+                    <button key={item.ward_code} type="button" onClick={() => setWard(item.ward_code)} className="flex min-h-[68px] items-center justify-between gap-3 rounded-lg border border-[#D7DED2] bg-[#FBFCF9] px-4 py-3 text-left transition hover:border-[#87936F] hover:bg-[#F3F6F0] focus:outline-none focus:ring-2 focus:ring-[#87936F]">
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold text-[#263B2A]">Ward {item.ward_code}</span>
+                        <span className="mt-0.5 block truncate text-sm text-[#778273]">{item.ward_name}</span>
+                      </span>
+                      <span className="shrink-0 rounded-md border border-[#D7DED2] bg-white px-2.5 py-1 text-xs font-semibold text-[#52604F]">{tileCount} tiles</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {ward && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#D7DED2] bg-[#F6F7F3] px-4 py-3">
+              <p className="text-sm font-semibold text-[#263B2A]">Ward {ward} <span className="font-normal text-[#778273]">· {grids.length} grid tiles matching filters</span></p>
+              <button type="button" onClick={() => setWard("")} className="text-sm font-semibold text-[#405B3D] underline underline-offset-2">Back to wards</button>
+            </div>
+          )}
+
+          {!ward ? (
+            <div className="rounded-lg border border-dashed border-[#C9D5C6] bg-[#FBFCF9] p-8 text-center text-sm text-[#778273]">Select a ward above to view its grid tiles.</div>
+          ) : (
+            <div className="grid items-start gap-5 xl:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.5fr)]">
+              <section className="rounded-xl border border-[#D7DED2] bg-white p-4 shadow-[0_2px_8px_rgba(29,42,32,0.04)] sm:p-5">
+                <div className="mb-4 border-b border-[#E5E9E1] pb-3">
+                  <h2 className="text-lg font-semibold text-[#263B2A]">Grid register</h2>
+                  <p className="mt-1 text-sm text-[#778273]">Select one grid to inspect its boundary and analysis status.</p>
+                </div>
+                <div className="grid max-h-[650px] content-start gap-2 overflow-y-auto pr-1">
+                  {grids.map((grid) => (
+                    <button key={grid.grid_id} type="button" onClick={() => setSelected(grid)} className={`rounded-lg border p-4 text-left transition focus:outline-none focus:ring-2 focus:ring-[#87936F] ${selected?.grid_id === grid.grid_id ? "border-[#647D5C] bg-[#F2F6EF] ring-1 ring-[#87936F]" : "border-[#D7DED2] bg-white hover:border-[#A8B7A0] hover:bg-[#FBFCF9]"}`}>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-mono text-sm font-semibold text-[#405B3D]">{grid.grid_id}</p>
+                          <p className="mt-1 text-sm text-[#263B2A]">{grid.grid_name}</p>
+                        </div>
+                        <span className="shrink-0 rounded-md border border-[#D7DED2] bg-white px-2 py-1 text-xs font-medium text-[#64715F]">{grid.status}</span>
+                      </div>
+                      <p className="mt-3 text-xs leading-5 text-[#778273]">Ward {grid.ward_code} · {Number(grid.area_sq_km || 0).toFixed(3)} km² · Fixed 1,000 m grid</p>
+                    </button>
+                  ))}
+                </div>
               </section>
-              <Button disabled={selected.status === "Processing"} onClick={startGrid} className="mt-3 w-full text-xs"><IconPulse size={14} /> {selected.status === "Processing" ? "Grid analysis processing…" : "Start automatic analysis for this grid"}</Button>
-              <div className="mt-3 flex gap-2"><button type="button" className="flex-1 rounded border border-line px-2 py-2 text-[11px] font-bold text-gov" onClick={() => downloadCatalog("csv")}>Catalog CSV</button><button type="button" className="flex-1 rounded border border-line px-2 py-2 text-[11px] font-bold text-gov" onClick={() => downloadCatalog("geojson")}>Grid GeoJSON</button><Link className="flex-1 rounded border border-line px-2 py-2 text-center text-[11px] font-bold text-gov" to={`/admin/satellite?grid_id=${encodeURIComponent(selected.grid_id)}`}>Manual mode</Link></div>
-            </div>}
-          </section>
-        </div>
-        )}
+
+              <section className="min-w-0 overflow-hidden rounded-xl border border-[#D7DED2] bg-white shadow-[0_2px_8px_rgba(29,42,32,0.04)]">
+                <div className="border-b border-[#E5E9E1] px-4 py-4 sm:px-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#71816A]">Selected monitoring grid</p>
+                  <h2 className="mt-1 font-mono text-xl font-semibold text-[#263B2A]">{selected?.grid_id || "Select a grid"}</h2>
+                  <p className="mt-1 text-sm text-[#778273]">Only the selected clipped polygon is submitted to the satellite processing pipeline.</p>
+                </div>
+                <div className="h-[320px] border-b border-[#E5E9E1] bg-[#F1F3EE] sm:h-[390px]">
+                  {selected && selectedGeometry ? (
+                    <MapView dets={mapDetections} selected={selected.id} height="390px" />
+                  ) : (
+                    <div className="grid h-full place-items-center text-sm text-[#778273]">{selected ? "Loading selected grid map…" : "No grid selected."}</div>
+                  )}
+                </div>
+
+                {selected && (
+                  <div className="p-4 sm:p-5">
+                    <div className="mb-5 grid grid-cols-2 gap-3">
+                      <div className="rounded-lg border border-[#E0E6DC] bg-[#F8F9F6] px-4 py-3">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#778273]">Monitoring status</p>
+                        <p className="mt-1 text-base font-semibold text-[#263B2A]">{selected.status}</p>
+                      </div>
+                      <div className="rounded-lg border border-[#E0E6DC] bg-[#F8F9F6] px-4 py-3">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#778273]">Grid area</p>
+                        <p className="mt-1 text-base font-semibold text-[#263B2A]">{Number(selected.area_sq_km || 0).toFixed(3)} km²</p>
+                      </div>
+                    </div>
+
+                    <section className="rounded-lg border border-[#D7DED2] bg-[#FBFCF9] p-4 sm:p-5">
+                      <div className="mb-4">
+                        <h3 className="text-base font-semibold text-[#263B2A] sm:text-lg">Sentinel-2 catalogue search</h3>
+                        <p className="mt-1 text-sm leading-6 text-[#778273]">Search scenes covering this 1 km grid. Select one baseline scene and one recent scene to queue clipped downloads and change detection.</p>
+                      </div>
+                      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                        <label className="text-sm font-semibold text-[#52604F]">From date<input type="date" value={catalogStart} onChange={(event) => setCatalogStart(event.target.value)} className="mt-2 min-h-[42px] w-full rounded-lg border border-[#CCD6C8] bg-white px-3 text-sm font-normal text-[#263B2A]" /></label>
+                        <label className="text-sm font-semibold text-[#52604F]">To date<input type="date" value={catalogEnd} onChange={(event) => setCatalogEnd(event.target.value)} className="mt-2 min-h-[42px] w-full rounded-lg border border-[#CCD6C8] bg-white px-3 text-sm font-normal text-[#263B2A]" /></label>
+                        <label className="text-sm font-semibold text-[#52604F]">Maximum cloud cover (%)<input type="number" min="0" max="20" value={catalogCloud} onChange={(event) => setCatalogCloud(event.target.value)} className="mt-2 min-h-[42px] w-full rounded-lg border border-[#CCD6C8] bg-white px-3 text-sm font-normal text-[#263B2A]" /></label>
+                        <Button disabled={catalogSearching} onClick={searchCatalog} className="min-h-[42px] self-end rounded-lg text-sm font-semibold">{catalogSearching ? "Searching…" : "Search catalogue"}</Button>
+                      </div>
+
+                      {catalogResults.length > 0 && (
+                        <div className="mt-5 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="text-sm font-semibold text-[#263B2A]">Available satellite scenes</h4>
+                            <span className="text-xs text-[#778273]">{catalogResults.length} results · choose baseline and recent</span>
+                          </div>
+                          {catalogResults.map((scene) => (
+                            <div key={scene.id} className="flex flex-col gap-3 rounded-lg border border-[#DCE3D8] bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+                              <div className="min-w-0">
+                                <p className="break-all text-sm font-semibold text-[#263B2A]">{scene.external_scene_id}</p>
+                                <p className="mt-1 text-xs leading-5 text-[#778273]">{scene.scene_date} · {scene.tile_id} · {Number(scene.cloud_cover_percent).toFixed(1)}% cloud cover</p>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <select aria-label={`Choose role for ${scene.external_scene_id}`} value={beforeSceneId === scene.id ? "before" : afterSceneId === scene.id ? "after" : ""} onChange={(event) => { if (event.target.value === "before") { setBeforeSceneId(scene.id); if (afterSceneId === scene.id) setAfterSceneId(""); } else if (event.target.value === "after") { setAfterSceneId(scene.id); if (beforeSceneId === scene.id) setBeforeSceneId(""); } else { if (beforeSceneId === scene.id) setBeforeSceneId(""); if (afterSceneId === scene.id) setAfterSceneId(""); } }} className="min-h-[38px] rounded-md border border-[#CCD6C8] bg-[#FBFCF9] px-2 text-sm text-[#263B2A]">
+                                  <option value="">Select role</option>
+                                  <option value="before">Baseline</option>
+                                  <option value="after">Recent</option>
+                                </select>
+                                <button type="button" onClick={() => downloadSceneImage(scene)} disabled={downloadingSceneId === scene.id} className="min-h-[38px] rounded-md border border-[#C9D5C6] px-3 text-sm font-semibold text-[#405B3D] hover:bg-[#F3F6F0] disabled:opacity-50">{downloadingSceneId === scene.id ? "Downloading…" : "Download image"}</button>
+                              </div>
+                            </div>
+                          ))}
+                          <Button disabled={!beforeSceneId || !afterSceneId || selected.status === "Processing"} onClick={detectSelectedPair} className="min-h-[44px] w-full rounded-lg text-sm font-semibold">
+                            <IconPulse size={16} />
+                            {selected.status === "Processing" ? "Grid job running…" : "Run change detection on selected pair"}
+                          </Button>
+                        </div>
+                      )}
+                    </section>
+
+                    <div className="mt-4">
+                      <Button disabled={selected.status === "Processing"} onClick={startGrid} className="min-h-[46px] w-full rounded-lg text-sm font-semibold">
+                        <IconPulse size={16} />
+                        {selected.status === "Processing" ? "Grid analysis processing…" : "Start automatic analysis for this grid"}
+                      </Button>
+                    </div>
+                    <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                      <button type="button" className="min-h-[42px] rounded-lg border border-[#C9D5C6] px-3 text-sm font-semibold text-[#405B3D] hover:bg-[#F3F6F0]" onClick={() => downloadCatalog("csv")}>Download catalogue CSV</button>
+                      <button type="button" className="min-h-[42px] rounded-lg border border-[#C9D5C6] px-3 text-sm font-semibold text-[#405B3D] hover:bg-[#F3F6F0]" onClick={() => downloadCatalog("geojson")}>Download grid GeoJSON</button>
+                      <Link className="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-[#C9D5C6] px-3 text-sm font-semibold text-[#405B3D] hover:bg-[#F3F6F0]" to={`/admin/satellite?grid_id=${encodeURIComponent(selected.grid_id)}`}>Open manual mode</Link>
+                    </div>
+                  </div>
+                )}
+              </section>
+            </div>
+          )}
         </>
       )}
     </main>

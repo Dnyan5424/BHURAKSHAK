@@ -1,6 +1,6 @@
-"""Satellite preprocessing: read, clip, normalise, cloud-check, co-register, save, preview."""
-import io,os,numpy as np
-from scipy import ndimage
+"""Satellite preprocessing: read, clip, normalize and save aligned bands."""
+import os
+import numpy as np
 PROC=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),"data","processed")
 BANDS=("blue","green","red","nir","swir")
 def load(path,boundary=None):
@@ -32,15 +32,10 @@ def cloud_fraction(b):
     """Crude cloud mask: bright in blue, green and red. Returns the cloudy share of pixels (0-1)."""
     return float(((b["blue"]>.25)&(b["green"]>.25)&(b["red"]>.25)).mean())
 def align(b,a):
-    """Resample 'after' to the 'before' grid, then crop both to a common extent (grid-level co-registration)."""
-    sh=b["red"].shape
-    if a["red"].shape!=sh:
-        z=(sh[0]/a["red"].shape[0],sh[1]/a["red"].shape[1]);a={k:ndimage.zoom(v,z,order=1) for k,v in a.items()}
-    h,w=min(sh[0],a["red"].shape[0]),min(sh[1],a["red"].shape[1])
-    return {k:v[:h,:w] for k,v in b.items()},{k:v[:h,:w] for k,v in a.items()}
+    """Reject differently sized scenes; resizing cannot establish geographic alignment."""
+    shapes = {value.shape for value in (*b.values(), *a.values())}
+    if len(shapes) != 1:
+        raise ValueError("Satellite scenes must have matching band dimensions before comparison")
+    return b, a
 def save_processed(b,name):
     os.makedirs(PROC,exist_ok=True);p=os.path.join(PROC,name+".npz");np.savez_compressed(p,**b);return p
-def preview_png(b,size=480):
-    from PIL import Image
-    a=(np.clip(np.dstack([b["nir"],b["red"],b["green"]])/0.6,0,1)*255).astype("uint8")
-    buf=io.BytesIO();Image.fromarray(a).resize((size,size),Image.NEAREST).save(buf,"PNG");return buf.getvalue()

@@ -1,14 +1,10 @@
-import os,csv,io,json
-from datetime import datetime
-from typing import Optional
-import numpy as np
-from fastapi import APIRouter,Depends,HTTPException,UploadFile,File,Form
-from fastapi.responses import FileResponse,Response
-from ..models import *
-from ..schemas import *
-from ..security import db,hp,make_token,user,need
-from ..config import DISCLAIMER
-from ..utils.helpers import *
+import csv
+import io
+import os
+from fastapi import APIRouter, Depends
+from fastapi.responses import FileResponse, Response
+from ..security import db, need
+from ..utils.helpers import BASE, rows_for
 from .. import services as sv
 router=APIRouter()
 @router.get("/api/reports/{i}/pdf")

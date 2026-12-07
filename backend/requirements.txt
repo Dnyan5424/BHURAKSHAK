@@ -9,5 +9,6 @@ shapely
 pyproj
 reportlab
 rasterio
-pystac-client
 planetary-computer
+Pillow
+psycopg2-binary

@@ -12,4 +12,4 @@ def explain(det,g,lvl):
     water=g["distance_to_water_m"]
     near=" near a water body" if water is not None and water<300 else " near a sensitive area" if g["near_protected_area"] else ""
     if water is None: near += "; GIS proximity unavailable"
-    return f"{lvl} priority because {det['change_type'].lower()} was detected{near}. No matching public permit record was found in the available dataset. Field verification is required."
+    return f"{lvl} priority because {det['change_type'].lower()} was detected{near}. Permit records were not assessed. Field verification is required."

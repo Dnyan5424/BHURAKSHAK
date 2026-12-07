@@ -100,6 +100,10 @@ async def upload(
     contents = await file.read(MAX_SCENE_BYTES + 1)
     if len(contents) > MAX_SCENE_BYTES:
         raise HTTPException(413, "Scene file must be smaller than 200 MB")
+    if extension == ".npz" and not contents.startswith(b"PK"):
+        raise HTTPException(415, "The file contents do not match an NPZ archive")
+    if extension in {".tif", ".tiff"} and not contents.startswith((b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+")):
+        raise HTTPException(415, "The file contents do not match a TIFF raster")
 
     directory = os.path.join(BASE, "data", "raw", "compact")
     os.makedirs(directory, exist_ok=True)
@@ -196,16 +200,19 @@ def run(r: RunReq, u=Depends(need("officer", "admin")), s=Depends(db)):
             raise HTTPException(422, "The selected polygon does not overlap the raster analysis extent")
 
     layers = load_context_layers()
-    rows = sv.run_detection(
-        s,
-        before_bands,
-        after_bands,
-        (r.origin_lon, r.origin_lat),
-        layers,
-        before.id,
-        after.id,
-        boundary=analysis_boundary.__geo_interface__ if analysis_boundary is not None else None,
-    )
+    try:
+        rows = sv.run_detection(
+            s,
+            before_bands,
+            after_bands,
+            (r.origin_lon, r.origin_lat),
+            layers,
+            before.id,
+            after.id,
+            boundary=analysis_boundary.__geo_interface__ if analysis_boundary is not None else None,
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     case_ids = [
         case.id for detection in rows
         if (case := s.query(Case).filter_by(change_detection_id=detection.id).first()) is not None

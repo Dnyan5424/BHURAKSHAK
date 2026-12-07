@@ -8,7 +8,6 @@ import {
   IconSatellite,
   IconPin,
   IconCanopy,
-  TopoLinesGraphic,
 } from "../icons";
 
 export default function MapDash() {
@@ -51,39 +50,38 @@ export default function MapDash() {
   const scene = scenes.find((s) => s.image_type === view);
 
   return (
-    <main className="page-enter mx-auto max-w-[1600px] px-3 py-4 sm:px-6 sm:py-6">
-      {/* Top Header with Topographic Contour */}
-      <div className="relative mb-5 pb-4 border-b border-line overflow-hidden">
-        <TopoLinesGraphic className="absolute right-0 top-0 w-80 text-g2 -z-0" />
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-g2 mb-1">
-              <IconMapSheet size={14} />
-              <span>Public Cadastral & Satellite Observation Map</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-g1">
-              Land Monitoring Map
-            </h1>
-            <p className="text-xs text-mute mt-0.5">
-              Explore active satellite-monitored changes, botanical shifts, and citizen reports across the jurisdiction.
-            </p>
+    <main className="page-enter mx-auto max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8">
+      {/* Page heading */}
+      <header className="mb-6 flex flex-col gap-5 border-b border-[#D8DFD3] pb-6 xl:flex-row xl:items-end xl:justify-between">
+        <div className="max-w-3xl">
+          <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#526B4E]">
+            <IconMapSheet size={17} />
+            Public cadastral & satellite observation map
           </div>
+          <h1 className="font-['Oswald',sans-serif] text-3xl font-semibold uppercase tracking-wide text-[#1D2A20] sm:text-4xl lg:text-5xl">
+            Land Monitoring Map
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#687465] sm:text-base sm:leading-7">
+            Review satellite-monitored changes, land-cover observations and citizen reports across the jurisdiction.
+          </p>
+        </div>
 
-          {/* Satellite Overlay Layer Selector */}
-          <div className="flex items-center gap-1.5 bg-white p-1 rounded-[8px] border border-line shrink-0 shadow-sm">
-            <span className="text-[11px] font-bold text-mute px-2 flex items-center gap-1">
-              <IconSatellite size={13} className="text-g2" />
-              <span>Layer:</span>
-            </span>
+        {/* Satellite layer selector */}
+        <div className="flex flex-col gap-2 rounded-xl border border-[#D8DFD3] bg-[#F7F8F4] p-3 sm:flex-row sm:items-center sm:gap-3">
+          <span className="flex items-center gap-2 px-1 text-xs font-bold uppercase tracking-wide text-[#657360]">
+            <IconSatellite size={16} />
+            Map layer
+          </span>
+          <div className="flex flex-wrap gap-1.5">
             {[
-              ["none", "Street Map"],
-              ["before", "Baseline Satellite"],
-              ["after", "Latest Pass"],
+              ["none", "Street map"],
+              ["before", "Baseline satellite"],
+              ["after", "Latest pass"],
             ].map(([val, label]) => (
               <Button
                 key={val}
                 v={view === val ? "primary" : "ghost"}
-                className="!min-h-[32px] !px-2.5 text-xs font-bold"
+                className={`!min-h-[40px] rounded-lg !px-3 text-xs font-bold sm:text-sm ${view === val ? "" : "border border-[#D8DFD3] bg-white text-[#52614F]"}`}
                 onClick={() => setView(val)}
               >
                 {label}
@@ -91,123 +89,146 @@ export default function MapDash() {
             ))}
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Attention Filter Pills Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-mute uppercase tracking-wider">
-            Filter Attention:
-          </span>
-          {["All", "Critical", "High", "Moderate", "Low"].map((lvl) => (
-            <button
-              key={lvl}
-              type="button"
-              onClick={() => setFilter(lvl)}
-              className={`rounded-[6px] px-3 py-1 text-xs font-bold transition ${
-                filter === lvl
-                  ? "bg-g2 text-white shadow-sm"
-                  : "border border-line bg-white text-mute hover:text-ink hover:bg-paper"
-              }`}
-            >
-              {lvl === "Moderate" ? "Needs Checking" : lvl === "Low" ? "Normal" : lvl}
-            </button>
-          ))}
+      {/* Filters */}
+      <section className="mb-5 rounded-xl border border-[#D8DFD3] bg-white p-4 shadow-[0_4px_16px_rgba(29,42,32,0.035)] sm:p-5">
+        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#829078]">Observation controls</p>
+            <h2 className="mt-1 font-['Oswald',sans-serif] text-xl font-semibold uppercase tracking-wide text-[#1D2A20] sm:text-2xl">Filter observations</h2>
+          </div>
+          <p className="text-sm text-[#74806F]">
+            Showing <strong className="text-[#263B2A]">{visibleDetections.length}</strong> of {detections.length} observations
+          </p>
         </div>
 
-        <div className="text-[11px] font-mono text-mute">
-          Visible Observations: <strong className="text-ink">{visibleDetections.length}</strong>
-        </div>
-      </div>
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-mute">Activity:</span>
-        {ACTIVITY_TYPES.map((activity) => (
-          <button
-            key={activity}
-            type="button"
-            onClick={() => setActivityFilter(activity)}
-            className={`rounded-[6px] px-3 py-1 text-xs font-bold transition ${
-              activityFilter === activity ? "bg-gov text-white" : "border border-line bg-white text-mute hover:text-ink"
-            }`}
-          >
-            {activity}
-          </button>
-        ))}
-      </div>
+        <div className="flex flex-col gap-4">
+          <div>
+            <p className="mb-2 text-xs font-semibold text-[#657360]">Attention level</p>
+            <div className="flex flex-wrap gap-2">
+              {["All", "Critical", "High", "Moderate", "Low"].map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => setFilter(lvl)}
+                  className={`min-h-[40px] rounded-lg border px-4 text-sm font-semibold transition-colors ${
+                    filter === lvl
+                      ? "border-[#263B2A] bg-[#263B2A] text-white"
+                      : "border-[#D8DFD3] bg-[#FAFBF8] text-[#657360] hover:border-[#87936F] hover:bg-[#F1F4ED] hover:text-[#263B2A]"
+                  }`}
+                >
+                  {lvl === "Moderate" ? "Needs checking" : lvl === "Low" ? "Normal" : lvl}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      {/* Main Map + Selected Detail View */}
-      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
-        {/* The Map Surface */}
-        <div className="rounded-[10px] border border-line bg-white overflow-hidden relative min-h-[480px] sm:min-h-[580px] shadow-sm">
-          <div className="absolute inset-0">
+          <div className="border-t border-[#E6EAE2] pt-4">
+            <p className="mb-2 text-xs font-semibold text-[#657360]">Activity type</p>
+            <div className="flex flex-wrap gap-2">
+              {ACTIVITY_TYPES.map((activity) => (
+                <button
+                  key={activity}
+                  type="button"
+                  onClick={() => setActivityFilter(activity)}
+                  className={`min-h-[38px] rounded-lg border px-3.5 text-sm font-medium transition-colors ${
+                    activityFilter === activity
+                      ? "border-[#526B4E] bg-[#EAF0E6] text-[#314A30]"
+                      : "border-[#D8DFD3] bg-white text-[#687465] hover:bg-[#F5F7F2]"
+                  }`}
+                >
+                  {activity}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map and selected observation */}
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_390px]">
+        <section className="overflow-hidden rounded-xl border border-[#D5DDD1] bg-white shadow-[0_6px_22px_rgba(29,42,32,0.05)]">
+          <div className="flex flex-col gap-1 border-b border-[#E1E6DD] bg-[#F7F8F4] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div>
+              <h2 className="text-sm font-bold text-[#263B2A] sm:text-base">Geospatial observation layer</h2>
+              <p className="mt-0.5 text-xs text-[#788474]">Select a mapped observation to inspect its details</p>
+            </div>
+            <span className="text-xs font-medium text-[#74806F]">
+              {loading ? "Loading map data…" : `${visibleDetections.length} mapped records`}
+            </span>
+          </div>
+
+          <div className="relative h-[480px] min-h-[480px] sm:h-[620px]">
             <MapView
               dets={visibleDetections}
               selected={selected}
               onSelect={(id: number) => setSelected(id)}
               overlay={scene ? { url: API + scene.preview, bounds: scene.bounds } : undefined}
             />
-          </div>
 
-          {/* Map Legend Floating Ledger */}
-          <div className="absolute bottom-3 left-3 z-[500] rounded-[8px] border border-line bg-white/95 p-3 shadow-md max-w-sm backdrop-blur-sm">
-            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-g1 mb-1.5">
-              Cadastral Map Legend
-            </p>
-            <Legend />
-            <p className="mt-2 text-[10px] text-mute border-t border-line pt-1.5 leading-tight">
-              Green = Normal · Yellow = Needs Checking · Orange = High Attention · Red = Critical
-            </p>
-          </div>
-        </div>
-
-        {/* Selected Observation Column */}
-        <div className="space-y-4">
-          {selectedCase ? (
-            <div className="space-y-3">
-              <PlainLanguageAiCard detection={selectedCase} />
-              <Link
-                to={`/case/${selectedCase.id}`}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[6px] bg-gov px-4 text-xs font-bold text-white hover:bg-[#162942] transition shadow-sm w-full"
-              >
-                <span>Open Verification Dossier</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          ) : (
-            <div className="rounded-[10px] border border-line bg-white p-6 text-center shadow-sm">
-              <div className="h-10 w-10 rounded-full bg-paper border border-line flex items-center justify-center mx-auto mb-2 text-mute">
-                <IconPin size={18} />
-              </div>
-              <p className="text-sm font-extrabold text-ink">Select an Observation Area</p>
-              <p className="text-xs text-mute mt-1">
-                Click on any colored polygon marker on the map to review the satellite finding.
+            {/* Map legend */}
+            <div className="absolute bottom-3 left-3 z-[500] max-w-[calc(100%-1.5rem)] rounded-lg border border-[#D5DDD1] bg-white/95 p-3 shadow-md backdrop-blur-sm sm:bottom-4 sm:left-4 sm:p-4">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#405B3D]">
+                Map legend
+              </p>
+              <Legend />
+              <p className="mt-2 border-t border-[#E1E6DD] pt-2 text-[11px] leading-5 text-[#74806F]">
+                Green: Normal · Yellow: Needs checking · Orange: High attention · Red: Critical
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Observation details */}
+        <aside className="space-y-5">
+          {selectedCase ? (
+            <section className="overflow-hidden rounded-xl border border-[#D8DFD3] bg-white shadow-[0_4px_16px_rgba(29,42,32,0.04)]">
+              <div className="border-b border-[#E1E6DD] bg-[#F7F8F4] px-4 py-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#829078]">Selected record</p>
+                <h2 className="mt-1 text-base font-bold text-[#263B2A]">Observation details</h2>
+              </div>
+              <div className="p-4">
+                <PlainLanguageAiCard detection={selectedCase} />
+                <Link
+                  to={`/case/${selectedCase.id}`}
+                  className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#263B2A] px-4 text-sm font-bold text-white transition-colors hover:bg-[#405B3D]"
+                >
+                  <span>Open verification dossier</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </section>
+          ) : (
+            <section className="rounded-xl border border-[#D8DFD3] bg-white p-6 text-center shadow-sm">
+              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg border border-[#D8DFD3] bg-[#F3F6F0] text-[#687765]">
+                <IconPin size={20} />
+              </div>
+              <h2 className="text-base font-bold text-[#263B2A]">Select an observation area</h2>
+              <p className="mt-2 text-sm leading-6 text-[#74806F]">
+                Select a coloured polygon on the map to review the corresponding satellite observation.
+              </p>
+            </section>
           )}
 
-          {/* Citizen Land Submission Banner */}
-          <div className="rounded-[10px] border border-line bg-[#FAF9F5] p-4 shadow-sm relative overflow-hidden">
-            <TopoLinesGraphic className="absolute right-0 bottom-0 w-44 text-g2 -z-0 opacity-10" />
-            <div className="relative z-10">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-g2 mb-1">
-                <IconCanopy size={12} />
-                <span>Notice Unauthorized Changes?</span>
-              </div>
-              <h3 className="text-xs font-extrabold text-g1 uppercase tracking-wide">
-                Submit a Land Report
-              </h3>
-              <p className="text-xs text-mute mt-1 mb-3 leading-relaxed">
-                Provide GPS coordinates or tap your location. Satellite AI compares baseline spectral imagery and routes evidence directly to verification officers.
-              </p>
-              <Link
-                to="/report"
-                className="inline-flex min-h-[38px] items-center justify-center rounded-[6px] bg-g1 px-4 text-xs font-bold text-white hover:bg-g2 shadow-sm w-full transition"
-              >
-                Report a Problem in &lt; 2 Minutes →
-              </Link>
+          {/* Citizen reporting information */}
+          <section className="rounded-xl border border-[#D8DFD3] bg-[#F7F8F4] p-5">
+            <div className="flex items-center gap-2 text-[#526B4E]">
+              <IconCanopy size={17} />
+              <p className="text-xs font-bold uppercase tracking-[0.12em]">Citizen reporting</p>
             </div>
-          </div>
-        </div>
+            <h3 className="mt-3 text-lg font-bold text-[#263B2A]">Report a suspected land change</h3>
+            <p className="mt-2 text-sm leading-6 text-[#687465]">
+              Submit a location and supporting details. Reports can be reviewed alongside satellite observations by verification officers.
+            </p>
+            <Link
+              to="/report"
+              className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#526B4E] bg-white px-4 text-sm font-bold text-[#405B3D] transition-colors hover:bg-[#EEF3EA]"
+            >
+              Submit a land report <span className="ml-2" aria-hidden="true">→</span>
+            </Link>
+          </section>
+        </aside>
       </div>
     </main>
   );

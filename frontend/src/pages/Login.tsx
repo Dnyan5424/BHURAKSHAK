@@ -7,7 +7,6 @@ import {
   IconShieldCheck,
   IconConsole,
   IconPulse,
-  TopoLinesGraphic,
 } from "../icons";
 
 interface DemoAccount {
@@ -83,159 +82,194 @@ export default function Login() {
   const renderRoleIcon = (roleName: DemoAccount["role"]) => {
     switch (roleName) {
       case "Citizen":
-        return <IconCitizen size={20} />;
+        return <IconCitizen size={19} />;
       case "Officer":
-        return <IconShieldCheck size={20} />;
+        return <IconShieldCheck size={19} />;
       case "Admin":
-        return <IconConsole size={20} />;
+        return <IconConsole size={19} />;
     }
   };
 
   return (
-    <main className="page-enter mx-auto max-w-md px-4 py-8 sm:py-12">
-      {/* Topographic Header Band */}
-      <div className="relative text-center mb-6 pb-4 border-b border-line overflow-hidden">
-        <TopoLinesGraphic className="absolute inset-0 w-full text-g2 -z-0" />
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-g2 mb-1">
-            <IconShieldCheck size={14} />
-            <span>Cadastral Security Portal</span>
+    <main className="page-enter relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center justify-center overflow-hidden px-4 py-8 sm:px-6 sm:py-12">
+      {/* Restrained background details */}
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-7rem] top-8 h-80 w-80 rounded-full border border-[#E1E6DD]" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-[-3rem] top-24 h-64 w-64 rounded-full border border-[#E1E6DD]" />
+
+      <div className="relative grid w-full max-w-5xl overflow-hidden rounded-2xl border border-[#D8DFD3] bg-white shadow-[0_18px_55px_rgba(29,42,32,0.08)] lg:grid-cols-[0.9fr_1.1fr]">
+        {/* Institutional identity panel */}
+        <section className="relative flex flex-col justify-between overflow-hidden bg-[#1D2A20] p-7 text-white sm:p-9 lg:min-h-[660px] lg:p-11">
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full border border-white/10" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-12 h-56 w-56 rounded-full border border-white/10" />
+          <div className="relative">
+            <div className="inline-flex items-center gap-2 border-b border-white/20 pb-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10">
+                <IconShieldCheck size={21} />
+              </div>
+              <div>
+                <p className="text-sm font-bold tracking-[0.12em]">BHURAKSHAK</p>
+                <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-[#C4D0BE]">Environmental Monitoring System</p>
+              </div>
+            </div>
+
+            <p className="mt-12 text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4D0BE]">
+              Cadastral Security Portal
+            </p>
+            <h1 className="mt-4 font-['Oswald',sans-serif] text-4xl font-semibold uppercase leading-[1.05] tracking-wide sm:text-5xl">
+              {isRegister ? "Create your account" : "Secure access to the workspace"}
+            </h1>
+            <p className="mt-5 max-w-sm text-sm leading-7 text-[#D2D9CF] sm:text-base">
+              {isRegister
+                ? "Register an account to access reporting and environmental case services."
+                : "A unified platform for environmental observations, field verification and administrative monitoring."}
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-g1">
-            {isRegister ? "New Portal Account" : "Access Workspace"}
-          </h1>
-          <p className="text-xs text-mute mt-1">
-            {isRegister
-              ? "Register a verified citizen or department account"
-              : "Select a preconfigured role or sign in with registered credentials"}
-          </p>
-        </div>
-      </div>
 
-      {/* 1-CLICK DEMO ROLE SELECTOR */}
-      {!isRegister && (
-        <div className="mb-5 rounded-[10px] border border-line bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between mb-3 pb-2 border-b border-line">
-            <span className="text-[10px] font-mono font-bold text-g2 uppercase tracking-wider flex items-center gap-1.5">
-              <IconPulse size={12} />
-              <span>Instant Role Select</span>
-            </span>
-            <span className="text-[10px] font-mono text-mute">3 Roles Available</span>
+          <div className="relative mt-12 border-t border-white/20 pt-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#D2D9CF]">
+              <IconPulse size={16} />
+              <span>Geospatial intelligence · Verified field records</span>
+            </div>
+            <p className="mt-3 text-[11px] leading-5 text-[#AEBBA9]">
+              Access is based on your registered account and assigned role. Protect your credentials and sign out after each session.
+            </p>
+          </div>
+        </section>
+
+        {/* Authentication panel */}
+        <section className="p-6 sm:p-9 lg:p-11">
+          <div className="mb-7 border-b border-[#E1E6DD] pb-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#71816B]">
+              {isRegister ? "Account registration" : "Authentication"}
+            </p>
+            <h2 className="mt-2 font-['Oswald',sans-serif] text-3xl font-semibold uppercase tracking-wide text-[#1D2A20] sm:text-4xl">
+              {isRegister ? "New portal account" : "Sign in"}
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-[#697568] sm:text-base">
+              {isRegister
+                ? "Enter your details to register a portal account."
+                : "Use your registered credentials to continue."}
+            </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
-            {DEMO_ACCOUNTS.map((u) => {
-              const isSelected = email === u.email;
-              return (
-                <button
-                  key={u.role}
-                  type="button"
-                  onClick={() => selectDemoUser(u)}
-                  className={`flex flex-col items-center justify-center p-3 rounded-[6px] border text-center transition ${
-                    isSelected
-                      ? "border-g2 bg-[#EAF5EE] text-g1 font-extrabold ring-1 ring-g2"
-                      : "border-line bg-white hover:bg-paper text-ink"
-                  }`}
-                >
-                  <div
-                    className={`h-8 w-8 rounded-full flex items-center justify-center mb-1.5 ${
-                      isSelected
-                        ? "bg-g2 text-white"
-                        : "bg-paper text-mute border border-line"
-                    }`}
-                  >
-                    {renderRoleIcon(u.role)}
-                  </div>
-                  <span className="text-xs font-bold leading-tight">{u.role}</span>
-                  <span className="text-[9px] text-mute mt-0.5 leading-tight">{u.desc}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* LOGIN / REGISTER DOSSIER FORM */}
-      <div className="rounded-[10px] border border-line bg-white p-5 sm:p-6 shadow-sm">
-        <form onSubmit={handleAuth} className="space-y-4">
-          {isRegister && (
-            <>
-              <FormField label="Full Name">
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Ramesh Patil"
-                  className="w-full text-sm"
-                />
-              </FormField>
-              <FormField label="Mobile Number (10 digits)">
-                <input
-                  type="tel"
-                  required
-                  value={mobile}
-                  onChange={(e) => setMobile(e.target.value)}
-                  placeholder="9876543210"
-                  className="w-full text-sm font-mono"
-                />
-              </FormField>
-            </>
-          )}
-
-          <FormField label="Government / Account Email">
-            <input
-              type="email"
-              required
-              autoComplete="username"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="officer@demo.com"
-              className="w-full text-sm"
-            />
-          </FormField>
-
-          <FormField label="Password">
-            <input
-              type="password"
-              required
-              autoComplete={isRegister ? "new-password" : "current-password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full text-sm font-mono"
-            />
-          </FormField>
-
-          {error && (
-            <div className="rounded-[6px] border-l-4 border-red bg-[#FFF5F3] px-3.5 py-2.5 text-xs text-red font-medium border border-line">
-              {error}
+          {/* Demo role selector */}
+          {!isRegister && (
+            <div className="mb-7">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <p className="text-xs font-bold uppercase tracking-[0.13em] text-[#526B4E]">Demonstration access</p>
+                <span className="text-xs text-[#849080]">3 sample roles</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {DEMO_ACCOUNTS.map((u) => {
+                  const isSelected = email === u.email;
+                  return (
+                    <button
+                      key={u.role}
+                      type="button"
+                      onClick={() => selectDemoUser(u)}
+                      className={`flex min-h-[104px] flex-col items-center justify-center rounded-xl border px-2 py-3 text-center transition-colors ${
+                        isSelected
+                          ? "border-[#526B4E] bg-[#EEF3EA] text-[#263B2A] ring-1 ring-[#526B4E]/20"
+                          : "border-[#DCE3D8] bg-[#FAFBF8] text-[#536050] hover:border-[#9AAA8F] hover:bg-[#F3F6F0]"
+                      }`}
+                    >
+                      <span className={`mb-2 flex h-9 w-9 items-center justify-center rounded-lg ${
+                        isSelected ? "bg-[#526B4E] text-white" : "border border-[#DCE3D8] bg-white text-[#687765]"
+                      }`}>
+                        {renderRoleIcon(u.role)}
+                      </span>
+                      <span className="text-sm font-bold">{u.role}</span>
+                      <span className="mt-1 text-[11px] leading-4 text-[#788474]">{u.desc}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-[11px] leading-5 text-[#7B8676]">
+                Demonstration accounts are provided for evaluation purposes only.
+              </p>
             </div>
           )}
 
-          <Button
-            type="submit"
-            className="w-full !min-h-[44px] text-xs font-bold uppercase tracking-wider"
-            disabled={loading}
-          >
-            {loading ? "Authenticating Token…" : isRegister ? "Create Account" : "Enter Secure Workspace"}
-          </Button>
-        </form>
+          <form onSubmit={handleAuth} className="space-y-5">
+            {isRegister && (
+              <>
+                <FormField label="Full name">
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your full name"
+                    className="w-full !min-h-[48px] text-base"
+                  />
+                </FormField>
+                <FormField label="Mobile number (10 digits)">
+                  <input
+                    type="tel"
+                    required
+                    value={mobile}
+                    onChange={(e) => setMobile(e.target.value)}
+                    placeholder="Enter mobile number"
+                    className="w-full !min-h-[48px] font-mono text-base"
+                  />
+                </FormField>
+              </>
+            )}
 
-        <div className="mt-5 pt-3 border-t border-line text-center">
-          <button
-            type="button"
-            onClick={() => {
-              setIsRegister(!isRegister);
-              setError("");
-            }}
-            className="text-xs font-bold text-g2 hover:underline"
-          >
-            {isRegister
-              ? "Already registered? Sign In"
-              : "Need a new citizen / officer account? Register here"}
-          </button>
-        </div>
+            <FormField label="Government / account email">
+              <input
+                type="email"
+                required
+                autoComplete="username"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@department.gov.in"
+                className="w-full !min-h-[48px] text-base"
+              />
+            </FormField>
+
+            <FormField label="Password">
+              <input
+                type="password"
+                required
+                autoComplete={isRegister ? "new-password" : "current-password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full !min-h-[48px] font-mono text-base"
+              />
+            </FormField>
+
+            {error && (
+              <div role="alert" className="rounded-lg border border-[#E6C5BE] border-l-4 border-l-[#A64B3F] bg-[#FFF7F5] px-4 py-3 text-sm leading-6 text-[#8C3F35]">
+                {error}
+              </div>
+            )}
+
+            <Button
+              type="submit"
+              className="w-full !min-h-[50px] rounded-xl text-sm font-bold uppercase tracking-[0.08em]"
+              disabled={loading}
+            >
+              {loading ? "Authenticating…" : isRegister ? "Create account" : "Enter secure workspace"}
+            </Button>
+          </form>
+
+          <div className="mt-6 border-t border-[#E1E6DD] pt-5 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setIsRegister(!isRegister);
+                setError("");
+              }}
+              className="rounded-md px-2 py-2 text-sm font-semibold text-[#526B4E] underline-offset-4 hover:underline"
+            >
+              {isRegister
+                ? "Already registered? Sign in"
+                : "Need a new citizen / officer account? Register here"}
+            </button>
+          </div>
+        </section>
       </div>
     </main>
   );
